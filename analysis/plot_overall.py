@@ -23,27 +23,26 @@ rho = overall_agreement(per_task)
 
 def draw(ax, color):
     ax.plot([0, 29], [0, 29], color=GRAY, lw=.7, ls=(0, (3, 2)), zorder=1)
-    ax.scatter([by_label[m] for m in models], [by_gym[m] for m in models], s=14, color=color, edgecolor="white",
+    ax.scatter([by_label[m] for m in models], [by_gym[m] for m in models], s=20, color=color, edgecolor="white",
                lw=.4, zorder=3)
     top = ["Qwen/Qwen3-Embedding-8B", "Qwen/Qwen3-Embedding-4B", "Linq-AI-Research/Linq-Embed-Mistral"]
     for i, m in enumerate(top):  # the top three are the same by both: numbered here, named below right
-        ax.annotate(f"{i + 1}", (by_label[m], by_gym[m]), xytext=(-5, 2), textcoords="offset points", fontsize=7.5,
+        ax.annotate(f"{i + 1}", (by_label[m], by_gym[m]), xytext=(-5, 2), textcoords="offset points", fontsize=8,
                     color=INK, ha="right", va="bottom")
     names = "\n".join(f"{i + 1}  {m.split('/')[-1]}" for i, m in enumerate(top))
-    ax.text(.97, .04, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=7.5,
+    ax.text(.97, .04, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
             color=INK, linespacing=1.3)
-    ax.text(.04, .96, f"Spearman $\\rho$ = {rho:.2f}", transform=ax.transAxes, fontsize=8.5, color=color,
+    ax.text(.04, .96, f"Spearman $\\rho$ = {rho:.2f}".replace("0.", "."), transform=ax.transAxes, fontsize=8.5, color=color,
             va="top")
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_ticks([1, 7, 14, 21, 28])
     ax.set_xlim(29.2, -0.2)
     ax.set_ylim(29.2, -0.2)
-    ax.set_aspect("equal")
     ax.set_xlabel("Rank by MTEB's labels")
     ax.set_ylabel("Rank by MTEB Gym")
 
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.35))
+fig, ax = plt.subplots(figsize=(3.0, 2.3), layout="constrained")
 draw(ax, MAIN)
 save(fig, "overall")
