@@ -1,0 +1,171 @@
+{
+ "real pointwise p<.05": {
+  "pairs": 227,
+  "same_order": 221,
+  "reversed": [
+   "BAAI_bge-base-en-v1.5 vs intfloat_multilingual-e5-large-instruct",
+   "colbert-ir_colbertv2.0 vs intfloat_e5-mistral-7b-instruct",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-nano",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-small",
+   "intfloat_multilingual-e5-large-instruct vs lightonai_DenseOn",
+   "intfloat_multilingual-e5-large-instruct vs nomic-ai_nomic-embed-text-v1.5"
+  ]
+ },
+ "real pointwise Holm": {
+  "pairs": 134,
+  "same_order": 134,
+  "reversed": []
+ },
+ "real pairwise p<.05": {
+  "pairs": 227,
+  "same_order": 209,
+  "reversed": [
+   "BAAI_bge-base-en-v1.5 vs intfloat_multilingual-e5-large-instruct",
+   "BAAI_bge-base-en-v1.5 vs thenlper_gte-small",
+   "BAAI_bge-small-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs microsoft_harrier-oss-v1-0.6b",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs thenlper_gte-large",
+   "colbert-ir_colbertv2.0 vs intfloat_e5-mistral-7b-instruct",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-nano",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-small",
+   "colbert-ir_colbertv2.0 vs lightonai_DenseOn",
+   "colbert-ir_colbertv2.0 vs microsoft_harrier-oss-v1-0.6b",
+   "colbert-ir_colbertv2.0 vs mixedbread-ai_mxbai-embed-large-v1",
+   "colbert-ir_colbertv2.0 vs thenlper_gte-large",
+   "google_embeddinggemma-300m vs microsoft_harrier-oss-v1-0.6b",
+   "google_embeddinggemma-300m vs thenlper_gte-large",
+   "intfloat_multilingual-e5-large-instruct vs nomic-ai_nomic-embed-text-v1.5",
+   "lightonai_DenseOn vs microsoft_harrier-oss-v1-0.6b",
+   "lightonai_DenseOn vs thenlper_gte-large",
+   "nomic-ai_nomic-embed-text-v1.5 vs thenlper_gte-small"
+  ]
+ },
+ "real pairwise Holm": {
+  "pairs": 134,
+  "same_order": 133,
+  "reversed": [
+   "colbert-ir_colbertv2.0 vs thenlper_gte-large"
+  ]
+ },
+ "generated pointwise p<.05": {
+  "pairs": 227,
+  "same_order": 188,
+  "reversed": [
+   "BAAI_bge-base-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-base-en-v1.5 vs colbert-ir_colbertv2.0",
+   "BAAI_bge-base-en-v1.5 vs ibm-granite_granite-embedding-english-r2",
+   "BAAI_bge-base-en-v1.5 vs intfloat_multilingual-e5-large-instruct",
+   "BAAI_bge-large-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-large-en-v1.5 vs Snowflake_snowflake-arctic-embed-l-v2.0",
+   "BAAI_bge-large-en-v1.5 vs colbert-ir_colbertv2.0",
+   "BAAI_bge-small-en-v1.5 vs IEITYuan_Yuan-embedding-2.0-en",
+   "BAAI_bge-small-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-small-en-v1.5 vs ibm-granite_granite-embedding-english-r2",
+   "IEITYuan_Yuan-embedding-2.0-en vs colbert-ir_colbertv2.0",
+   "IEITYuan_Yuan-embedding-2.0-en vs nomic-ai_nomic-embed-text-v1.5",
+   "IEITYuan_Yuan-embedding-2.0-en vs thenlper_gte-small",
+   "Qwen_Qwen3-Embedding-0.6B vs Snowflake_snowflake-arctic-embed-l-v2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs colbert-ir_colbertv2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs mixedbread-ai_mxbai-embed-large-v1",
+   "Qwen_Qwen3-Embedding-0.6B vs nomic-ai_nomic-embed-text-v1.5",
+   "Qwen_Qwen3-Embedding-0.6B vs nomic-ai_nomic-embed-text-v2-moe",
+   "Qwen_Qwen3-Embedding-0.6B vs thenlper_gte-small",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs intfloat_multilingual-e5-large-instruct",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs microsoft_harrier-oss-v1-0.6b",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs mixedbread-ai_mxbai-embed-large-v1",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs thenlper_gte-large",
+   "colbert-ir_colbertv2.0 vs ibm-granite_granite-embedding-english-r2",
+   "colbert-ir_colbertv2.0 vs intfloat_e5-mistral-7b-instruct",
+   "colbert-ir_colbertv2.0 vs intfloat_multilingual-e5-large-instruct",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-nano",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-small",
+   "colbert-ir_colbertv2.0 vs lightonai_DenseOn",
+   "colbert-ir_colbertv2.0 vs microsoft_harrier-oss-v1-0.6b",
+   "colbert-ir_colbertv2.0 vs mixedbread-ai_mxbai-embed-large-v1",
+   "colbert-ir_colbertv2.0 vs nomic-ai_nomic-embed-text-v2-moe",
+   "colbert-ir_colbertv2.0 vs thenlper_gte-large",
+   "ibm-granite_granite-embedding-english-r2 vs nomic-ai_nomic-embed-text-v1.5",
+   "ibm-granite_granite-embedding-english-r2 vs nomic-ai_nomic-embed-text-v2-moe",
+   "ibm-granite_granite-embedding-english-r2 vs thenlper_gte-small",
+   "intfloat_multilingual-e5-large-instruct vs nomic-ai_nomic-embed-text-v1.5",
+   "lightonai_DenseOn vs microsoft_harrier-oss-v1-0.6b",
+   "nomic-ai_nomic-embed-text-v1.5 vs thenlper_gte-small"
+  ]
+ },
+ "generated pointwise Holm": {
+  "pairs": 134,
+  "same_order": 118,
+  "reversed": [
+   "BAAI_bge-base-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-base-en-v1.5 vs ibm-granite_granite-embedding-english-r2",
+   "BAAI_bge-small-en-v1.5 vs IEITYuan_Yuan-embedding-2.0-en",
+   "BAAI_bge-small-en-v1.5 vs ibm-granite_granite-embedding-english-r2",
+   "IEITYuan_Yuan-embedding-2.0-en vs colbert-ir_colbertv2.0",
+   "IEITYuan_Yuan-embedding-2.0-en vs nomic-ai_nomic-embed-text-v1.5",
+   "IEITYuan_Yuan-embedding-2.0-en vs thenlper_gte-small",
+   "Qwen_Qwen3-Embedding-0.6B vs Snowflake_snowflake-arctic-embed-l-v2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs colbert-ir_colbertv2.0",
+   "colbert-ir_colbertv2.0 vs ibm-granite_granite-embedding-english-r2",
+   "colbert-ir_colbertv2.0 vs intfloat_multilingual-e5-large-instruct",
+   "colbert-ir_colbertv2.0 vs nomic-ai_nomic-embed-text-v2-moe",
+   "colbert-ir_colbertv2.0 vs thenlper_gte-large",
+   "ibm-granite_granite-embedding-english-r2 vs nomic-ai_nomic-embed-text-v1.5",
+   "ibm-granite_granite-embedding-english-r2 vs nomic-ai_nomic-embed-text-v2-moe",
+   "ibm-granite_granite-embedding-english-r2 vs thenlper_gte-small"
+  ]
+ },
+ "generated pairwise p<.05": {
+  "pairs": 227,
+  "same_order": 197,
+  "reversed": [
+   "BAAI_bge-base-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-base-en-v1.5 vs colbert-ir_colbertv2.0",
+   "BAAI_bge-base-en-v1.5 vs intfloat_multilingual-e5-large-instruct",
+   "BAAI_bge-large-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-large-en-v1.5 vs colbert-ir_colbertv2.0",
+   "BAAI_bge-small-en-v1.5 vs IEITYuan_Yuan-embedding-2.0-en",
+   "BAAI_bge-small-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-small-en-v1.5 vs ibm-granite_granite-embedding-english-r2",
+   "IEITYuan_Yuan-embedding-2.0-en vs mixedbread-ai_mxbai-embed-large-v1",
+   "IEITYuan_Yuan-embedding-2.0-en vs nomic-ai_nomic-embed-text-v1.5",
+   "IEITYuan_Yuan-embedding-2.0-en vs nomic-ai_nomic-embed-text-v2-moe",
+   "IEITYuan_Yuan-embedding-2.0-en vs thenlper_gte-small",
+   "Qwen_Qwen3-Embedding-0.6B vs Snowflake_snowflake-arctic-embed-l-v2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs colbert-ir_colbertv2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs lightonai_DenseOn",
+   "Qwen_Qwen3-Embedding-0.6B vs mixedbread-ai_mxbai-embed-large-v1",
+   "Qwen_Qwen3-Embedding-0.6B vs nomic-ai_nomic-embed-text-v1.5",
+   "Qwen_Qwen3-Embedding-0.6B vs nomic-ai_nomic-embed-text-v2-moe",
+   "Qwen_Qwen3-Embedding-0.6B vs thenlper_gte-large",
+   "Qwen_Qwen3-Embedding-0.6B vs thenlper_gte-small",
+   "Snowflake_snowflake-arctic-embed-l-v2.0 vs microsoft_harrier-oss-v1-0.6b",
+   "colbert-ir_colbertv2.0 vs intfloat_e5-mistral-7b-instruct",
+   "colbert-ir_colbertv2.0 vs intfloat_multilingual-e5-large-instruct",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-nano",
+   "colbert-ir_colbertv2.0 vs jinaai_jina-embeddings-v5-text-small",
+   "colbert-ir_colbertv2.0 vs lightonai_DenseOn",
+   "colbert-ir_colbertv2.0 vs microsoft_harrier-oss-v1-0.6b",
+   "colbert-ir_colbertv2.0 vs thenlper_gte-large",
+   "intfloat_multilingual-e5-large-instruct vs nomic-ai_nomic-embed-text-v1.5",
+   "lightonai_DenseOn vs microsoft_harrier-oss-v1-0.6b"
+  ]
+ },
+ "generated pairwise Holm": {
+  "pairs": 134,
+  "same_order": 122,
+  "reversed": [
+   "BAAI_bge-base-en-v1.5 vs Qwen_Qwen3-Embedding-0.6B",
+   "BAAI_bge-small-en-v1.5 vs IEITYuan_Yuan-embedding-2.0-en",
+   "BAAI_bge-small-en-v1.5 vs ibm-granite_granite-embedding-english-r2",
+   "IEITYuan_Yuan-embedding-2.0-en vs mixedbread-ai_mxbai-embed-large-v1",
+   "IEITYuan_Yuan-embedding-2.0-en vs nomic-ai_nomic-embed-text-v1.5",
+   "IEITYuan_Yuan-embedding-2.0-en vs nomic-ai_nomic-embed-text-v2-moe",
+   "IEITYuan_Yuan-embedding-2.0-en vs thenlper_gte-small",
+   "Qwen_Qwen3-Embedding-0.6B vs Snowflake_snowflake-arctic-embed-l-v2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs colbert-ir_colbertv2.0",
+   "Qwen_Qwen3-Embedding-0.6B vs lightonai_DenseOn",
+   "colbert-ir_colbertv2.0 vs intfloat_multilingual-e5-large-instruct",
+   "colbert-ir_colbertv2.0 vs thenlper_gte-large"
+  ]
+ }
+}

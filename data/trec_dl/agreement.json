@@ -1,0 +1,65 @@
+{
+ "real pointwise": {
+  "kendall": 0.746,
+  "kendall_ci": [
+   0.593,
+   0.815
+  ],
+  "spearman": 0.881,
+  "spearman_ci": [
+   0.753,
+   0.942
+  ],
+  "pairs_in_same_order": 0.873
+ },
+ "real pairwise": {
+  "kendall": 0.624,
+  "kendall_ci": [
+   0.45,
+   0.714
+  ],
+  "spearman": 0.785,
+  "spearman_ci": [
+   0.609,
+   0.865
+  ],
+  "pairs_in_same_order": 0.812
+ },
+ "generated pointwise": {
+  "kendall": 0.492,
+  "kendall_ci": [
+   0.328,
+   0.593
+  ],
+  "spearman": 0.633,
+  "spearman_ci": [
+   0.444,
+   0.764
+  ],
+  "pairs_in_same_order": 0.746
+ },
+ "generated pairwise": {
+  "kendall": 0.54,
+  "kendall_ci": [
+   0.344,
+   0.614
+  ],
+  "spearman": 0.712,
+  "spearman_ci": [
+   0.478,
+   0.796
+  ],
+  "pairs_in_same_order": 0.77
+ },
+ "NIST DL19 vs NIST DL20": {
+  "kendall": 0.704,
+  "kendall_ci": [
+   0.429,
+   0.714
+  ],
+  "pairs_in_same_order": 0.852
+ },
+ "n_models": 28,
+ "n_real_queries": 97,
+ "n_generated_queries": 100
+}
