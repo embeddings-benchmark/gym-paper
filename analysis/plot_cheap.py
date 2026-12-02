@@ -28,20 +28,23 @@ y = np.array([100 * np.mean(cheap[m]) for m in models])
 rho = spearmanr(x, y)[0]
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.2), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.03, 2.45), layout="constrained")
 lim = (x.min() - 3, x.max() + 3)
 ax.plot(lim, lim, color=GRAY, lw=.8, ls=(0, (3, 2)), zorder=1)
 ax.set_xlim(lim), ax.set_ylim(lim)
-ax.scatter(x, y, s=22, color=BLUE, edgecolor="white", lw=.4, zorder=3)
-for m in ("Qwen/Qwen3-Embedding-8B", "sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s",
+ax.scatter(x, y, s=26, color=BLUE, edgecolor="white", lw=.4, zorder=3)
+for m in ("sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s",
           "minishlab/potion-retrieval-32M"):
     i = models.index(m)
     left = m.endswith(("MiniLM-L6-v2", "Embedding-8B"))  # labels that would hit the inset or the edge go upper left
     ax.annotate(m.split("/")[-1].replace("baseline-bm25s", "BM25"), (x[i], y[i]), xytext=(-5, 4) if left else (5, -7),
                 textcoords="offset points", fontsize=8, color=INK, ha="right" if left else "left")
-ax.text(0.04, 0.96, f"Spearman $\\rho$ = {rho:.3f}".replace("0.", ".") + f"\nwith {calls_full / calls_cheap:.0f}× fewer judge calls\n({calls_cheap / 1e3:.0f}k instead of {calls_full / 1e3:.0f}k)",
-        transform=ax.transAxes, va="top", fontsize=8.5, color=BLUE, linespacing=1.3)
-ax.set_xlabel("Gym score, 100 queries per task")
-ax.set_ylabel("Gym score, 10 queries per task")
+ax.text(0.04, 0.96, f"Same ranking: $\\rho$ = {rho:.3f}".replace("0.", "."), transform=ax.transAxes, va="top",
+        fontsize=9.5, fontweight="bold", color=BLUE)
+ax.text(0.04, 0.85, f"with {calls_full / calls_cheap:.0f}× fewer judge calls\n({calls_full / 1e3:.0f}k → {calls_cheap / 1e3:.0f}k)",
+        transform=ax.transAxes, va="top", fontsize=8.5, color=INK, linespacing=1.3)
+ax.text(.97, .05, "dashed: equal score", transform=ax.transAxes, ha="right", va="bottom", fontsize=8, color=GRAY)
+ax.set_xlabel("Gym score with 100 queries per task")
+ax.set_ylabel("Gym score with 10 queries")
 
 save(fig, "cheap")

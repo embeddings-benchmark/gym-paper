@@ -20,7 +20,7 @@ name = lambda m: (m.split("/")[-1].replace("baseline-bm25s", "BM25").replace("ji
                   .replace("-instruct", "").replace("-2.0-en", "-2.0"))
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.3), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.0, 2.12), layout="constrained")
 for m in models:
     a, b = by_label[m], by_gym[m]
     if a > TOP and b > TOP:

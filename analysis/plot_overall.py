@@ -43,6 +43,6 @@ def draw(ax, color):
 
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.3), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.0, 2.12), layout="constrained")
 draw(ax, MAIN)
 save(fig, "overall")
