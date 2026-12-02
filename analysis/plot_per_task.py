@@ -1,43 +1,39 @@
-"""Appendix figure: on each task, the Spearman correlation between the gym's ranking of the 28 models and MTEB's
-ranking (nDCG@10 on the task's relevance labels).
+"""Figure: agreement with the labels on each task (Spearman correlation over the 28 models, JEV-27B, pointwise).
 
-JEV-27B, pointwise. Blue bars: generated queries (MTEB Gym); outlined bars: the task's original queries. Pony is left
-out: on its labels almost every model scores near zero (median nDCG@10 .04), so its reference ranking is mostly noise."""
+Per task: the gym with generated queries, with the task's original queries, and the control in which every document
+without a label gets grade 0, so only the judge's grades of labelled documents separate the models. The gap between
+the gym and the labels closes on every task in the control: the disagreements come from documents the labels never
+assessed. Reads tables/per_task.csv (per_task_data.py). Drawn at column width."""
+
+import csv
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
 
-from common import GENERATOR, JUDGE, TASKS, agreement, ratings, records
-from plots import BLUE, NAMES, ORANGE, ORANGE_PALE, save
+from common import TABLES
+from plots import BLUE, GRAY, INK, LIGHT, NAMES, ORANGE, paper_style, save
 
-R = records()
-OTHER = ["SciFact", "NFCorpus", "FinQARetrieval", "AppsRetrieval", "AILACasedocs", "CUREv1"]
-GROUPS = [("MTEB(eng, v2)", [t for t in TASKS if not t.startswith("Bright") and t not in OTHER]),
-          ("BRIGHT", [t for t in TASKS if t.startswith("Bright") and t != "BrightPonyRetrieval"]),
-          ("Other domains", OTHER)]
-gen = {t: agreement(ratings(R[(JUDGE, "pointwise", GENERATOR)][t]), t) for t in TASKS}
-real = {t: agreement(ratings(R[(JUDGE, "pointwise", "original")][t]), t) for t in TASKS}
-
-fig, axes = plt.subplots(3, 1, figsize=(8, 10.5), sharex=True,
-                         gridspec_kw={"height_ratios": [len(ts) for _, ts in GROUPS], "hspace": 0.32})
-for ax, (group, ts) in zip(axes, GROUPS):
-    ts = sorted(ts, key=lambda t: -gen[t])
-    for i, t in enumerate(ts):
-        ax.barh(i, max(real[t], 0), height=0.66, facecolor=ORANGE_PALE, edgecolor=ORANGE, lw=1.3, zorder=1)
-        ax.barh(i, gen[t], height=0.66, color=BLUE, zorder=2)
-        ax.barh(i, max(real[t], 0), height=0.66, facecolor="none", edgecolor=ORANGE, lw=1.3, zorder=2.5)
-        ax.text(gen[t] - 0.015, i, f"{gen[t]:.2f}".lstrip("0"), va="center", ha="right", fontsize=12.5, color="white",
-                fontweight="bold", zorder=3)
-    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=14)
-    ax.set_ylim(len(ts) - 0.5, -0.5)
-    ax.tick_params(axis="y", length=0)
-    ax.spines["left"].set_visible(False)
-    ax.set_title(group, loc="left", fontsize=17, fontweight="bold", pad=6)
-axes[-1].set_xlim(0, 1.08)
-axes[-1].set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", ".25", ".5", ".75", "1"])
-axes[-1].set_xlabel("Spearman ρ with MTEB's ranking on the task")
-handles = [Patch(facecolor=BLUE, label="Generated queries"),
-           Patch(facecolor=ORANGE_PALE, edgecolor=ORANGE, lw=1.3, label="Original queries")]
-fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.6, 0.905), ncol=2, frameon=False, fontsize=15,
-           handlelength=1.6, columnspacing=2)
+paper_style()
+rows = [{k: (v if k == "task" else float(v)) for k, v in r.items()} for r in csv.DictReader(open(TABLES / "per_task.csv"))]
+rows.sort(key=lambda r: r["generated"])
+fig, ax = plt.subplots(figsize=(3.05, 3.7))
+for i, r in enumerate(rows):
+    lo = min(r["generated"], r["original"])
+    ax.plot([lo, r["unlabelled_flat"]], [i, i], color=LIGHT, lw=1, zorder=1)
+    ax.scatter(r["unlabelled_flat"], i, marker="D", s=11, color=GRAY, zorder=2, lw=0)
+    ax.scatter(r["original"], i, marker="s", s=14, facecolor="white", edgecolor=ORANGE, lw=.9, zorder=3)
+    ax.scatter(r["generated"], i, marker="o", s=16, color=BLUE, zorder=4, lw=0)
+ax.set_yticks(range(len(rows)), [NAMES[r["task"]] for r in rows], fontsize=7.5)
+ax.set_ylim(-.7, len(rows) - .3)
+ax.set_xlim(-.55, 1.03)
+ax.set_xticks([-.5, 0, .5, 1], ["−.5", "0", ".5", "1"])
+ax.axvline(0, color=INK, lw=.4, ls=(0, (2, 2)), zorder=0)
+ax.tick_params(axis="y", length=0)
+ax.spines["left"].set_visible(False)
+ax.set_xlabel("Agreement with the labels' ranking (Spearman)")
+for marker, kw, label in (("o", dict(color=BLUE), "Gym, generated queries"),
+                          ("s", dict(facecolor="white", edgecolor=ORANGE, lw=.9), "Gym, original queries"),
+                          ("D", dict(color=GRAY), "Unlabelled documents graded 0")):
+    ax.scatter([], [], marker=marker, s=14, label=label, **kw)
+ax.legend(loc="lower left", bbox_to_anchor=(-.02, 1.0), fontsize=7.5, ncol=2, handletextpad=.1, columnspacing=.8,
+          borderaxespad=.2)
 save(fig, "per_task")
