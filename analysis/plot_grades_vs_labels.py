@@ -9,7 +9,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 from common import JUDGE, TASKS, judged, records
-from plots import BLUE, GRAY, INK, paper_style, save
+from plots import BLUE, INK, paper_style, save
 
 R = records()
 LEVELS = ["Not relevant", "Relevant", "Highly rel."]
@@ -22,23 +22,18 @@ for t in TASKS:
 share = 100 * counts / counts.sum(1, keepdims=True)
 print(counts.sum(1))
 
-mean = (counts * np.arange(6)).sum(1) / counts.sum(1)
-colors = [GRAY, "#7aa0dc", BLUE]
-names = ["Not relevant", "Relevant", "Highly relevant"]
+cmap = LinearSegmentedColormap.from_list("blue", ["#ffffff", BLUE])
 paper_style()
-fig, ax = plt.subplots(figsize=(3.03, 1.9), layout="constrained")
-w = .27
-for r in range(3):
-    xs = np.arange(6) + (r - 1) * w
-    ax.bar(xs, share[r], width=w, color=colors[r], label=f"{names[r]} (mean {mean[r]:.1f})")
-ax.set_xticks(range(6), [str(g) for g in range(6)])
+fig, ax = plt.subplots(figsize=(3.03, 1.95), layout="constrained")
+ax.imshow(share, cmap=cmap, vmin=0, vmax=60, aspect="auto")
+for (r, c), v in np.ndenumerate(share):
+    ax.text(c, r, f"{v:.0f}%", ha="center", va="center", fontsize=9, color="white" if v > 38 else INK,
+            fontweight="bold" if v == share[r].max() else "normal")
+ax.set_xticks(range(6), [str(g) for g in range(6)], fontsize=9)
+ax.set_yticks(range(3), [f"{name}\n{int(n):,} docs" for name, n in zip(LEVELS, counts.sum(1))], fontsize=8.5)
 ax.set_xlabel("Judge's grade")
-ax.set_ylabel("Share of documents (%)")
-ax.set_ylim(0, 56)
-ax.set_yticks([0, 25, 50])
-# each label named above its tallest bar, in its colour, with its mean grade
-for r, (x, ha) in enumerate([(0 - w, "left"), (2, "center"), (3 + w, "center")]):
-    top = share[r].max()
-    ax.text(x - (w / 2 if ha == "left" else 0), top + 1.5, f"{names[r]}\nmean {mean[r]:.1f}", ha=ha, va="bottom",
-            fontsize=8, color=colors[r], linespacing=1.1)
+ax.set_ylabel("Task's label")
+ax.tick_params(length=0)
+for side in ax.spines.values():
+    side.set_visible(False)
 save(fig, "grades_vs_labels")
