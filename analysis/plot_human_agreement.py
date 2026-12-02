@@ -54,7 +54,7 @@ for k, (name, (margin, color)) in enumerate(METHODS.items()):
     for i, n in enumerate(ns):
         a.text(i, 18 - 5.5 * k, f"{n}", ha="center", fontsize=7.5, color=color)
     print(name, [f"{r:.0f}" for r in rates], ns)
-a.text(-.62, 18 - 5.5, "n", fontsize=7.5, color=INK, style="italic")
+a.text(-.42, 18 - 5.5, "n", fontsize=7.5, color=INK, style="italic", ha="right")
 placed = []  # end labels, pushed apart so they never overlap
 for rate, name, color in sorted(ends, reverse=True):
     y = min([rate] + [p - 10 for p in placed])
