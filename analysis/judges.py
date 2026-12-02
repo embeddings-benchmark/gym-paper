@@ -57,7 +57,7 @@ for kind, keys in ABLATIONS:
 lines += [r"\bottomrule", r"\end{tabular}",
           r"\caption{Swapping in other judges and query writers, one at a time, on generated queries: Spearman "
           r"correlation with MTEB's ranking, of the overall ranking and per task (mean over 28 tasks). Decision models "
-          r"are trained to judge and output a grade directly; general LLMs reason before grading.}",
+          r"are trained to judge and output a grade directly; general LLMs reason before grading. Decision models: JEV-27B \citep{autotrust_jev27b_2026}, AutoTrust-JEV-27B-v1.1 \citep{autotrust_jev27b_v11_2026}, JEV-35B \citep{autotrust_jev35b_2026}, GEV-26B-Decide \citep{autotrust_gev26b_2026}, JEV-9B \citep{autotrust_jev9b_2026} and decider-4b \citep{mapika_decider4b_2026}.}",
           r"\label{tab:ablations}", r"\end{table}"]
 (TABLES / "ablations.tex").write_text("\n".join(lines) + "\n")
 print("\n".join(lines))

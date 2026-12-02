@@ -1,0 +1,5 @@
+model,labels,JEV-27B,DeepSeek judge,NIST (TREC DL),gym (TREC DL)
+Qwen/Qwen3-Embedding-0.6B,10,11,9,23,23
+Qwen/Qwen3-Embedding-4B,2,2,2,4,4
+Qwen/Qwen3-Embedding-8B,1,1,1,1,1
+Alibaba-NLP/gte-Qwen2-7B-instruct,6,5,6,6,7

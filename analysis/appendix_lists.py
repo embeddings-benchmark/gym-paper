@@ -8,7 +8,7 @@
 Corpus and query counts are in data/task_sizes.json, counted with mteb_gym.corpus.load on the corpus each record names
 (`python appendix_lists.py --count` recounts them). Citations were checked against each paper's own record (ACL
 Anthology, DBLP, arXiv, the publisher); the sources are listed in data/citations.md.
-BEIR, which most of the MTEB(eng, v2) tasks come through, is cited in the text."""
+BEIR, which all ten MTEB(eng, v2) tasks and NFCorpus and SciFact come from, is cited in the text."""
 
 import json
 import sys

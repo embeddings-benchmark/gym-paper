@@ -1,0 +1,42 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Task} & \textbf{Real 1} & \textbf{Gen. 1} & \textbf{Real 2} & \textbf{Gen. 2} \\
+\midrule
+ArguAna & .443 & .485 & .076 & .099 \\
+Climate-FEVER & .530 & .441 & .135 & .125 \\
+CQADupStack Gaming & .645 & .567 & .366 & .178 \\
+CQADupStack Unix & .601 & .551 & .266 & .126 \\
+FEVER & .813 & .688 & .485 & .296 \\
+FiQA-2018 & .617 & .493 & .165 & .089 \\
+HotpotQA & .606 & .539 & .301 & .219 \\
+SCIDOCS & .529 & .581 & .151 & .145 \\
+Touché-2020 & .961 & .587 & .586 & .129 \\
+TREC-COVID & .867 & .516 & .474 & .190 \\
+AoPS & .572 & .552 & .171 & .201 \\
+Biology & .518 & .371 & .076 & .077 \\
+Earth Science & .599 & .219 & .143 & .047 \\
+Economics & .421 & .331 & .061 & .086 \\
+LeetCode & .597 & .334 & .194 & .043 \\
+Pony & .482 & .238 & .066 & .039 \\
+Psychology & .438 & .302 & .056 & .051 \\
+Robotics & .317 & .195 & .046 & .038 \\
+Stack Overflow & .419 & .395 & .055 & .090 \\
+Sustainable Living & .384 & .232 & .046 & .037 \\
+TheoremQA Questions & .375 & .520 & .068 & .177 \\
+TheoremQA Theorems & .324 & .597 & .028 & .226 \\
+AILA Casedocs & .765 & .877 & .323 & .446 \\
+APPS & .174 & .173 & .015 & .015 \\
+CURE & .683 & .510 & .294 & .145 \\
+FinQA & .781 & .721 & .366 & .283 \\
+NFCorpus & .639 & .496 & .210 & .134 \\
+SciFact & .601 & .645 & .208 & .224 \\
+\midrule
+Mean & .561 & .470 & .194 & .141 \\
+\bottomrule
+\end{tabular}
+\caption{How much of each query is copied from its documents. Each cell is the mean share of a query's words (1) or two-word phrases (2) that occur in one of its documents, taking the highest share over its documents. Real queries are compared with their relevant documents (up to 300 queries per task), and generated (Gen.) queries with the documents the query writer read.}
+\label{tab:query_overlap}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrl}
+\toprule
+\textbf{Method} & \textbf{Contests} & \textbf{Agreement} & \textbf{95\% CI} \\
+\midrule
+Labels & 262 & .519 & [.457, .581] \\
+RCP-nDCG & 278 & .788 & [.740, .836] \\
+\midrule
+Gym pointwise & 289 & .772 & [.723, .820] \\
+Gym pairwise & 289 & .782 & [.734, .830] \\
+\bottomrule
+\end{tabular}
+\caption{How often the annotators' majority sides with each method's choice of top-5 list in the blind study of \citet{schmidt2026rcp}, on NanoBEIR, BRIGHT and ViDoRe queries. Labels are the tasks' own relevance labels. The 95\% interval is clustered by query.}
+\label{tab:cohere_humans}
+\end{table}

@@ -9,13 +9,13 @@ import numpy as np
 from scipy.stats import rankdata, spearmanr
 
 from common import GENERATOR, JUDGE, TASKS, arena_battles, labels, ratings, records
-from plots import BLUE, GRAY, INK, save
+from plots import paper_style, BLUE, GRAY, INK, save
 
 IN_BOTH = {"intfloat/e5-mistral-7b-instruct": "e5-mistral-7b", "Alibaba-NLP/gte-Qwen2-7B-instruct": "gte-Qwen2-7B",
-           "intfloat/multilingual-e5-large-instruct": "multilingual-e5-large",
-           "nomic-ai/nomic-embed-text-v1.5": "nomic-embed-v1.5", "BAAI/bge-large-en-v1.5": "bge-large-v1.5",
-           "mixedbread-ai/mxbai-embed-large-v1": "mxbai-embed-large", "BM25": "BM25",
-           "sentence-transformers/all-MiniLM-L6-v2": "all-MiniLM-L6-v2"}
+           "intfloat/multilingual-e5-large-instruct": "mE5-large",
+           "nomic-ai/nomic-embed-text-v1.5": "nomic-v1.5", "BAAI/bge-large-en-v1.5": "bge-large",
+           "mixedbread-ai/mxbai-embed-large-v1": "mxbai-large", "BM25": "BM25",
+           "sentence-transformers/all-MiniLM-L6-v2": "MiniLM-L6"}
 OURS = {"BM25": "mteb/baseline-bm25s"}  # the Arena's name -> ours, where they differ
 
 
@@ -48,23 +48,24 @@ gym = [np.mean([ratings(R[(JUDGE, "pointwise", GENERATOR)][t])[m] for t in TASKS
 lab = [np.mean([labels(t)[m] for t in TASKS]) for m in ours]
 by_human = rankdata([-human[m] for m in arena_models])
 
-fig, axes = plt.subplots(1, 2, figsize=(12, 5.6), gridspec_kw={"wspace": 0.3})
-for ax, scores, ylabel, color in ((axes[0], gym, "Rank by MTEB Gym", BLUE), (axes[1], lab, "Rank by MTEB's labels", GRAY)):
-    ranks = rankdata([-s for s in scores])
-    ax.plot([0, 9], [0, 9], color=GRAY, lw=1.5, ls=(0, (4, 3)), zorder=1)
-    ax.scatter(by_human, ranks, s=230, color=color, edgecolor="white", lw=1.5, zorder=3)
-    for m, x, y in zip(arena_models, by_human, ranks):
-        left = x >= 5.5  # points near the left edge get their name on the right
-        ax.annotate(IN_BOTH[m], (x, y), xytext=(12 if left else -12, 0), textcoords="offset points",
-                    ha="left" if left else "right", va="center", fontsize=12.5, color=INK)
-    rho = spearmanr(scores, [human[m] for m in arena_models])[0]
-    ax.text(0.97, 0.05, f"ρ = {rho:.2f}", transform=ax.transAxes, ha="right", fontsize=26, fontweight="bold",
-            color=color)
-    for axis in (ax.xaxis, ax.yaxis):
-        axis.set_ticks(range(1, 9))
-    ax.set_xlim(8.6, 0.4)
-    ax.set_ylim(8.6, 0.4)
-    ax.set_aspect("equal")
-    ax.set_xlabel("Rank by human votes (MTEB Arena)")
-    ax.set_ylabel(ylabel)
+# a slope chart as in Schmidt et al.'s Figure 5: the people's ranking in the middle, the gym's on the left and the
+# labels' on the right, with each model named at both outer ends; a line joins a model's places
+paper_style()
+fig, ax = plt.subplots(figsize=(3.03, 2.25), layout="constrained")
+gym_rank = rankdata([-s for s in gym])
+lab_rank = rankdata([-s for s in lab])
+for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):
+    ax.plot([0, 1], [g, h], color=BLUE, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
+    ax.plot([1, 2], [h, l], color=GRAY, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
+    ax.plot([1], [h], "o", color=INK, ms=3.4, zorder=3)
+    ax.text(-.09, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=8, color=INK)
+    ax.text(2.09, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=8, color=INK)
+for x, name, scores, color in ((0, "Gym", gym, BLUE), (1, "Arena", None, INK), (2, "Labels", lab, GRAY)):
+    ax.text(x, -.05, name, ha="center", va="bottom", fontsize=9, fontweight="bold", color=color)
+    if scores is not None:  # each ranking's agreement with the people, written under the gap it spans
+        rho = spearmanr(scores, [human[m] for m in arena_models])[0]
+        ax.text((x + 1) / 2, 9.0, f"$\\rho$ = {rho:.2f}".replace("0.", "."), ha="center", va="top", fontsize=9.5,
+                fontweight="bold", color=color)
+ax.set_ylim(9.9, -.5), ax.set_xlim(-1.3, 3.3)
+ax.axis("off")
 save(fig, "humans")
