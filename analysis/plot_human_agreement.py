@@ -38,7 +38,7 @@ METHODS = {  # name: (signed margin, A minus B), color
 BANDS = [0, .02, .05, .10, .20, np.inf]
 LABELS = ["<.02", ".02–.05", ".05–.10", ".10–.20", "≥.20"]
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.25), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=.32))
+fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.7), gridspec_kw=dict(width_ratios=[1.25, 1], wspace=.3))
 x = np.arange(len(LABELS))
 ends = []  # (last rate, name, color), labelled after all lines are drawn
 for k, (name, (margin, color)) in enumerate(METHODS.items()):
@@ -52,16 +52,16 @@ for k, (name, (margin, color)) in enumerate(METHODS.items()):
     a.plot(x, rates, color=color, marker="o", ms=3.5, lw=1.3)
     ends.append((rates[-1], name, color))
     for i, n in enumerate(ns):
-        a.text(i, 18 - 5.5 * k, f"{n}", ha="center", fontsize=6, color=color)
+        a.text(i, 18 - 5.5 * k, f"{n}", ha="center", fontsize=7.5, color=color)
     print(name, [f"{r:.0f}" for r in rates], ns)
-a.text(-.62, 18 - 5.5, "n", fontsize=6, color=INK, style="italic")
+a.text(-.62, 18 - 5.5, "n", fontsize=7.5, color=INK, style="italic")
 placed = []  # end labels, pushed apart so they never overlap
 for rate, name, color in sorted(ends, reverse=True):
     y = min([rate] + [p - 10 for p in placed])
     placed.append(y)
-    a.text(x[-1] + .14, y, f"{name} {rate:.0f}%", color=color, va="center", fontsize=7)
+    a.text(x[-1] + .14, y, f"{name} {rate:.0f}%", color=color, va="center", fontsize=8)
 a.axhline(50, color=INK, lw=.6, ls=(0, (2, 2)))
-a.set_xticks(x, LABELS)
+a.set_xticks(x, LABELS, fontsize=7.5)
 a.set_xlim(-.6, len(LABELS) + .55), a.set_ylim(3, 102)
 a.set_yticks([25, 50, 75, 100])
 a.set_xlabel("Margin between the two lists (nDCG@5)")
@@ -79,8 +79,8 @@ b.axhspan(-10, 0, color="#fdeee4", lw=0, zorder=0)  # where the gym would pick t
 right = sum(p["gym_real_pointwise"] > 0 for p in pairs if p["holm"])
 total = sum(p["holm"] for p in pairs)
 b.text(29.5, 6, f"Gym agrees on\n{'all ' if right == total else ''}{right} of {total}\nsignificant pairs", ha="right",
-       va="center", fontsize=7, color=BLUE, linespacing=1.15)
-b.legend(loc="upper left", fontsize=6.5, handletextpad=.1, borderaxespad=.2, markerscale=1.3)
+       va="center", fontsize=8, color=BLUE, linespacing=1.15)
+b.legend(loc="upper left", fontsize=8, handletextpad=.1, borderaxespad=.2, markerscale=1.3)
 b.set_xlabel("NIST's gap (nDCG@10 × 100)")
 b.set_ylabel("Gym's gap (× 100)")
 b.set_title("(b) TREC DL, pairs of 28 models", loc="left")

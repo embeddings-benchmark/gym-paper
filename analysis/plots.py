@@ -45,26 +45,26 @@ plt.rcParams.update({
 
 
 def paper_style():
-    """Figures drawn at their printed size, as in Schmidt et al.: a Times-like serif to match the text, 8pt labels,
+    """Figures drawn at their printed size, as in Schmidt et al.: a Times-like serif to match the text, 9pt labels (nothing printed below 7.5pt),
     thin axes and lines, light grid-free panels. Call before creating the figure; sizes are then the paper's."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.serif": ["STIXGeneral", "Times New Roman", "DejaVu Serif"],
         "mathtext.fontset": "stix",
-        "font.size": 8,
-        "axes.titlesize": 8,
+        "font.size": 9,
+        "axes.titlesize": 9,
         "axes.titleweight": "bold",
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7,
-        "ytick.labelsize": 7,
-        "legend.fontsize": 7,
+        "axes.labelsize": 9,
+        "xtick.labelsize": 8.5,
+        "ytick.labelsize": 8.5,
+        "legend.fontsize": 8,
         "axes.linewidth": .6,
         "xtick.major.width": .6,
         "ytick.major.width": .6,
         "xtick.major.size": 2.5,
         "ytick.major.size": 2.5,
-        "lines.linewidth": 1.3,
-        "lines.markersize": 4,
+        "lines.linewidth": 1.5,
+        "lines.markersize": 4.5,
         "savefig.pad_inches": .02,
     })
 

@@ -18,22 +18,23 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 from common import DATA, TABLES
 from plots import BLUE, BLUE_PALE, GRAY, INK, LIGHT, NAVY, save
 
-SOURCE = "\u201cYou can create a\nform that asks\npeople to put down\ntheir financial\ninformation\u2026\u201d"
-QUERY = "How can a\nlandlord tell if\nthey're charging\ntoo little for rent?"
-RESULTS = {"Qwen3-Embedding-8B": [("\u2026what other landlords\nare charging for\u2026", 3.9),
+SOURCE = "\u201cYou can create\na form that asks\npeople to put\ndown their\nfinancial info\u2026\u201d"
+QUERY = "How can a\nlandlord tell\nif they're\ncharging too\nlittle for rent?"
+RESULTS = {"Qwen3-8B": [("\u2026what other\nlandlords are\ncharging\u2026", 3.9),
                                   ("\u2026on Craigslist for\ncomparable homes\u2026", 3.8)],
-           "all-MiniLM-L6-v2": [("How you can pay your\nrent is really up to\u2026", 0.1),
-                                ("You're asking all the\nright questions, and\u2026", 0.7)]}
-RANKING = [(1, "Qwen3-Embedding-8B", 82.7), (2, "Qwen3-Embedding-4B", 81.6), (3, "Linq-Embed-Mistral", 81.2),
-           (25, "all-MiniLM-L6-v2", 65.9)]  # gym scores over 28 tasks (JEV-27B, generated queries); 28 models
+           "all-MiniLM-L6-v2": [("How you can pay\nyour rent is really\nup to\u2026", 0.1),
+                                ("You're asking all\nthe right questions\u2026", 0.7)]}
+RANKING = [(1, "Qwen3-8B", 82.7), (2, "Qwen3-4B", 81.6), (3, "Linq-Mistral", 81.2),
+           (25, "all-MiniLM-L6-v2", 65.9)]  # gym scores over 28 tasks (JEV-27B, generated queries); 28 models.
+# Short names: Qwen3-Embedding-8B/4B, Linq-Embed-Mistral (the caption gives the full names)
 ARENA = {"gym": .86, "labels": .76}  # plot_humans.py, 8 models
 
 agree = {r["Method"]: float(r["Agreement"]) for r in csv.DictReader(open(TABLES / "cohere_humans.csv"))}
 trec = json.loads((DATA / "trec_dl" / "significant_pairs.json").read_text())["real pointwise Holm"]
 assert trec["same_order"] == trec["pairs"], "the figure claims all pairs"
 
-W, H = 10.3, 3.2  # inches; printed at text width (6.3in), so 10.5pt here is 6.4pt on the page
-SPLIT = 6.9  # where the left panel ends
+W, H = 9.2, 3.5  # inches; printed at text width (6.3in), so 10.5pt here is 7.2pt on the page
+SPLIT = 6.05  # where the left panel ends
 fig = plt.figure(figsize=(W, H))
 UNITS = 15.5  # left-panel data units per inch
 L = fig.add_axes([.1 / W, .02, (SPLIT - .2) / W, .94])
@@ -69,9 +70,9 @@ def arrow(a, b):
                                 lw=1.6, color=INK))
 
 
-card("query", 0, 28, "white", ec=LIGHT)
-card("results", 31.2, 37, BLUE_PALE)
-card("ranking", 71.4, 31.6, "white", ec=LIGHT)
+card("query", 0, 23.5, "white", ec=LIGHT)
+card("results", 26.7, 34, BLUE_PALE)
+card("ranking", 63.6, 26.6, "white", ec=LIGHT)
 header("query", 1, "Write a query")
 header("results", 2, "Retrieve and grade")
 header("ranking", 3, "Rank")
@@ -79,33 +80,33 @@ arrow("query", "results"), arrow("results", "ranking")
 
 # 1. a post in the corpus (grey document box), the LLM, and the query it wrote (blue box)
 DOC_TOP, DOC_BOTTOM, Q_TOP = TOP - 1.3, TOP - 18.6, TOP - 23.4
-CARDS["doc"] = (1.2, 25.6)
-L.add_patch(FancyBboxPatch((1.2, DOC_BOTTOM), 25.6, DOC_TOP - DOC_BOTTOM, boxstyle="round,pad=0,rounding_size=1",
+CARDS["doc"] = (1.2, 21.1)
+L.add_patch(FancyBboxPatch((1.2, DOC_BOTTOM), 21.1, DOC_TOP - DOC_BOTTOM, boxstyle="round,pad=0,rounding_size=1",
                            fc="#eceff5", ec="none"))
 put("doc", 1.2, DOC_TOP - 2.3, "A post in FiQA", fontsize=SMALL - .5, color=GRAY, fontweight="bold")
 put("doc", 1.2, (DOC_TOP - 4.2 + DOC_BOTTOM) / 2, SOURCE, fontsize=SMALL, linespacing=1.12)
 L.add_patch(FancyArrowPatch((6, DOC_BOTTOM - .3), (6, Q_TOP + .3), arrowstyle="-|>", mutation_scale=12, lw=1.5,
                             color=BLUE))
 put("query", 7.4, (DOC_BOTTOM + Q_TOP) / 2, "LLM", fontsize=SMALL, color=BLUE, fontweight="bold")
-L.add_patch(FancyBboxPatch((1.2, BOTTOM + 1.2), 25.6, Q_TOP - BOTTOM - 1.2, boxstyle="round,pad=0,rounding_size=1",
+L.add_patch(FancyBboxPatch((1.2, BOTTOM + 1.2), 21.1, Q_TOP - BOTTOM - 1.2, boxstyle="round,pad=0,rounding_size=1",
                            fc="white", ec=BLUE, lw=1.4))
 put("doc", 1.2, (Q_TOP + BOTTOM + 1.2) / 2, f"\u201c{QUERY}\u201d", fontsize=BODY, style="italic", linespacing=1.15)
 
 # 2. each model's first two results, with the judge's grades
 snippets, chips = [], []
 for c, (model, rows) in enumerate(RESULTS.items()):
-    top = TOP - 3.2 - c * 18.6
+    top = TOP - 3.0 - c * 20.2
     put("results", PAD, top, model, fontsize=SMALL, fontweight="bold")
     for k, (doc, g) in enumerate(rows):
-        y = top - 5.4 - k * 6.4
+        y = top - 5.6 - k * 7.8
         snippets.append(put("results", PAD, y, doc, fontsize=SMALL, linespacing=1.1))
-        chips.append(put("results", 37 - PAD, y, f"{g:.1f}", fontsize=SMALL + .5, fontweight="bold", ha="right",
+        chips.append(put("results", 34 - PAD, y, f"{g:.1f}", fontsize=SMALL + .5, fontweight="bold", ha="right",
                          color=BLUE if g >= 2 else GRAY,
                          bbox=dict(boxstyle="round,pad=.3", fc="white" if g >= 2 else LIGHT, ec="none")))
 
 # 3. the models ranked by their gym score (mean nDCG@10 over the grades); the two models of card 2 in blue
-put("ranking", PAD, TOP - 3.6, "Gym score over 28 tasks", fontsize=SMALL, color=GRAY)
-BAR0, BARW = PAD + 2.5, 19  # where names and score bars start, and the width of the top score's bar
+put("ranking", PAD, TOP - 3.6, "Gym score, 28 tasks", fontsize=SMALL, color=GRAY)
+BAR0, BARW = PAD + 2.5, 16  # where names and score bars start, and the width of the top score's bar
 y = TOP - 8.4
 for n, model, score in RANKING:
     if n > RANKING[0][0] + 3:  # a gap before the far-down row
@@ -121,7 +122,7 @@ for n, model, score in RANKING:
     y -= 6.3
 
 # people: the gym against the labels
-R = fig.add_axes([(SPLIT + 1.2) / W, .36, (W - SPLIT - 1.6) / W, .55])
+R = fig.add_axes([(SPLIT + 1.15) / W, .38, (W - SPLIT - 1.5) / W, .53])
 groups = [("Agreement with annotators", agree["Gym pointwise"], agree["Labels"], "{:.0%}"),
           ("Correlation with Arena votes", ARENA["gym"], ARENA["labels"], "{:.2f}")]
 for gi, (title, gym, lab, fmt) in enumerate(groups):

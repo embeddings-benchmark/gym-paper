@@ -51,19 +51,19 @@ by_human = rankdata([-human[m] for m in arena_models])
 # a slope chart as in Schmidt et al.'s Figure 5: the people's ranking in the middle, the gym's on the left and the
 # labels' on the right, with each model named at both outer ends; a line joins a model's places
 paper_style()
-fig, ax = plt.subplots(figsize=(3.05, 1.75))
+fig, ax = plt.subplots(figsize=(3.1, 2.15))
 gym_rank = rankdata([-s for s in gym])
 lab_rank = rankdata([-s for s in lab])
 for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):
     ax.plot([0, 1], [g, h], color=BLUE, lw=1, marker="o", ms=2.2, solid_capstyle="round")
     ax.plot([1, 2], [h, l], color=GRAY, lw=1, marker="o", ms=2.2, solid_capstyle="round")
-    ax.text(-.07, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=5.8, color=INK)
-    ax.text(2.07, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=5.8, color=INK)
-for x, name, scores, color in ((0, "MTEB Gym", gym, BLUE), (1, "People", None, INK), (2, "MTEB's labels", lab, GRAY)):
-    ax.text(x, -.15, name, ha="center", va="bottom", fontsize=7, fontweight="bold", color=color)
+    ax.text(-.07, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=7.5, color=INK)
+    ax.text(2.07, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=7.5, color=INK)
+for x, name, scores, color in ((0, "Gym", gym, BLUE), (1, "People", None, INK), (2, "Labels", lab, GRAY)):
+    ax.text(x, -.15, name, ha="center", va="bottom", fontsize=8, fontweight="bold", color=color)
     if scores is not None:
         rho = spearmanr(scores, [human[m] for m in arena_models])[0]
-        ax.text(x, 9.0, f"$\\rho$ = {rho:.2f}", ha="center", va="top", fontsize=6.5, color=color)
+        ax.text(x, 9.0, f"$\\rho$ = {rho:.2f}", ha="center", va="top", fontsize=8, color=color)
 ax.set_ylim(9.5, -.4), ax.set_xlim(-1.25, 3.25)
 ax.axis("off")
 save(fig, "humans")

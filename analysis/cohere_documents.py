@@ -84,7 +84,7 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.55), gridspec_kw=dict(width_ratios=[1.35, 1], wspace=.75))
+fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.95), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=.85))
 edges = [0, 1, 2, 3, 4, 5.01]
 mid, share, n = [], [], []
 for lo, hi in zip(edges, edges[1:]):
@@ -95,8 +95,8 @@ print("documents per grade bin:", n)
 for v in (0, 1):  # the labels separate only two groups: reference lines
     y = 100 * useful[d.qrel.to_numpy() == v].mean()
     a.axhline(y, color=GRAY, lw=.7, ls=(0, (3, 2)), zorder=0)
-    a.text(5.1, y + (-7 if v else 2.5), f"{'labelled' if v else 'unlabelled'}: {y:.0f}%", fontsize=5.5, color=GRAY,
-           ha="right")
+    # the labels' two values: dashed lines, named in the empty space left of the curve (meaning in the caption)
+    a.text(.05, y + 2.5, f"{'labelled' if v else 'not'} {y:.0f}%", fontsize=7.5, color=GRAY)
 a.set_xlim(-.2, 5.2), a.set_ylim(0, 105)
 a.set_xticks(range(6))
 a.set_xlabel("Gym's grade (0–5)")
@@ -107,7 +107,7 @@ names = list(METHODS)
 vals = [r["AUC"] for r in rows]
 b.barh(range(3), vals, color=[METHODS[n][1] for n in names], height=.6)
 for i, v in enumerate(vals):
-    b.text(v + .01, i, f"{v:.2f}", va="center", fontsize=6.5, color=INK)
+    b.text(v + .01, i, f"{v:.2f}", va="center", fontsize=8, color=INK)
 b.axvline(.5, color=INK, lw=.6, ls=(0, (2, 2)))
 b.set_yticks(range(3), names)
 b.set_xlim(.5, 1), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
