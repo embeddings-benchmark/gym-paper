@@ -84,36 +84,39 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.75), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=.3))
+fig, (a, b) = plt.subplots(1, 2, figsize=(3.0, 1.75), layout="constrained", gridspec_kw=dict(width_ratios=[1.2, 1]))
 edges = [0, 1, 2, 3, 4, 5.01]
 mid, share, n = [], [], []
 for lo, hi in zip(edges, edges[1:]):
     m = (d.gym >= lo) & (d.gym < hi)
     mid.append(d.gym[m].mean()), share.append(100 * useful[m].mean()), n.append(int(m.sum()))
-a.plot(mid, share, color=BLUE, marker="o", ms=3)
-print("documents per grade bin:", n)
-for v in (0, 1):  # the labels separate only two groups: reference lines
+a.plot(mid, share, color=BLUE, marker="o", ms=4, lw=1.5, zorder=3)
+print("documents per grade bin:", n, [round(s) for s in share])
+a.text(mid[0], share[0] + 7, f"{share[0]:.0f}%", fontsize=8, color=BLUE, ha="center", va="bottom")
+a.text(mid[-1] - .2, share[-1] + 1, f"Gym {share[-1]:.0f}%", fontsize=8.5, color=BLUE, ha="right", va="bottom")
+for v in (0, 1):  # the labels separate only two groups: dashed lines, named on the left where the curve is low
     y = 100 * useful[d.qrel.to_numpy() == v].mean()
-    a.axhline(y, color=GRAY, lw=.7, ls=(0, (3, 2)), zorder=0)
-    # the labels' two values: dashed lines, named in the empty space left of the curve (meaning in the caption)
-    a.text(.05, y + 2.5, f"{'labelled' if v else 'not'} {y:.0f}%", fontsize=7.5, color=GRAY)
-a.set_xlim(-.2, 5.2), a.set_ylim(0, 105)
+    a.axhline(y, color=GRAY, lw=.9, ls=(0, (3, 2)), zorder=1)
+    a.text(-.15, y + 2, f"{'labelled' if v else 'others'} {y:.0f}%", fontsize=7.5, color=GRAY, ha="left",
+           va="bottom")
+a.set_xlim(-.25, 5.25), a.set_ylim(0, 105)
 a.set_xticks(range(6))
+a.set_yticks([0, 50, 100])
 a.set_xlabel("Gym's grade (0–5)")
 a.set_ylabel("Rated useful (%)")
-a.set_title("(a) Documents by grade", loc="left")
+a.set_title("(a) Useful by grade", loc="left")
 
 # (b): each method named above its bar, so the panel needs no tick labels on the left
 names = list(METHODS)
 vals = [r["AUC"] for r in rows]
 for i, (name, v) in enumerate(zip(names, vals)):
-    y = -1.1 * i
-    b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.42)
-    b.text(.505, y + .36, name, fontsize=8, color=INK, va="bottom")
-    b.text(v + .015, y, f"{v:.2f}", va="center", fontsize=8, color=INK)
-b.set_xlim(.5, 1.02), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
-b.set_ylim(-2.55, .85), b.set_yticks([])
+    y = -1.15 * i
+    b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.55)
+    b.text(.505, y + .33, name, fontsize=8.5, color=INK, va="bottom")
+    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=8.5, color=INK)
+b.set_xlim(.5, 1.06), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
+b.set_ylim(-2.65, .95), b.set_yticks([])
 b.spines["left"].set_visible(False)
 b.set_xlabel("AUC (useful vs. not)")
-b.set_title("(b) Ranking documents", loc="left")
+b.set_title("(b) Ranking them", loc="left")
 save(fig, "document_grades")
