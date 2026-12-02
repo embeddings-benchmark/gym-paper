@@ -49,7 +49,7 @@ print("tasks where the gym separates more pairs:", sum(r["gym"] > r["labels"] fo
 
 paper_style()
 by = {r["task"]: r for r in rows}
-fig, ax = plt.subplots(figsize=(3.05, 1.85))
+fig, ax = plt.subplots(figsize=(3.05, 1.55))
 x = np.arange(len(SUITES) + 1)
 groups = list(SUITES.items()) + [("All", TASKS)]
 for k, (name, color) in enumerate((("labels", GRAY), ("gym", BLUE))):

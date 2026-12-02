@@ -84,7 +84,7 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.95), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=.85))
+fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.7), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=.85))
 edges = [0, 1, 2, 3, 4, 5.01]
 mid, share, n = [], [], []
 for lo, hi in zip(edges, edges[1:]):

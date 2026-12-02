@@ -38,7 +38,7 @@ METHODS = {  # name: (signed margin, A minus B), color
 BANDS = [0, .02, .05, .10, .20, np.inf]
 LABELS = ["<.02", ".02–.05", ".05–.10", ".10–.20", "≥.20"]
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.7), gridspec_kw=dict(width_ratios=[1.25, 1], wspace=.3))
+fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.3), gridspec_kw=dict(width_ratios=[1.25, 1], wspace=.3))
 x = np.arange(len(LABELS))
 ends = []  # (last rate, name, color), labelled after all lines are drawn
 for k, (name, (margin, color)) in enumerate(METHODS.items()):

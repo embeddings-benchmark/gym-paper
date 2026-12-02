@@ -51,7 +51,7 @@ by_human = rankdata([-human[m] for m in arena_models])
 # a slope chart as in Schmidt et al.'s Figure 5: the people's ranking in the middle, the gym's on the left and the
 # labels' on the right, with each model named at both outer ends; a line joins a model's places
 paper_style()
-fig, ax = plt.subplots(figsize=(3.1, 2.15))
+fig, ax = plt.subplots(figsize=(3.1, 1.85))
 gym_rank = rankdata([-s for s in gym])
 lab_rank = rankdata([-s for s in lab])
 for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):

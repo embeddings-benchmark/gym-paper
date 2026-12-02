@@ -44,6 +44,6 @@ def draw(ax, color):
 
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.7))
+fig, ax = plt.subplots(figsize=(3.0, 2.35))
 draw(ax, MAIN)
 save(fig, "overall")
