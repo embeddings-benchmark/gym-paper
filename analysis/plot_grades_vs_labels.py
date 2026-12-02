@@ -24,7 +24,7 @@ print(counts.sum(1))
 
 cmap = LinearSegmentedColormap.from_list("blue", ["#ffffff", BLUE])
 paper_style()
-fig, ax = plt.subplots(figsize=(3.05, 1.55))
+fig, ax = plt.subplots(figsize=(3.0, 1.55), layout="constrained")
 ax.imshow(share, cmap=cmap, vmin=0, vmax=60, aspect="auto")
 for (r, c), v in np.ndenumerate(share):
     ax.text(c, r, f"{v:.0f}%", ha="center", va="center", fontsize=8, color="white" if v > 33 else INK,

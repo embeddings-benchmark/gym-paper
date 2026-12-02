@@ -28,7 +28,7 @@ y = np.array([100 * np.mean(cheap[m]) for m in models])
 rho = spearmanr(x, y)[0]
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.05, 2.2))
+fig, ax = plt.subplots(figsize=(3.0, 2.2), layout="constrained")
 grid = np.linspace(x.min() - 2, x.max() + 2, 50)
 rng = np.random.default_rng(0)
 lines = []
@@ -42,7 +42,7 @@ ax.scatter(x, y, s=14, color=BLUE, edgecolor="white", lw=.4, zorder=3)
 for m in ("Qwen/Qwen3-Embedding-8B", "sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s",
           "minishlab/potion-retrieval-32M"):
     i = models.index(m)
-    left = m.endswith("MiniLM-L6-v2")  # this label would run into the inset: write it to the upper left
+    left = m.endswith(("MiniLM-L6-v2", "Embedding-8B"))  # labels that would hit the inset or the edge go upper left
     ax.annotate(m.split("/")[-1].replace("baseline-bm25s", "BM25"), (x[i], y[i]), xytext=(-5, 4) if left else (5, -7),
                 textcoords="offset points", fontsize=7.5, color=INK, ha="right" if left else "left")
 ax.text(0.04, 0.96, f"Spearman $\\rho$ = {rho:.3f}".replace("0.", "."), transform=ax.transAxes, va="top", fontsize=8.5, color=BLUE)

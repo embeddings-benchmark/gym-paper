@@ -49,7 +49,7 @@ def read_per_task(name):
 
 
 DASH = (0, (3, 1.5))
-fig, axes = plt.subplots(1, 4, figsize=(6.3, 1.9), sharey=True, gridspec_kw=dict(wspace=.18))
+fig, axes = plt.subplots(1, 4, figsize=(6.3, 1.9), sharey=True, layout="constrained")
 a, b, c, d = axes
 for queries, color, marker, _ in SERIES:
     a.plot(range(4), [overall((j, "pointwise", queries)) for _, j in JUDGES], color=color, marker=marker)

@@ -42,7 +42,7 @@ print("verdicts used:", int(count.sum() / 2))
 cmap = LinearSegmentedColormap.from_list("ob", [ORANGE, "#ffffff", BLUE])
 names = [m.split("/")[-1].replace("baseline-bm25s", "BM25") for m in models]
 paper_style()
-fig, ax = plt.subplots(figsize=(6.3, 5.7))
+fig, ax = plt.subplots(figsize=(6.3, 5.7), layout="constrained")
 im = ax.imshow(win, cmap=cmap, vmin=0, vmax=1)
 ax.set_xticks(range(len(models)), names, rotation=90, fontsize=7.5)
 ax.set_yticks(range(len(models)), names, fontsize=7.5)
