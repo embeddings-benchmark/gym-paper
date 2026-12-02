@@ -76,6 +76,11 @@ for name, (col, _) in METHODS.items():
     rows.append({"Method": name, "AUC": auc(s, useful), "95% CI": interval(*np.percentile(boot, [2.5, 97.5])),
                  "Documents": len(d)})
     print(rows[-1])
+from scipy.stats import spearmanr  # noqa: E402
+per_query = d.groupby("q")[["human", "qrel", "gym", "rcp"]].mean()
+for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its annotators' mean grade
+    r["Per-query Spearman"] = float(spearmanr(per_query[METHODS[r["Method"]][0]], per_query.human)[0])
+    print(r["Method"], "per query", round(r["Per-query Spearman"], 3))
 save_csv("cohere_documents", rows)
 
 paper_style()
@@ -90,8 +95,8 @@ print("documents per grade bin:", n)
 for v in (0, 1):  # the labels separate only two groups: reference lines
     y = 100 * useful[d.qrel.to_numpy() == v].mean()
     a.axhline(y, color=GRAY, lw=.7, ls=(0, (3, 2)), zorder=0)
-    a.text(5.15, y + (-6.5 if v else 2.5), f"{'labelled' if v else 'unlabelled'}: {y:.0f}%", fontsize=5.5,
-           color=GRAY, ha="right")
+    a.text(5.1, y + (-7 if v else 2.5), f"{'labelled' if v else 'unlabelled'}: {y:.0f}%", fontsize=5.5, color=GRAY,
+           ha="right")
 a.set_xlim(-.2, 5.2), a.set_ylim(0, 105)
 a.set_xticks(range(6))
 a.set_xlabel("Gym's grade (0–5)")

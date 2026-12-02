@@ -49,24 +49,21 @@ lab = [np.mean([labels(t)[m] for t in TASKS]) for m in ours]
 by_human = rankdata([-human[m] for m in arena_models])
 
 # a slope chart as in Schmidt et al.'s Figure 5: the people's ranking in the middle, the gym's on the left and the
-# labels' on the right; a line joins each model's two ranks
+# labels' on the right, with each model named at both outer ends; a line joins a model's places
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.1))
+fig, ax = plt.subplots(figsize=(3.05, 1.75))
 gym_rank = rankdata([-s for s in gym])
 lab_rank = rankdata([-s for s in lab])
 for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):
-    ax.plot([0, 1], [g, h], color=BLUE, lw=.9, marker="o", ms=2.5)
-    ax.plot([1, 2], [h, l], color=GRAY, lw=.9, marker="o", ms=2.5)
-    ax.text(1, h - .28, IN_BOTH[m], ha="center", va="bottom", fontsize=5.8, color=INK,
-            bbox=dict(boxstyle="square,pad=.05", fc="white", ec="none"))
-for x, name, scores, color in ((0, "MTEB Gym", gym, BLUE), (1, "People\n(Arena votes)", None, INK),
-                               (2, "MTEB's labels", lab, GRAY)):
-    ax.text(x, .1, name, ha="center", va="bottom", fontsize=7, fontweight="bold", color=color)
+    ax.plot([0, 1], [g, h], color=BLUE, lw=1, marker="o", ms=2.2, solid_capstyle="round")
+    ax.plot([1, 2], [h, l], color=GRAY, lw=1, marker="o", ms=2.2, solid_capstyle="round")
+    ax.text(-.07, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=5.8, color=INK)
+    ax.text(2.07, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=5.8, color=INK)
+for x, name, scores, color in ((0, "MTEB Gym", gym, BLUE), (1, "People", None, INK), (2, "MTEB's labels", lab, GRAY)):
+    ax.text(x, -.15, name, ha="center", va="bottom", fontsize=7, fontweight="bold", color=color)
     if scores is not None:
         rho = spearmanr(scores, [human[m] for m in arena_models])[0]
-        ax.text(x, 9.05, f"$\\rho$ = {rho:.2f}", ha="center", va="top", fontsize=7, color=color)
-ax.set_ylim(9.4, -.4), ax.set_xlim(-.25, 2.25)
-ax.set_yticks(range(1, 9)), ax.set_xticks([])
-ax.spines[["bottom"]].set_visible(False)
-ax.set_ylabel("Rank")
+        ax.text(x, 9.0, f"$\\rho$ = {rho:.2f}", ha="center", va="top", fontsize=6.5, color=color)
+ax.set_ylim(9.5, -.4), ax.set_xlim(-1.25, 3.25)
+ax.axis("off")
 save(fig, "humans")

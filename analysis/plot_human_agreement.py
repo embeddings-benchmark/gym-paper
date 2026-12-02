@@ -78,9 +78,8 @@ b.axhline(0, color=INK, lw=.6)
 b.axhspan(-10, 0, color="#fdeee4", lw=0, zorder=0)  # where the gym would pick the other model
 right = sum(p["gym_real_pointwise"] > 0 for p in pairs if p["holm"])
 total = sum(p["holm"] for p in pairs)
-b.text(.97, .17, f"Gym picks NIST's winner on\nall {right} of {total} significant pairs" if right == total else
-       f"Gym picks NIST's winner on\n{right} of {total} significant pairs", transform=b.transAxes, ha="right",
-       fontsize=7, color=BLUE)
+b.text(29.5, 6, f"Gym agrees on\n{'all ' if right == total else ''}{right} of {total}\nsignificant pairs", ha="right",
+       va="center", fontsize=7, color=BLUE, linespacing=1.15)
 b.legend(loc="upper left", fontsize=6.5, handletextpad=.1, borderaxespad=.2, markerscale=1.3)
 b.set_xlabel("NIST's gap (nDCG@10 × 100)")
 b.set_ylabel("Gym's gap (× 100)")
