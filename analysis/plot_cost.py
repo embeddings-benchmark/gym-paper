@@ -86,10 +86,11 @@ for ax, name, xlabel, title in ((c, "num_queries", "Queries per task", "(c) Quer
 a.set_ylim(.55, 1.0)
 a.set_yticks([.6, .7, .8, .9, 1.0], [".6", ".7", ".8", ".9", "1"])
 a.set_ylabel("Agreement with labels")
-a.text(3.15, .955, "overall", fontsize=7.5, ha="right", va="bottom", color="#1a2233")
-a.text(3.15, .80, "per task", fontsize=7.5, ha="right", va="bottom", color="#1a2233")
+
 for queries, color, marker, label in SERIES:
     a.plot([], [], color=color, marker=marker, label=label)
-fig.legend(*a.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .97), ncol=2, fontsize=8,
-           handlelength=1.4, borderaxespad=0)
+a.plot([], [], color="#1a2233", label="Overall ranking")
+a.plot([], [], color="#1a2233", ls=DASH, marker="o", mfc="white", label="Single tasks (mean)")
+fig.legend(*a.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, 1.0), ncol=4, fontsize=8,
+           handlelength=2, borderaxespad=0)
 save(fig, "cost")
