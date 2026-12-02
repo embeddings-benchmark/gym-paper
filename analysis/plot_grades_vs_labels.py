@@ -9,10 +9,10 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 from common import JUDGE, TASKS, judged, records
-from plots import BLUE, INK, save
+from plots import BLUE, INK, paper_style, save
 
 R = records()
-LEVELS = ["Not relevant", "Relevant", "Highly\nrelevant"]
+LEVELS = ["Not relevant", "Relevant", "Highly rel."]
 counts = np.zeros((3, 6))
 for t in TASKS:
     _, qids, _, grades, qrels = judged(R[(JUDGE, "pointwise", "original")][t])
@@ -23,15 +23,16 @@ share = 100 * counts / counts.sum(1, keepdims=True)
 print(counts.sum(1))
 
 cmap = LinearSegmentedColormap.from_list("blue", ["#ffffff", BLUE])
-fig, ax = plt.subplots(figsize=(9, 4))
+paper_style()
+fig, ax = plt.subplots(figsize=(3.05, 1.55))
 ax.imshow(share, cmap=cmap, vmin=0, vmax=60, aspect="auto")
 for (r, c), v in np.ndenumerate(share):
-    ax.text(c, r, f"{v:.0f}%", ha="center", va="center", fontsize=16, color="white" if v > 33 else INK,
+    ax.text(c, r, f"{v:.0f}%", ha="center", va="center", fontsize=8, color="white" if v > 33 else INK,
             fontweight="bold" if v == share[r].max() else "normal")
 ax.set_xticks(range(6), [str(g) for g in range(6)])
-ax.set_yticks(range(3), [f"{name}\n({int(n):,} docs)" for name, n in zip(LEVELS, counts.sum(1))], fontsize=14)
+ax.set_yticks(range(3), [f"{name}\n({int(n):,} docs)" for name, n in zip(LEVELS, counts.sum(1))], fontsize=7.5)
 ax.set_xlabel("Judge's grade")
-ax.set_ylabel("Human label")
+ax.set_ylabel("Task label")
 ax.tick_params(length=0)
 for side in ax.spines.values():
     side.set_visible(False)
