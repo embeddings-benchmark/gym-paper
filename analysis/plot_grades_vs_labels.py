@@ -23,29 +23,22 @@ share = 100 * counts / counts.sum(1, keepdims=True)
 print(counts.sum(1))
 
 mean = (counts * np.arange(6)).sum(1) / counts.sum(1)
-shades = LinearSegmentedColormap.from_list("blue", ["#e8eef8", BLUE])(np.linspace(0, 1, 6))
+colors = [GRAY, "#7aa0dc", BLUE]
+names = ["Not relevant", "Relevant", "Highly relevant"]
 paper_style()
-fig, ax = plt.subplots(figsize=(3.03, 1.95), layout="constrained")
+fig, ax = plt.subplots(figsize=(3.03, 1.9), layout="constrained")
+w = .27
 for r in range(3):
-    left = 0
-    for g in range(6):
-        v = share[r, g]
-        ax.barh(r, v, left=left, color=shades[g], height=.6, edgecolor="white", lw=.6)
-        if v >= 6:
-            ax.text(left + v / 2, r, f"{v:.0f}", ha="center", va="center", fontsize=8,
-                    color="white" if g >= 3 else INK)
-        left += v
-    ax.text(101.5, r, f"{mean[r]:.1f}", ha="left", va="center", fontsize=8.5, color=INK)
-ax.text(101.5, -.62, "mean", ha="left", va="center", fontsize=8, color=GRAY)
-for g in range(6):  # colour key for the judge's grade, above the bars
-    ax.add_patch(plt.Rectangle((g * 16.7, -1.25), 15.5, .3, color=shades[g], clip_on=False))
-    ax.text(g * 16.7 + 7.75, -1.1, str(g), ha="center", va="center", fontsize=8,
-            color="white" if g >= 3 else INK, clip_on=False)
-ax.text(50, -1.55, "Judge's grade", ha="center", va="bottom", fontsize=8.5, color=INK, clip_on=False)
-ax.set_yticks(range(3), [f"{name}\n{int(n):,} docs" for name, n in zip(LEVELS, counts.sum(1))], fontsize=8.5)
-ax.set_ylim(2.5, -1.7)
-ax.set_xlim(0, 100)
-ax.set_xticks([0, 50, 100], ["0", "50", "100%"])
-ax.tick_params(axis="y", length=0)
-ax.spines["left"].set_visible(False)
+    xs = np.arange(6) + (r - 1) * w
+    ax.bar(xs, share[r], width=w, color=colors[r], label=f"{names[r]} (mean {mean[r]:.1f})")
+ax.set_xticks(range(6), [str(g) for g in range(6)])
+ax.set_xlabel("Judge's grade")
+ax.set_ylabel("Share of documents (%)")
+ax.set_ylim(0, 56)
+ax.set_yticks([0, 25, 50])
+# each label named above its tallest bar, in its colour, with its mean grade
+for r, (x, ha) in enumerate([(0 - w, "left"), (2, "center"), (3 + w, "center")]):
+    top = share[r].max()
+    ax.text(x - (w / 2 if ha == "left" else 0), top + 1.5, f"{names[r]}\nmean {mean[r]:.1f}", ha=ha, va="bottom",
+            fontsize=8, color=colors[r], linespacing=1.1)
 save(fig, "grades_vs_labels")
