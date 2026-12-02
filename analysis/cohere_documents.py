@@ -84,7 +84,7 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.7), gridspec_kw=dict(width_ratios=[1.5, 1], wspace=.85))
+fig, (a, b) = plt.subplots(1, 2, figsize=(3.15, 1.75), gridspec_kw=dict(width_ratios=[1.15, 1], wspace=.3))
 edges = [0, 1, 2, 3, 4, 5.01]
 mid, share, n = [], [], []
 for lo, hi in zip(edges, edges[1:]):
@@ -103,15 +103,17 @@ a.set_xlabel("Gym's grade (0–5)")
 a.set_ylabel("Rated useful (%)")
 a.set_title("(a) Documents by grade", loc="left")
 
+# (b): each method named above its bar, so the panel needs no tick labels on the left
 names = list(METHODS)
 vals = [r["AUC"] for r in rows]
-b.barh(range(3), vals, color=[METHODS[n][1] for n in names], height=.6)
-for i, v in enumerate(vals):
-    b.text(v + .01, i, f"{v:.2f}", va="center", fontsize=8, color=INK)
-b.axvline(.5, color=INK, lw=.6, ls=(0, (2, 2)))
-b.set_yticks(range(3), names)
-b.set_xlim(.5, 1), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
-b.invert_yaxis()
+for i, (name, v) in enumerate(zip(names, vals)):
+    y = -1.1 * i
+    b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.42)
+    b.text(.505, y + .36, name, fontsize=8, color=INK, va="bottom")
+    b.text(v + .015, y, f"{v:.2f}", va="center", fontsize=8, color=INK)
+b.set_xlim(.5, 1.02), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
+b.set_ylim(-2.55, .85), b.set_yticks([])
+b.spines["left"].set_visible(False)
 b.set_xlabel("AUC (useful vs. not)")
 b.set_title("(b) Ranking documents", loc="left")
 save(fig, "document_grades")
