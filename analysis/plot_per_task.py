@@ -22,7 +22,7 @@ GROUPS = [("MTEB(eng, v2)", [t for t in TASKS if not t.startswith("Bright") and 
           ("BRIGHT", [t for t in TASKS if t.startswith("Bright") and t != "BrightPonyRetrieval"]),
           ("Other domains", OTHER)]
 
-fig, axes = plt.subplots(3, 1, figsize=(3.05, 4.1), sharex=True,
+fig, axes = plt.subplots(3, 1, figsize=(2.1, 4.4), sharex=True,
                          gridspec_kw={"height_ratios": [len(ts) for _, ts in GROUPS], "hspace": .3})
 for ax, (group, ts) in zip(axes, GROUPS):
     ts = sorted(ts, key=lambda t: -by[t]["generated"])
@@ -32,22 +32,22 @@ for ax, (group, ts) in zip(axes, GROUPS):
         # never cross each other's edges; both values in two small columns on the right, as in a table
         ax.barh(i, max(r["original"], 0), height=.8, facecolor=ORANGE_PALE, edgecolor=ORANGE, lw=.6, zorder=1)
         ax.barh(i, r["generated"], height=.48, color=BLUE, zorder=2)
-        for x, key, color in ((1.15, "generated", BLUE), (1.29, "original", "#c2410c")):
-            ax.text(x, i, f"{r[key]:.2f}".lstrip("0"), va="center", ha="right", fontsize=7.5, color=color)
+        for x, key, color in ((1.29, "generated", BLUE), (1.58, "original", "#c2410c")):
+            ax.text(x, i, f"{r[key]:.2f}".lstrip("0"), va="center", ha="right", fontsize=8.5, color=color)
         ax.scatter(r["unlabelled_flat"], i, marker="D", s=10, color=GRAY, zorder=4, lw=0)
-    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=7.5)
+    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=8.5)
     ax.set_ylim(len(ts) - .4, -.6)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_bounds(0, 1)
-    ax.set_title(group, loc="left", fontsize=8.5, pad=2)
-axes[-1].set_xlim(0, 1.3)
-for x, head, color in ((1.15, "Gen.", BLUE), (1.29, "Orig.", "#c2410c")):  # column heads, level with the first title
-    axes[0].text(x, -1.25, head, ha="right", va="bottom", fontsize=7.5, color=color, fontweight="bold")
+    ax.set_title(group, loc="left", fontsize=9.5, pad=2)
+axes[-1].set_xlim(0, 1.59)
+for x, head, color in ((1.29, "Gen.", BLUE), (1.58, "Orig.", "#c2410c")):  # column heads, centred over the values
+    axes[0].text(x - .08, -1.25, head, ha="center", va="bottom", fontsize=8, color=color)
 axes[-1].set_xticks([0, .25, .5, .75, 1], ["0", ".25", ".5", ".75", "1"])
-axes[-1].set_xlabel("Spearman correlation with the labels' ranking")
-handles = [Patch(color=BLUE, label="Generated queries"),
-           Patch(facecolor=ORANGE_PALE, edgecolor=ORANGE, lw=.6, label="Original queries"),
+axes[-1].set_xlabel("Agreement with the labels (Spearman)", x=.36)
+handles = [Patch(color=BLUE, label="Generated"),
+           Patch(facecolor=ORANGE_PALE, edgecolor=ORANGE, lw=.6, label="Original"),
            Line2D([], [], marker="D", ms=3.5, color=GRAY, ls="none", label="Labelled docs only")]
 fig.subplots_adjust(top=.915)
 fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(.5, .955), ncol=3, fontsize=7.5, handlelength=1,
