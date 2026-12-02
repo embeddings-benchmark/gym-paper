@@ -9,7 +9,7 @@ import numpy as np
 from scipy.stats import rankdata, spearmanr
 
 from common import GENERATOR, JUDGE, TASKS, arena_battles, labels, ratings, records
-from plots import BLUE, GRAY, INK, save
+from plots import paper_style, BLUE, GRAY, INK, save
 
 IN_BOTH = {"intfloat/e5-mistral-7b-instruct": "e5-mistral-7b", "Alibaba-NLP/gte-Qwen2-7B-instruct": "gte-Qwen2-7B",
            "intfloat/multilingual-e5-large-instruct": "multilingual-e5-large",
@@ -48,23 +48,25 @@ gym = [np.mean([ratings(R[(JUDGE, "pointwise", GENERATOR)][t])[m] for t in TASKS
 lab = [np.mean([labels(t)[m] for t in TASKS]) for m in ours]
 by_human = rankdata([-human[m] for m in arena_models])
 
-fig, axes = plt.subplots(1, 2, figsize=(12, 5.6), gridspec_kw={"wspace": 0.3})
-for ax, scores, ylabel, color in ((axes[0], gym, "Rank by MTEB Gym", BLUE), (axes[1], lab, "Rank by MTEB's labels", GRAY)):
-    ranks = rankdata([-s for s in scores])
-    ax.plot([0, 9], [0, 9], color=GRAY, lw=1.5, ls=(0, (4, 3)), zorder=1)
-    ax.scatter(by_human, ranks, s=230, color=color, edgecolor="white", lw=1.5, zorder=3)
-    for m, x, y in zip(arena_models, by_human, ranks):
-        left = x >= 5.5  # points near the left edge get their name on the right
-        ax.annotate(IN_BOTH[m], (x, y), xytext=(12 if left else -12, 0), textcoords="offset points",
-                    ha="left" if left else "right", va="center", fontsize=12.5, color=INK)
-    rho = spearmanr(scores, [human[m] for m in arena_models])[0]
-    ax.text(0.97, 0.05, f"ρ = {rho:.2f}", transform=ax.transAxes, ha="right", fontsize=26, fontweight="bold",
-            color=color)
-    for axis in (ax.xaxis, ax.yaxis):
-        axis.set_ticks(range(1, 9))
-    ax.set_xlim(8.6, 0.4)
-    ax.set_ylim(8.6, 0.4)
-    ax.set_aspect("equal")
-    ax.set_xlabel("Rank by human votes (MTEB Arena)")
-    ax.set_ylabel(ylabel)
+# a slope chart as in Schmidt et al.'s Figure 5: the people's ranking in the middle, the gym's on the left and the
+# labels' on the right; a line joins each model's two ranks
+paper_style()
+fig, ax = plt.subplots(figsize=(3.0, 2.1))
+gym_rank = rankdata([-s for s in gym])
+lab_rank = rankdata([-s for s in lab])
+for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):
+    ax.plot([0, 1], [g, h], color=BLUE, lw=.9, marker="o", ms=2.5)
+    ax.plot([1, 2], [h, l], color=GRAY, lw=.9, marker="o", ms=2.5)
+    ax.text(1, h - .28, IN_BOTH[m], ha="center", va="bottom", fontsize=5.8, color=INK,
+            bbox=dict(boxstyle="square,pad=.05", fc="white", ec="none"))
+for x, name, scores, color in ((0, "MTEB Gym", gym, BLUE), (1, "People\n(Arena votes)", None, INK),
+                               (2, "MTEB's labels", lab, GRAY)):
+    ax.text(x, .1, name, ha="center", va="bottom", fontsize=7, fontweight="bold", color=color)
+    if scores is not None:
+        rho = spearmanr(scores, [human[m] for m in arena_models])[0]
+        ax.text(x, 9.05, f"$\\rho$ = {rho:.2f}", ha="center", va="top", fontsize=7, color=color)
+ax.set_ylim(9.4, -.4), ax.set_xlim(-.25, 2.25)
+ax.set_yticks(range(1, 9)), ax.set_xticks([])
+ax.spines[["bottom"]].set_visible(False)
+ax.set_ylabel("Rank")
 save(fig, "humans")
