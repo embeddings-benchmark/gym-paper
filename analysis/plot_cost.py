@@ -34,7 +34,7 @@ SERIES = (("original", ORANGE, "s", "Original queries"), (GENERATOR, BLUE, "o", 
 JUDGES = [("4B", "decider-4b"), ("9B", "JEV-9B"), ("27B", "JEV-27B"), ("35B", "JEV-35B")]
 WRITERS = [("DS", "DeepSeek-V4-Flash"), ("MM", "MiniMax-M2.7"), ("Q27B", "Qwen3.8-27B"), ("Q4B", "Qwen3.5-4B")]
 
-fig, axes = plt.subplots(1, 4, figsize=(6.3, 1.85), sharey=True, gridspec_kw=dict(wspace=.22))
+fig, axes = plt.subplots(1, 4, figsize=(6.3, 2.15), sharey=True, gridspec_kw=dict(wspace=.22))
 a, b, c, d = axes
 for queries, color, marker, _ in SERIES:
     a.plot(range(4), [overall((j, "pointwise", queries)) for _, j in JUDGES], color=color, marker=marker)
@@ -64,8 +64,8 @@ for ax, name, xlabel, title in ((c, "num_queries", "Queries per task", "(c) Quer
     ax.set_xlabel(xlabel)
     ax.set_title(title, loc="left")
 
-a.set_ylim(.85, 1.0)
-a.set_yticks([.85, .90, .95, 1.0], [".85", ".90", ".95", "1"])
+a.set_ylim(.90, 1.0)
+a.set_yticks([.90, .95, 1.0], [".90", ".95", "1"])
 a.set_ylabel("Agreement, overall")
 for queries, color, marker, label in SERIES:
     a.plot([], [], color=color, marker=marker, label=label)
