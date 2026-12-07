@@ -69,6 +69,8 @@ rows_of = {q: np.flatnonzero(d.q.to_numpy() == q) for q in queries}
 rows = []
 for name, (col, _) in METHODS.items():
     s = d[col].to_numpy()
+    if col == "qrel":
+        s = (s > 0).astype(float)   # a positive label or none, as Schmidt et al. score the labels
     boot = []
     for _ in range(2000):
         ix = np.concatenate([rows_of[q] for q in rng.choice(queries, len(queries))])
@@ -92,7 +94,8 @@ for lo, hi in zip(edges, edges[1:]):
     m = (d.gym >= lo) & (d.gym < hi)
     share.append(100 * useful[m].mean()), n.append(int(m.sum()))
 print("documents per grade bin:", n, [round(v) for v in share])
-lab = [100 * useful[d.qrel.to_numpy() == v].mean() for v in (0, 1)]
+lab = [100 * useful[d.qrel.to_numpy() <= 0].mean(), 100 * useful[d.qrel.to_numpy() > 0].mean()]
+print("useful among unlabelled / labelled:", [round(v, 1) for v in lab], "qrel values:", sorted(set(d.qrel)))
 xs = list(range(5)) + [5.9, 6.9]
 vals = share + lab
 cols = [BLUE] * 5 + [GRAY] * 2
