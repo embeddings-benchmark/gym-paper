@@ -1,5 +1,5 @@
 """Sensitivity, as Figure 6a of Schmidt et al.: the share of the 378 pairs of our 28 models that a metric separates on
-a task (paired t-test over the task's queries, p < .05), with the labels' nDCG@10 and with the gym's (JEV-27B,
+a task (paired t-test over the task's queries, p < .05; also with Holm's correction over the task's 378 pairs), with the labels' nDCG@10 and with the gym's (JEV-27B,
 pointwise grades), both on the task's 100 original queries. Mean over the tasks of each suite.
 
 Separating more pairs is not by itself being right: Section 5 tests whether the gym's choices match people's.
@@ -29,6 +29,16 @@ def label_ndcg(docs, rel, k=10):
     return ndcg(docs, rel, rel.values(), k)
 
 
+def holm(p, alpha=.05):
+    """Share of the tests that stay significant after Holm's correction over all of a task's pairs."""
+    n, rejected = len(p), 0
+    for k, v in enumerate(np.sort(p)):
+        if v > alpha / (n - k):
+            break
+        rejected += 1
+    return rejected / n
+
+
 R = None if os.path.exists(TABLES / "sensitivity.csv") and not os.environ.get("RECOMPUTE") else records()
 rows = [] if R else [{k: (v if k == "task" else float(v)) for k, v in r.items()}
                      for r in csv.DictReader(open(TABLES / "sensitivity.csv"))]
@@ -38,14 +48,20 @@ for task in TASKS if R else []:
     gym = np.array([[ndcg(top[m][q], grades[q], grades[q].values(), 10) for q in queries] for m in models])
     row = {"task": task, "queries": len(queries)}
     for name, s in (("labels", lab), ("gym", gym)):
-        sep = [ttest_rel(s[i], s[j]).pvalue < .05 if np.any(s[i] != s[j]) else False
-               for i, j in itertools.combinations(range(len(models)), 2)]
-        row[name] = 100 * float(np.mean(sep))
+        p = np.array([ttest_rel(s[i], s[j]).pvalue if np.any(s[i] != s[j]) else 1.0
+                      for i, j in itertools.combinations(range(len(models)), 2)])
+        row[name] = 100 * float(np.mean(p < .05))
+        row[name + "_holm"] = 100 * holm(p)
     rows.append(row)
     print(row, flush=True)
 if R:
     save_csv("sensitivity", rows)
-print("tasks where the gym separates more pairs:", sum(r["gym"] > r["labels"] for r in rows), "of", len(rows))
+for suffix in ("", "_holm"):
+    print(f"p < .05{' (Holm)' if suffix else ''}: labels {np.mean([r['labels' + suffix] for r in rows]):.1f}%, "
+          f"gym {np.mean([r['gym' + suffix] for r in rows]):.1f}%, the gym separates more on",
+          sum(r["gym" + suffix] > r["labels" + suffix] for r in rows), "of", len(rows), "tasks;",
+          "BRIGHT", " ".join(f"{np.mean([r[n + suffix] for r in rows if r['task'].startswith('Bright')]):.1f}"
+                             for n in ("labels", "gym")))
 
 paper_style()
 by = {r["task"]: r for r in rows}

@@ -4,7 +4,8 @@ Left, from mteb/gym-runs: FiQA2018 query q58, written by DeepSeek-V4-Flash from 
 doc 184070, is the one it is about), and an excerpt of the first result of Qwen3-Embedding-8B and of
 all-MiniLM-L6-v2 for it with JEV-27B's grades, then the gym's overall ranking over 28 tasks. Chosen as the generated
 query with the clearest gap between the two models among NFCorpus, TREC-COVID, CQADupStack Gaming, FiQA and SciFact.
-Right: the blind study of Schmidt et al. (tables/cohere_humans.csv, from cohere_humans.py), MTEB Arena (Spearman
+Right: the blind study of Schmidt et al. (the contests where only one of the gym and the labels matches the
+annotators, tables/cohere_head_to_head.csv, from cohere_humans.py), MTEB Arena (Spearman
 correlation with the human ranking on 8 models, from plot_humans.py) and TREC DL
 (data/trec_dl/significant_pairs.json). Sized to print at full text width with text of about 6.5pt or more; the
 script stops if any text leaves its card or touches a grade."""
@@ -29,7 +30,9 @@ RANKING = [(1, "Qwen3-8B", 82.7), (2, "Qwen3-4B", 81.6), (3, "Linq-Mistral", 81.
 # Short names: Qwen3-Embedding-8B/4B, Linq-Embed-Mistral (the caption gives the full names)
 ARENA = {"gym": .86, "labels": .76}  # plot_humans.py, 8 models
 
-agree = {r["Method"]: float(r["Agreement"]) for r in csv.DictReader(open(TABLES / "cohere_humans.csv"))}
+head = next(r for r in csv.DictReader(open(TABLES / "cohere_head_to_head.csv"))
+            if (r["A"], r["B"]) == ("Gym pointwise", "Labels"))
+WINS, CHANCE = float(head["A wins"]), .55  # chance: the labels tie more often than the gym, so it is not .5
 trec = json.loads((DATA / "trec_dl" / "significant_pairs.json").read_text())["real pointwise Holm"]
 assert trec["same_order"] == trec["pairs"], "the figure claims all pairs"
 
@@ -123,7 +126,7 @@ for n, model, score in RANKING:
 
 # people: the gym against the labels
 R = fig.add_axes([(SPLIT + 1.15) / W, .38, (W - SPLIT - 1.5) / W, .53])
-groups = [("Agreement with annotators", agree["Gym pointwise"], agree["Labels"], "{:.0%}"),
+groups = [("Closer to annotators", WINS, 1 - WINS, "{:.0%}"),
           ("Correlation with Arena votes", ARENA["gym"], ARENA["labels"], "{:.2f}")]
 for gi, (title, gym, lab, fmt) in enumerate(groups):
     base = (len(groups) - 1 - gi) * 2.9
@@ -134,8 +137,8 @@ for gi, (title, gym, lab, fmt) in enumerate(groups):
                color=BLUE if k == 0 else GRAY)
         R.text(-.03, y, name, va="center", ha="right", fontsize=12)
     R.text(-.6, base + 1.5, title, fontsize=12, fontweight="bold", va="bottom")
-    if gi == 0:
-        R.plot([.5, .5], [base - .45, base + 1.3], color=GRAY, ls=(0, (3, 3)), lw=1.3)  # chance
+    if gi == 0:  # the gym's share by chance
+        R.plot([CHANCE, CHANCE], [base + .85 - .43, base + .85 + .43], color="white", ls=(0, (2, 2)), lw=1.4)
 R.set_xlim(0, 1.15), R.set_ylim(-.5, 4.6), R.axis("off")
 fig.text((SPLIT + .3) / W, .27, "On TREC DL, MTEB Gym picks the\nsame winner as NIST's experts on\n"
          f"all {trec['pairs']} model pairs where their\nlabels differ significantly.", fontsize=11, va="top",

@@ -88,6 +88,7 @@ write("cohere_humans", [{"Method": r["Metric"], "Contests": r["Contests"], "Agre
                         for r in rows],
       "How often the annotators' majority sides with each method's choice of top-5 list in the blind study of "
       "\\citet{schmidt2026rcp}, on NanoBEIR, BRIGHT and ViDoRe queries. Labels are the tasks' own relevance labels. "
-      "The 95\\% interval is clustered by query. In the 169 contests where only one of the labels and the gym (pointwise) "
+      "The 95\\% interval is clustered by query. Most contests were drawn where RCP-nDCG and the labels disagree, "
+      "which lowers the labels' agreement (84\\% on the other contests). In the 169 contests where only one of the labels and the gym (pointwise) "
       "matches the majority, it is the gym in 76\\% (95\\% CI 69--82\\%).",
       rules=(2,))
