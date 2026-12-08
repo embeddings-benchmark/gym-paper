@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Gym} & \textbf{Same order} & \textbf{$\tau$} & \textbf{Significant} \\
+\midrule
+real, pointwise & .873 & .746 & 134/134 \\
+real, pairwise & .812 & .624 & 133/134 \\
+generated, pointwise & .746 & .492 & 118/134 \\
+generated, pairwise & .770 & .540 & 122/134 \\
+\midrule
+NIST 2019 vs 2020 & .852 & .704 &  \\
+\bottomrule
+\end{tabular}
+\caption{Agreement between the gym's ranking of 28 models and the ranking from NIST's expert labels on TREC DL 2019--2020 (97 queries). Same order is the share of the 378 model pairs that both rankings order the same way. The last row Significant counts the pairs ordered as NIST does among those whose NIST scores differ significantly (paired t-test over queries, Holm-corrected, $p < .05$). The last row compares NIST's ranking on the 2019 queries with its ranking on the 2020 queries.}
+\label{tab:trec_dl}
+\end{table}

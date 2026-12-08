@@ -1,0 +1,28 @@
+# Human study: commitment made before the first rating
+
+Date: 2026-12-08 (UTC). No rating had been collected. This replaces the hashes of 2026-12-07: the rating app now
+lets annotators look ahead without rating, and a two-question practice list was added. The questions, the
+assignment and the analysis script are unchanged.
+
+The study's pre-registration, its analysis script, the questions, the assignment of annotators and the rating app
+are fixed as of this date. Their contents stay private until the last rating is in, so that annotators cannot
+learn the hypotheses or which questions are generated. The SHA-256 of each file is recorded here, and the files
+will be released unchanged with the paper.
+
+```
+32df7178ea723e9796fe1d6868c5b59fd2cfda0f1feeb7acb66a66b4561ebaf5  PREREGISTRATION.md
+6dcc0f1ad0ad89415ab9dc7090c439e2025b031dbbdec407b6e063a15ce7e986  analyze.py
+310acc76313d74892c971d8df8568f42b5243b4e37d9be2b6f745580545fdcb4  build_study.py
+d242fb048116ef2c37f3f61e1c0951114d7c3e07a1cfef845fa579c72bdb51ae  export_app_data.py
+495f95e26a6d7b46826da66a2331a273d922dc557942f82a3934faedf4120f32  method_grades.py
+c5334949d25c28c603eb1d2d8bf7248aee50457da8735b16f53f8239b8d6c648  assignment.csv
+2bd0e62364bee01a8af0ec754f1941ede326690bb1f4e591436a0f539d89d2e9  attention.jsonl
+84a636f075bd6bb64bbb020b7a8217c104650e76162c4e63127bfd7dfbad0893  items.jsonl
+fa1a801838389793ba8608eb5021e72c345b6cb4272e952e80b3be12a3cae28f  method_grades.jsonl
+2f2c2441a7e27d75c1e8f60af6e8d0deb75f5be6342023e04699ed046940895f  summary.txt
+2249676beeab7961daa68ac18cc1313c3ddb3ebb94a5e6defd53a01a716658f4  app/app.py
+782a3534f399ce9bf72d9af35d8768de2aefff252b5e964b4955f71b42774db5  app/GUIDELINES.md
+d2b8c11e9b6a66a0f7a1e9ca65b6026698c99c60dbde4bc328e1d2b48fc9b05b  app/data/items.json
+0211fd0e4850dd1404ad395476091d60f9f17833c6e5d8122620247ca5303889  app/data/queue.json
+2b0b3573f2f1f289c12f24cb45c91cf3d1894a81a9141921330741b806c9dcd7  prereg_bundle_2026-12-08.tar.gz
+```

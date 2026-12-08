@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 from common import GENERATOR, JUDGE, TASKS, ratings, records, runs_folder
-from plots import BLUE, INK, ORANGE, save
+from plots import BLUE, INK, ORANGE, paper_style, save
 
 R = records()
 recs = R[(JUDGE, "pairwise", GENERATOR)]
@@ -41,16 +41,17 @@ print("verdicts used:", int(count.sum() / 2))
 
 cmap = LinearSegmentedColormap.from_list("ob", [ORANGE, "#ffffff", BLUE])
 names = [m.split("/")[-1].replace("baseline-bm25s", "BM25") for m in models]
-fig, ax = plt.subplots(figsize=(13, 11.5))
+paper_style()
+fig, ax = plt.subplots(figsize=(6.3, 5.7), layout="constrained")
 im = ax.imshow(win, cmap=cmap, vmin=0, vmax=1)
-ax.set_xticks(range(len(models)), names, rotation=90, fontsize=11)
-ax.set_yticks(range(len(models)), names, fontsize=11)
+ax.set_xticks(range(len(models)), names, rotation=90, fontsize=7.5)
+ax.set_yticks(range(len(models)), names, fontsize=7.5)
 ax.tick_params(length=0)
 ax.xaxis.tick_top()
 for side in ax.spines.values():
     side.set_visible(False)
 bar = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, ticks=[0, 0.5, 1])
-bar.ax.set_yticklabels(["row loses", "even", "row wins"], fontsize=13)
+bar.ax.set_yticklabels(["row loses", "even", "row wins"], fontsize=8)
 bar.outline.set_visible(False)
-ax.set_xlabel("Ordered by the gym's overall rank, best first", fontsize=15, color=INK, labelpad=10)
+ax.set_xlabel("Ordered by the gym's overall rank, best first", fontsize=9, color=INK, labelpad=6)
 save(fig, "win_rates")
