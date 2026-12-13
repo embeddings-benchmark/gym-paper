@@ -26,3 +26,12 @@ d2b8c11e9b6a66a0f7a1e9ca65b6026698c99c60dbde4bc328e1d2b48fc9b05b  app/data/items
 0211fd0e4850dd1404ad395476091d60f9f17833c6e5d8122620247ca5303889  app/data/queue.json
 2b0b3573f2f1f289c12f24cb45c91cf3d1894a81a9141921330741b806c9dcd7  prereg_bundle_2026-12-08.tar.gz
 ```
+
+## Changes after the first rating
+
+2026-12-13 (UTC). The first rating was collected on 2026-12-09. `PREREGISTRATION.md` gained one dated entry under
+"Changes after the first rating". No other file changed.
+
+```
+3553c02ac835a0c24c2cfa1d87f3a692f925ab36f7a876081957b7a4b1b7d2c3  PREREGISTRATION.md
+```
