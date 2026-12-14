@@ -35,3 +35,10 @@ d2b8c11e9b6a66a0f7a1e9ca65b6026698c99c60dbde4bc328e1d2b48fc9b05b  app/data/items
 ```
 3553c02ac835a0c24c2cfa1d87f3a692f925ab36f7a876081957b7a4b1b7d2c3  PREREGISTRATION.md
 ```
+
+2026-12-14 (UTC). `PREREGISTRATION.md` gained three more dated entries under "Changes after the first rating".
+No other file changed.
+
+```
+137d76671e069de35ff75ae7633546c993d4bae95ae4344e947537db4df8c9d2  PREREGISTRATION.md
+```
