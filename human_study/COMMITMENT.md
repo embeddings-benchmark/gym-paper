@@ -70,3 +70,10 @@ first rating". No other file changed.
 ```
 d4ef1d13e4933604b0296f8eb370c689ffac42a80821f0a23e7b2b3dbedcfc68  PREREGISTRATION.md
 ```
+
+2026-12-17 (UTC), fourth change of the day. `PREREGISTRATION.md` gained one more dated entry under "Changes after the
+first rating". No other file changed.
+
+```
+cc7a1ca80a7f42cb839b7bcceef98570395a9103bc46ae9ee5f0a066dfd626c8  PREREGISTRATION.md
+```
