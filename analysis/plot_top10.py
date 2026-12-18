@@ -26,7 +26,7 @@ for m in models:
     if a > TOP and b > TOP:
         continue
     same = abs(a - b) <= 1
-    color = BLUE if same else ORANGE
+    color = BLUE if same else GRAY
     ya, yb = min(a, TOP + 3), min(b, TOP + 3)
     ax.plot([0, 1], [ya, yb], color=color, lw=1.2 if same else 1, alpha=0.9, solid_capstyle="round")
     if a <= TOP:

@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from common import GENERATOR, JUDGE, TABLES, TASKS, overall_agreement, ratings, records
-from plots import BLUE, ORANGE, paper_style, save
+from plots import BLUE, ORIG, paper_style, save
 
 paper_style()
 R = records()
@@ -33,7 +33,7 @@ def read(name):
     return out
 
 
-SERIES = (("original", ORANGE, "s", "Original queries"), (GENERATOR, BLUE, "o", "Generated queries"))
+SERIES = (("original", ORIG, "s", "Original queries"), (GENERATOR, BLUE, "o", "Generated queries"))
 JUDGES = [("4B", "decider-4b"), ("9B", "JEV-9B"), ("27B", "JEV-27B"), ("35B", "JEV-35B")]
 WRITERS = [("DS", "DeepSeek-V4-Flash"), ("MM", "MiniMax-M2.7"), ("Q27B", "Qwen3.8-27B"), ("Q4B", "Qwen3.5-4B")]
 
@@ -58,8 +58,8 @@ a.set_xticks(range(4), [size for size, _ in JUDGES])
 a.set_xlabel("Judge size")
 a.set_title("(a) Judge", loc="left")
 
-b.axhline(overall((JUDGE, "pointwise", "original")), color=ORANGE, lw=1)
-b.axhline(PER_TASK[("original", "original")], color=ORANGE, lw=1, ls=DASH)
+b.axhline(overall((JUDGE, "pointwise", "original")), color=ORIG, lw=1)
+b.axhline(PER_TASK[("original", "original")], color=ORIG, lw=1, ls=DASH)
 b.plot(range(4), [overall((JUDGE, "pointwise", w)) for _, w in WRITERS], color=BLUE, marker="o", ls="none")
 b.plot(range(4), [PER_TASK[(w, w)] for _, w in WRITERS], color=BLUE, marker="o", mfc="white", ls="none")
 b.set_xticks(range(4), [name for name, _ in WRITERS])

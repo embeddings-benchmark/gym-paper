@@ -3,14 +3,14 @@ generator was shown, original queries against their relevant documents (positive
 
 Overlap is word n-gram containment, as in MTEB-gym PR #121: the share of the query's word n-grams (n = 1..4,
 case and punctuation ignored) that occur in a document; the maximum over the query's documents. High overlap means
-a query can be matched by its words alone, which favours BM25. Writes data/query_overlap.csv (all n) and
-tables/query_overlap.tex (n = 1, 2)."""
+a query can be matched by its words alone, which favours BM25. Also the mean number of words per query. Writes
+data/query_overlap.csv (all n, words) and tables/query_overlap.tex (words, n = 1, 2)."""
 import ast, csv, glob, json, random, re, sys
 from pathlib import Path
 
 import mteb
 
-from common import write
+from common import save_csv
 from plots import NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +86,9 @@ for task in [t for t in (sys.argv[1:] or TASKS) if t not in done]:
     gq = json.load(open(f))["queries"]
     seeds = lambda s: s if isinstance(s, list) else ast.literal_eval(s)
     g = [containment(q["text"], [text[d] for d in seeds(q["seed_doc_ids"]) if d in text]) for q in gq]
-    row = {"task": task, "n_original": len(o), "n_generated": len(g)}
+    row = {"task": task, "n_original": len(o), "n_generated": len(g),
+           "original_words": round(mean([len(words(queries[q])) for q in orig[:SAMPLE]]), 1),
+           "generated_words": round(mean([len(words(q["text"])) for q in gq]), 1)}
     for n in N:
         row[f"original_{n}gram"] = round(mean([x[n] for x in o]), 3)
         row[f"generated_{n}gram"] = round(mean([x[n] for x in g]), 3)
@@ -99,14 +101,29 @@ with open(out, "w", newline="") as fh:
     w.writeheader(), w.writerows(rows)
 print("wrote", out)
 
-table = [{"Task": NAMES.get(r["task"], r["task"]), "Real 1": r["original_1gram"], "Gen. 1": r["generated_1gram"],
+table = [{"Task": NAMES.get(r["task"], r["task"]), "Real w.": r["original_words"], "Gen. w.": r["generated_words"],
+          "Real 1": r["original_1gram"], "Gen. 1": r["generated_1gram"],
           "Real 2": r["original_2gram"], "Gen. 2": r["generated_2gram"]} for r in rows]
 table.append({"Task": "Mean", **{k: sum(r[k] for r in table) / len(table) for k in list(table[0])[1:]}})
-write("query_overlap", table,
-      "How much of each query is copied from its documents. Each cell is the mean share of a query's words (1) or "
-      "two-word phrases (2) that occur in one of its documents, taking the highest share over its documents. Real "
-      "queries are compared with their relevant documents (up to 300 queries per task), and generated (Gen.) queries "
-      "with the documents the query writer read.",
-      rules=(len(table) - 1,))
-tex = ROOT / "tables" / "query_overlap.tex"  # five columns of task names and numbers: tighter spacing to fit a column
-tex.write_text(tex.read_text().replace(r"\setlength{\tabcolsep}{5pt}", r"\setlength{\tabcolsep}{3pt}"))
+save_csv("query_overlap", table)
+
+
+def cells(r):
+    shares = [f"{r[k]:.2f}".lstrip("0") for k in ("Real 1", "Gen. 1", "Real 2", "Gen. 2")]
+    return " & ".join([r["Task"], f"{r['Real w.']:.0f}", f"{r['Gen. w.']:.0f}", *shares]) + r" \\"
+
+
+# seven columns in one text column: grouped heads, small type, tight spacing, shares to two places
+tex = [r"\begin{table}[!tb]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrrr}", r"\toprule",
+       r"& \multicolumn{2}{c}{\textbf{Length}} & \multicolumn{2}{c}{\textbf{Words}} & \multicolumn{2}{c}{\textbf{Phrases}} \\",
+       r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
+       r"\textbf{Task} & Real & Gen. & Real & Gen. & Real & Gen. \\", r"\midrule",
+       *[cells(r) for r in table[:-1]], r"\midrule", cells(table[-1]), r"\bottomrule", r"\end{tabular}",
+       r"\caption{Length of the queries and how much of each is copied from its documents, for the tasks' own (Real) and "
+       r"the generated (Gen.) queries. Length: mean number of words per query. Words and phrases: mean "
+       r"share of a query's words, or of its two-word phrases, that occur in one of its documents, taking the highest "
+       r"share over its documents. Real queries are compared with their relevant documents (up to 300 queries per "
+       r"task), and generated queries with the documents the query writer read.}",
+       r"\label{tab:query_overlap}", r"\end{table}"]
+(ROOT / "tables" / "query_overlap.tex").write_text("\n".join(tex) + "\n")
+print("\n".join(tex))

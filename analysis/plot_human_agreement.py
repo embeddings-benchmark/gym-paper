@@ -76,7 +76,7 @@ for sig in (False, True):
               s=9 if sig else 6, color=BLUE if sig else LIGHT, edgecolor="white" if sig else "none", lw=.3,
               zorder=3 if sig else 2, label="NIST-significant" if sig else "not significant")
 b.axhline(0, color=INK, lw=.6)
-b.axhspan(-10, 0, color="#fdeee4", lw=0, zorder=0)  # where the gym would pick the other model
+b.axhspan(-10, 0, color="#eef0f3", lw=0, zorder=0)  # where the gym would pick the other model
 right = sum(p["gym_real_pointwise"] > 0 for p in pairs if p["holm"])
 total = sum(p["holm"] for p in pairs)
 b.text(29.5, 6, f"Gym agrees on\n{'all ' if right == total else ''}{right} of {total}\nsignificant pairs", ha="right",
