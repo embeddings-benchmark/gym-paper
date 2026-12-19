@@ -138,17 +138,17 @@ R = fig.add_axes([(SPLIT + .3) / W, .03, RW / W, .93])
 R.set_xlim(0, RW), R.set_ylim(0, RH), R.axis("off")
 NAME, BAR0R, BARW_R, BARH = .58, .66, 1.3, .18  # right edge of the names, start, full width and height of the bars
 GROUPS = []
-# each group: what was judged, what the bars show, the bars, and the gym's share by chance (drawn as a dashed tick).
+# each group: whose judgments, what the bars show, the bars, and the gym's share by chance (drawn as a dashed tick).
 # "MTEB" is the ranking from MTEB's relevance labels; the blind study's labels are those of its own datasets.
 if STUDY is not None:  # chance: annotators who chose between the two models at random
-    GROUPS.append(("MTEB tasks", "annotators side with", [("Gym", STUDY, f"{STUDY:.0%}"),
-                                                          ("MTEB", 1 - STUDY, f"{1 - STUDY:.0%}")], .5))
-GROUPS += [("Rerankers", "annotators side with", [("Gym", WINS, f"{WINS:.0%}"),
-                                                  ("Labels", 1 - WINS, f"{1 - WINS:.0%}")], CHANCE),
-           ("MTEB Arena", "correlation with votes", [("Gym", ARENA["gym"], f"{ARENA['gym']:.2f}".lstrip("0")),
+    GROUPS.append(("Our human study", "sides with", [("Gym", STUDY, f"{STUDY:.0%}"),
+                                                     ("MTEB", 1 - STUDY, f"{1 - STUDY:.0%}")], .5))
+GROUPS += [("Prior human study", "sides with", [("Gym", WINS, f"{WINS:.0%}"),
+                                                ("Labels", 1 - WINS, f"{1 - WINS:.0%}")], CHANCE),
+           ("MTEB Arena votes", "correlation", [("Gym", ARENA["gym"], f"{ARENA['gym']:.2f}".lstrip("0")),
                                                      ("MTEB", ARENA["labels"], f"{ARENA['labels']:.2f}".lstrip("0"))],
             None),
-           ("TREC DL", "same winner as experts",
+           ("TREC DL experts", "same winner in",
             [("Gym", trec["same_order"] / trec["pairs"], f"all {trec['pairs']} pairs")], None)]
 HEAD_Y = R.transData.inverted().transform(L.transData.transform((0, TOP + 3.8)))[1]  # level with the step headers
 R.text(0, HEAD_Y, "Human judgments", fontsize=HEAD, fontweight="bold", va="center", color=GYM_DARK)
