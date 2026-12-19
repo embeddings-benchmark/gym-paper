@@ -58,13 +58,13 @@ for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):
     ax.plot([0, 1], [g, h], color=GYM, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
     ax.plot([1, 2], [h, l], color=GRAY, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
     ax.plot([1], [h], "o", color=INK, ms=3.4, zorder=3)
-    ax.text(-.09, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=8, color=INK)
-    ax.text(2.09, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=8, color=INK)
+    ax.text(-.09, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=9, color=INK)
+    ax.text(2.09, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=9, color=INK)
 for x, name, scores, color in ((0, "Gym", gym, GYM), (1, "Arena", None, INK), (2, "Labels", lab, GRAY)):
-    ax.text(x, -.05, name, ha="center", va="bottom", fontsize=9, fontweight="bold", color=color)
+    ax.text(x, -.05, name, ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=color)
     if scores is not None:  # each ranking's agreement with the people, written under the gap it spans
         rho = spearmanr(scores, [human[m] for m in arena_models])[0]
-        ax.text((x + 1) / 2, 9.0, f"$\\rho$ = {rho:.2f}".replace("0.", "."), ha="center", va="top", fontsize=9.5,
+        ax.text((x + 1) / 2, 9.0, f"ρ = {rho:.2f}".replace("0.", "."), ha="center", va="top", fontsize=10,
                 fontweight="bold", color=color)
 ax.set_ylim(9.9, -.5), ax.set_xlim(-1.3, 3.3)
 ax.axis("off")

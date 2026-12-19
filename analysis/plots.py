@@ -54,8 +54,8 @@ plt.rcParams.update({
 
 
 def paper_style():
-    """Figures drawn at their printed size: the sans-serif of Figure 1 (Liberation Sans), 8pt labels (nothing printed
-    below 7pt), thin axes and lines, grid-free panels. Call before creating the figure; sizes are then the paper's."""
+    """Figures drawn at their printed size: the sans-serif of Figure 1 (Liberation Sans), 9pt labels (nothing printed
+    below 8pt), thin axes and lines, grid-free panels. Call before creating the figure; sizes are then the paper's."""
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],
@@ -63,13 +63,14 @@ def paper_style():
         "mathtext.rm": "Liberation Sans",
         "mathtext.it": "Liberation Sans:italic",
         "mathtext.bf": "Liberation Sans:bold",
-        "font.size": 8,
-        "axes.titlesize": 8.5,
+        "mathtext.cal": "Liberation Sans",
+        "font.size": 9,
+        "axes.titlesize": 9.5,
         "axes.titleweight": "bold",
-        "axes.labelsize": 8,
-        "xtick.labelsize": 7.5,
-        "ytick.labelsize": 7.5,
-        "legend.fontsize": 7.5,
+        "axes.labelsize": 9,
+        "xtick.labelsize": 8.5,
+        "ytick.labelsize": 8.5,
+        "legend.fontsize": 8.5,
         "axes.linewidth": .6,
         "xtick.major.width": .6,
         "ytick.major.width": .6,

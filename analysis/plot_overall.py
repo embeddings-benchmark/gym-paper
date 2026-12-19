@@ -27,12 +27,13 @@ def draw(ax, color):
                lw=.4, zorder=3)
     top = ["Qwen/Qwen3-Embedding-8B", "Qwen/Qwen3-Embedding-4B", "Linq-AI-Research/Linq-Embed-Mistral"]
     for i, m in enumerate(top):  # the top three are the same by both: numbered here, named below right
-        ax.annotate(f"{i + 1}", (by_label[m], by_gym[m]), xytext=(-5, 2), textcoords="offset points", fontsize=8,
+        ax.annotate(f"{i + 1}", (by_label[m], by_gym[m]), xytext=(-5, 2), textcoords="offset points", fontsize=9,
                     color=INK, ha="right", va="bottom")
-    names = "\n".join(f"{i + 1}  {m.split('/')[-1]}" for i, m in enumerate(top))
-    ax.text(.97, .04, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
+    names = "\n".join(f"{i + 1}  {m.split('/')[-1].replace('-Embedding', '').replace('-Embed', '')}"  # short, as in Fig. 1
+                      for i, m in enumerate(top))
+    ax.text(.99, .03, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=8.5,
             color=INK, linespacing=1.3)
-    ax.text(.04, .96, f"Spearman $\\rho$ = {rho:.2f}".replace("0.", "."), transform=ax.transAxes, fontsize=8.5, color=color,
+    ax.text(.04, .96, f"Spearman ρ = {rho:.2f}".replace("0.", "."), transform=ax.transAxes, fontsize=9, color=color,
             va="top")
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_ticks([1, 7, 14, 21, 28])
@@ -43,6 +44,6 @@ def draw(ax, color):
 
 
 paper_style()
-fig, ax = plt.subplots(figsize=(3.0, 2.12), layout="constrained")
+fig, ax = plt.subplots(figsize=(2.6, 2.25), layout="constrained")
 draw(ax, MAIN)
 save(fig, "overall")

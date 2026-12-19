@@ -86,7 +86,7 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.03, 1.85), layout="constrained", gridspec_kw=dict(width_ratios=[1.9, 1]))
+fig, (a, b) = plt.subplots(1, 2, figsize=(3.03, 1.85), layout="constrained", gridspec_kw=dict(width_ratios=[1.75, 1]))
 # (a): the share annotators rate useful, for documents grouped by the gym's grade and by the labels
 edges = [0, 1, 2, 3, 4, 5.01]
 share, n = [], []
@@ -96,16 +96,17 @@ for lo, hi in zip(edges, edges[1:]):
 print("documents per grade bin:", n, [round(v) for v in share])
 lab = [100 * useful[d.qrel.to_numpy() <= 0].mean(), 100 * useful[d.qrel.to_numpy() > 0].mean()]
 print("useful among unlabelled / labelled:", [round(v, 1) for v in lab], "qrel values:", sorted(set(d.qrel)))
-xs = list(range(5)) + [5.9, 6.9]
+xs = list(range(5)) + [6.2, 7.5]
 vals = share + lab
 cols = [GYM] * 5 + [GRAY] * 2
-a.bar(xs, vals, width=.72, color=cols)
+a.bar(xs, vals, width=.84, color=cols)
 for x, v in zip(xs, vals):
-    a.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=8, color=INK)
-a.set_xticks(xs, ["0–1", "1–2", "2–3", "3–4", "4–5", "no", "yes"], fontsize=6.8)
-a.text(2, -15, "Gym's grade", ha="center", va="top", fontsize=8, color=GYM, transform=a.transData, clip_on=False)
-a.text(6.4, -15, "Labelled", ha="center", va="top", fontsize=8, color=GRAY, transform=a.transData, clip_on=False)
-a.set_xlim(-.6, 7.5), a.set_ylim(0, 105)
+    a.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=9, color=INK)
+# the grade bars are bins, so their ticks sit on the bin edges
+a.set_xticks([-.5, .5, 1.5, 2.5, 3.5, 4.5, 6.2, 7.5], ["0", "1", "2", "3", "4", "5", "no", "yes"])
+a.text(2, -21, "Gym's grade", ha="center", va="top", fontsize=9, color=GYM, transform=a.transData, clip_on=False)
+a.text(6.85, -21, "Labelled", ha="center", va="top", fontsize=9, color=GRAY, transform=a.transData, clip_on=False)
+a.set_xlim(-.7, 8.1), a.set_ylim(0, 105)
 a.set_yticks([0, 50, 100])
 a.set_ylabel("Rated useful (%)")
 a.set_title("(a) Useful documents", loc="left")
@@ -116,11 +117,11 @@ vals = [r["AUC"] for r in rows]
 for i, (name, v) in enumerate(zip(names, vals)):
     y = -1.15 * i
     b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.55)
-    b.text(.505, y + .33, name.replace("MTEB Gym", "Gym"), fontsize=8, color=INK, va="bottom")
-    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=8, color=INK)
+    b.text(.505, y + .33, name.replace("MTEB Gym", "Gym"), fontsize=9, color=INK, va="bottom")
+    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=9, color=INK)
 b.set_xlim(.5, 1.08), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
 b.set_ylim(-2.65, .95), b.set_yticks([])
 b.spines["left"].set_visible(False)
-b.set_xlabel("AUC (chance .5)")
-b.set_title("(b) Separation", loc="left")
+b.set_xlabel("(.5 is chance)")
+b.set_title("(b) AUC", loc="left")
 save(fig, "document_grades")

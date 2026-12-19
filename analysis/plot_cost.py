@@ -50,6 +50,7 @@ def read_per_task(name):
 
 DASH = (0, (3, 1.5))
 fig, axes = plt.subplots(1, 4, figsize=(6.3, 1.9), sharey=True, layout="constrained")
+fig.get_layout_engine().set(w_pad=.07)  # room between the panels' outer tick labels
 a, b, c, d = axes
 for queries, color, marker, _ in SERIES:
     a.plot(range(4), [overall((j, "pointwise", queries)) for _, j in JUDGES], color=color, marker=marker)
@@ -91,6 +92,6 @@ for queries, color, marker, label in SERIES:
     a.plot([], [], color=color, marker=marker, label=label)
 a.plot([], [], color=INK, label="Overall ranking")
 a.plot([], [], color=INK, ls=DASH, marker="o", mfc="white", label="Single tasks (mean)")
-fig.legend(*a.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, 1.0), ncol=4, fontsize=8,
+fig.legend(*a.get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, 1.0), ncol=4, fontsize=9,
            handlelength=2, borderaxespad=0)
 save(fig, "cost")

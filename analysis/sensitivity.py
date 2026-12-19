@@ -72,9 +72,9 @@ for k, (name, color) in enumerate((("labels", GRAY), ("gym", GYM))):
     vals = [np.mean([by[t][name] for t in tasks]) for _, tasks in groups]
     ax.bar(x + (k - .5) * .38, vals, width=.38, color=color, label="Labels" if name == "labels" else "MTEB Gym")
     for xi, v in zip(x, vals):
-        ax.text(xi + (k - .5) * .38, v + 1.5, f"{v:.0f}", ha="center", fontsize=7.5, color=INK)
+        ax.text(xi + (k - .5) * .38, v + 1.5, f"{v:.0f}", ha="center", fontsize=8.5, color=INK)
 ax.set_xticks(x, [g for g, _ in groups])
 ax.set_ylim(0, 100), ax.set_yticks([0, 25, 50, 75, 100])
 ax.set_ylabel("Pairs separated (%)")
-ax.legend(loc="lower left", bbox_to_anchor=(0, .98), fontsize=8, ncol=2, handlelength=1, borderaxespad=0)
+ax.legend(loc="lower left", bbox_to_anchor=(0, .98), fontsize=9, ncol=2, handlelength=1, borderaxespad=0)
 save(fig, "sensitivity")

@@ -42,11 +42,11 @@ ticks, y = [], 0.
 for row in ROWS:
     if row[0] == "head":
         y += .35 if ticks else 0  # a little air above each group after the first
-        ax.text(0, y + .1, row[1], ha="left", va="center", fontsize=8.5, color=INK)
+        ax.text(0, y + .1, row[1], ha="left", va="center", fontsize=9, color=INK)
     else:
         name, value, color = row
         ax.barh(y, value, height=.72, color=color)
-        ax.text(value - 2, y, f"{value:.0f}%", ha="right", va="center", fontsize=9, fontweight="bold", color="white")
+        ax.text(value - 2, y, f"{value:.0f}%", ha="right", va="center", fontsize=9.5, fontweight="bold", color="white")
         ticks.append((y, name))
     y += 1
 ax.set_yticks([t for t, _ in ticks], [n for _, n in ticks]); ax.set_ylim(y - .45, -.5)

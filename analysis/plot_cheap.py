@@ -36,14 +36,13 @@ ax.scatter(x, y, s=26, color=GYM, edgecolor="white", lw=.4, zorder=3)
 for m in ("sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s",
           "minishlab/potion-retrieval-32M"):
     i = models.index(m)
-    left = m.endswith(("MiniLM-L6-v2", "Embedding-8B"))  # labels that would hit the inset or the edge go upper left
-    ax.annotate(m.split("/")[-1].replace("baseline-bm25s", "BM25"), (x[i], y[i]), xytext=(-5, 4) if left else (5, -7),
-                textcoords="offset points", fontsize=8, color=INK, ha="right" if left else "left")
-ax.text(0.04, 0.96, f"Same ranking: $\\rho$ = {rho:.3f}".replace("0.", "."), transform=ax.transAxes, va="top",
-        fontsize=9.5, fontweight="bold", color=GYM)
+    left = m.endswith("Embedding-8B")  # labels that would hit the inset or the edge go upper left
+    ax.annotate(m.split("/")[-1].replace("baseline-bm25s", "BM25"), (x[i], y[i]), xytext=(-6, 5) if left else (6, -8),
+                textcoords="offset points", fontsize=8.5, color=INK, ha="right" if left else "left")
+ax.text(0.04, 0.96, f"Same ranking: ρ = {rho:.3f}".replace("0.", "."), transform=ax.transAxes, va="top",
+        fontsize=10, fontweight="bold", color=GYM)
 ax.text(0.04, 0.85, f"with {calls_full / calls_cheap:.0f}× fewer judge calls\n({calls_full / 1e3:.0f}k → {calls_cheap / 1e3:.0f}k)",
-        transform=ax.transAxes, va="top", fontsize=8.5, color=INK, linespacing=1.3)
-ax.text(.97, .05, "dashed: equal score", transform=ax.transAxes, ha="right", va="bottom", fontsize=8, color=GRAY)
+        transform=ax.transAxes, va="top", fontsize=9, color=INK, linespacing=1.3)
 ax.set_xlabel("Gym score with 100 queries per task")
 ax.set_ylabel("Gym score with 10 queries")
 

@@ -7,7 +7,7 @@ query with the clearest gap between the two models among NFCorpus, TREC-COVID, C
 Right: the blind study of Schmidt et al. (the contests where only one of the gym and the labels matches the
 annotators, tables/cohere_head_to_head.csv, from cohere_humans.py), MTEB Arena (Spearman
 correlation with the human ranking on 8 models, from plot_humans.py) and TREC DL
-(data/trec_dl/significant_pairs.json). Sized to print at full text width with text of about 6.5pt or more; the
+(data/trec_dl/significant_pairs.json). Sized to print at full text width with text of 8pt or more; the
 script stops if any text leaves its card or touches a grade."""
 
 import csv
@@ -36,13 +36,13 @@ WINS, CHANCE = float(head["A wins"]), .55  # chance: the labels tie more often t
 trec = json.loads((DATA / "trec_dl" / "significant_pairs.json").read_text())["real pointwise Holm"]
 assert trec["same_order"] == trec["pairs"], "the figure claims all pairs"
 
-W, H = 9.2, 3.5  # inches; printed at text width (6.3in), so 10.5pt here is 7.2pt on the page
+W, H = 9.2, 3.8  # inches; printed at text width (6.3in), so 11.7pt here is 8pt on the page
 SPLIT = 6.05  # where the left panel ends
 fig = plt.figure(figsize=(W, H))
 UNITS = 15.5  # left-panel data units per inch
 L = fig.add_axes([.1 / W, .02, (SPLIT - .2) / W, .94])
 L.set_xlim(0, (SPLIT - .2) * UNITS), L.set_ylim(0, .94 * H * UNITS), L.axis("off")
-SMALL, BODY, HEAD = 10.5, 11, 12
+SMALL, BODY, HEAD = 11.7, 12, 13.5
 TOP, BOTTOM, PAD = .94 * H * UNITS - 7.5, 1, 1.8  # every card spans the same height
 CARDS, inside = {}, []
 
@@ -82,12 +82,12 @@ header("ranking", 3, "Rank")
 arrow("query", "results"), arrow("results", "ranking")
 
 # 1. a post in the corpus (grey document box), the LLM, and the query it wrote (blue box)
-DOC_TOP, DOC_BOTTOM, Q_TOP = TOP - 1.3, TOP - 18.6, TOP - 23.4
+DOC_TOP, DOC_BOTTOM, Q_TOP = TOP - 1.3, TOP - 20.6, TOP - 25.8
 CARDS["doc"] = (1.2, 21.1)
 L.add_patch(FancyBboxPatch((1.2, DOC_BOTTOM), 21.1, DOC_TOP - DOC_BOTTOM, boxstyle="round,pad=0,rounding_size=1",
                            fc="#efedee", ec="none"))
-put("doc", 1.2, DOC_TOP - 2.3, "A post in FiQA", fontsize=SMALL - .5, color=GRAY, fontweight="bold")
-put("doc", 1.2, (DOC_TOP - 4.2 + DOC_BOTTOM) / 2, SOURCE, fontsize=SMALL, linespacing=1.12)
+put("doc", 1.2, DOC_TOP - 2.5, "A post in FiQA", fontsize=SMALL, color=GRAY, fontweight="bold")
+put("doc", 1.2, (DOC_TOP - 4.6 + DOC_BOTTOM) / 2, SOURCE, fontsize=SMALL, linespacing=1.12)
 L.add_patch(FancyArrowPatch((6, DOC_BOTTOM - .3), (6, Q_TOP + .3), arrowstyle="-|>", mutation_scale=12, lw=1.5,
                             color=GYM))
 put("query", 7.4, (DOC_BOTTOM + Q_TOP) / 2, "LLM", fontsize=SMALL, color=GYM, fontweight="bold")
@@ -98,31 +98,31 @@ put("doc", 1.2, (Q_TOP + BOTTOM + 1.2) / 2, f"\u201c{QUERY}\u201d", fontsize=BOD
 # 2. each model's first two results, with the judge's grades
 snippets, chips = [], []
 for c, (model, rows) in enumerate(RESULTS.items()):
-    top = TOP - 3.0 - c * 20.2
+    top = TOP - 3.2 - c * 22.3
     put("results", PAD, top, model, fontsize=SMALL, fontweight="bold")
     for k, (doc, g) in enumerate(rows):
-        y = top - 5.6 - k * 7.8
+        y = top - 6.2 - k * 8.7
         snippets.append(put("results", PAD, y, doc, fontsize=SMALL, linespacing=1.1))
-        chips.append(put("results", 34 - PAD, y, f"{g:.1f}", fontsize=SMALL + .5, fontweight="bold", ha="right",
+        chips.append(put("results", 34 - PAD, y, f"{g:.1f}", fontsize=SMALL, fontweight="bold", ha="right",
                          color=GYM if g >= 2 else GRAY,
                          bbox=dict(boxstyle="round,pad=.3", fc="white" if g >= 2 else LIGHT, ec="none")))
 
 # 3. the models ranked by their gym score (mean nDCG@10 over the grades); the two models of card 2 in the gym's colour
-put("ranking", PAD, TOP - 3.6, "Gym score, 28 tasks", fontsize=SMALL, color=GRAY)
-BAR0, BARW = PAD + 2.5, 16  # where names and score bars start, and the width of the top score's bar
-y = TOP - 8.4
+put("ranking", PAD, TOP - 3.8, "Gym score, 28 tasks", fontsize=SMALL, color=GRAY)
+BAR0, BARW = PAD + 2.5, 14.5  # where names and score bars start, and the width of the top score's bar
+y = TOP - 9.4
 for n, model, score in RANKING:
     if n > RANKING[0][0] + 3:  # a gap before the far-down row
-        L.scatter([CARDS["ranking"][0] + BAR0 + 6] * 3, [y + 1.6 + d for d in (-.9, 0, .9)], s=3, color=GRAY, lw=0)
-        y -= 3.4
+        L.scatter([CARDS["ranking"][0] + BAR0 + 6] * 3, [y + 1.8 + d for d in (-.9, 0, .9)], s=3, color=GRAY, lw=0)
+        y -= 3.7
     shown = model in RESULTS
-    put("ranking", BAR0 - .6, y, f"{n}", fontsize=SMALL - 1, fontweight="bold", color=GYM if shown else GRAY, ha="right")
+    put("ranking", BAR0 - .6, y, f"{n}", fontsize=SMALL, fontweight="bold", color=GYM if shown else GRAY, ha="right")
     put("ranking", BAR0, y, model, fontsize=SMALL, color=GYM if shown else INK)
     w = BARW * (score - 50) / (RANKING[0][2] - 50)
-    L.add_patch(FancyBboxPatch((CARDS["ranking"][0] + BAR0, y - 3.5), w, 1.4, boxstyle="square,pad=0",
+    L.add_patch(FancyBboxPatch((CARDS["ranking"][0] + BAR0, y - 3.9), w, 1.4, boxstyle="square,pad=0",
                                fc=GYM if shown else LIGHT, ec="none"))
-    put("ranking", BAR0 + w + .8, y - 2.8, f"{score:.1f}", fontsize=SMALL - 1, color=GRAY)
-    y -= 6.3
+    put("ranking", BAR0 + w + .8, y - 3.2, f"{score:.1f}", fontsize=SMALL, color=GRAY)
+    y -= 7.0
 
 # people: the gym against the labels
 R = fig.add_axes([(SPLIT + 1.15) / W, .38, (W - SPLIT - 1.5) / W, .53])
@@ -133,15 +133,15 @@ for gi, (title, gym, lab, fmt) in enumerate(groups):
     for k, (name, v, color) in enumerate((("MTEB Gym", gym, GYM), ("Labels", lab, LIGHT))):
         y = base + (1 - k) * .85
         R.barh(y, v, color=color, height=.68)
-        R.text(v + .02, y, fmt.format(v), va="center", fontsize=13, fontweight="bold",
+        R.text(v + .02, y, fmt.format(v), va="center", fontsize=14, fontweight="bold",
                color=GYM if k == 0 else GRAY)
-        R.text(-.03, y, name, va="center", ha="right", fontsize=12)
-    R.text(-.6, base + 1.5, title, fontsize=12, fontweight="bold", va="bottom")
+        R.text(-.03, y, name, va="center", ha="right", fontsize=13)
+    R.text(-.6, base + 1.5, title, fontsize=13, fontweight="bold", va="bottom")
     if gi == 0:  # the gym's share by chance
         R.plot([CHANCE, CHANCE], [base + .85 - .43, base + .85 + .43], color="white", ls=(0, (2, 2)), lw=1.4)
 R.set_xlim(0, 1.15), R.set_ylim(-.5, 4.6), R.axis("off")
-fig.text((SPLIT + .3) / W, .27, "On TREC DL, MTEB Gym picks the\nsame winner as NIST's experts on\n"
-         f"all {trec['pairs']} model pairs where their\nlabels differ significantly.", fontsize=11, va="top",
+fig.text((SPLIT + .3) / W, .27, "On TREC DL, MTEB Gym picks\nthe same winner as NIST's\n"
+         f"experts on all {trec['pairs']} model pairs\nwhere their labels differ\nsignificantly.", fontsize=12, va="top",
          linespacing=1.2)
 
 # nothing may leave its card or touch a grade

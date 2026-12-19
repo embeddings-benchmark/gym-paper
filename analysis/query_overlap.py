@@ -114,7 +114,7 @@ def cells(r):
 
 
 # seven columns in one text column: grouped heads, small type, tight spacing, shares to two places
-tex = [r"\begin{table}[!tb]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrrr}", r"\toprule",
+tex = [r"\begin{table}[!tb]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{1.8pt}", r"\begin{tabular}{lrrrrrr}", r"\toprule",
        r"& \multicolumn{2}{c}{\textbf{Length}} & \multicolumn{2}{c}{\textbf{Words}} & \multicolumn{2}{c}{\textbf{Phrases}} \\",
        r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
        r"\textbf{Task} & Orig. & Syn. & Orig. & Syn. & Orig. & Syn. \\", r"\midrule",
