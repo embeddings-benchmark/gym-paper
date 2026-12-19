@@ -13,14 +13,14 @@ from playwright.sync_api import sync_playwright
 
 from common import GENERATOR, GYM_RUNS, JUDGE, agreement, judged, ndcg, ratings, records, runs_folder
 from mteb_gym import corpus
-from plots import BLUE, FIGURES, ORANGE
+from plots import GYM, FIGURES, ORANGE
 
 TASK, QID = "SciFact", "q50"
 ROWS = ["Qwen/Qwen3-Embedding-8B", "ibm-granite/granite-embedding-english-r2", "lightonai/DenseOn",
         "sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s"]
 STRONG, WEAK = ROWS[0], ROWS[3]
 FILLER = ["16737163", "7227763", "13312471", "2374637"]
-SCALE = ["#eef2f9", "#cbd7ee", "#9fb4df", "#6b8bcd", "#3a64b8", BLUE]  # grade 0..5
+SCALE = ["#eef2f9", "#cbd7ee", "#9fb4df", "#6b8bcd", "#3a64b8", GYM]  # grade 0..5
 
 R = records()
 rec = R[(JUDGE, "pointwise", GENERATOR)][TASK]
@@ -173,7 +173,7 @@ body {{ font-family: Nunito, sans-serif; color: #1a2233; background: #fff; displ
 .task span {{ color: #8a93a6; }}
 .prompt {{ font-family: 'JetBrains Mono', monospace; font-size: 11.3px; line-height: 1.5; background: #f7f8fb;
            border: 1px solid #dfe3ea; border-radius: 8px; padding: 7px 10px; color: #3d4556; }}
-.prompt .k {{ color: {BLUE}; font-weight: 500; }}
+.prompt .k {{ color: {GYM}; font-weight: 500; }}
 .pd {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 10px; }}
 .pd b {{ color: {ORANGE}; }}
 .qout {{ border: 1.6px solid #1a2233; border-radius: 9px; padding: 7px 11px; font-size: 14.5px; font-weight: 800;
@@ -185,7 +185,7 @@ body {{ font-family: Nunito, sans-serif; color: #1a2233; background: #fff; displ
 .tabs {{ display: flex; gap: 6px; align-items: center; }}
 .tab {{ display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 30px;
         border: 1.4px solid #dfe3ea; border-radius: 8px; background: #fff; }}
-.tab.on {{ border-color: #1a2233; box-shadow: inset 0 -3px 0 {BLUE}; }}
+.tab.on {{ border-color: #1a2233; box-shadow: inset 0 -3px 0 {GYM}; }}
 .tab.more {{ font-size: 12px; font-weight: 800; color: #5a6478; width: 42px; }}
 .list {{ border: 1px solid #dfe3ea; border-radius: 9px; overflow: hidden; }}
 .lhead {{ display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 800; padding: 5px 10px;
@@ -222,10 +222,10 @@ body {{ font-family: Nunito, sans-serif; color: #1a2233; background: #fff; displ
 .krow.dots {{ color: #9aa3b5; padding: 0 0 0 6px; line-height: 1; }}
 .kk {{ width: 20px; text-align: right; color: #8a93a6; font-weight: 700; }}
 .kn {{ flex: 1; font-weight: 700; white-space: nowrap; }}
-.ks {{ font-weight: 800; color: {BLUE}; font-variant-numeric: tabular-nums; }}
+.ks {{ font-weight: 800; color: {GYM}; font-variant-numeric: tabular-nums; }}
 .eval {{ margin-top: auto; display: flex; align-items: center; gap: 10px; border-top: 1px solid #e6e9ef;
          padding-top: 8px; font-size: 12.5px; color: #3d4556; font-weight: 600; line-height: 1.3; }}
-.eval b {{ font-size: 21px; color: {BLUE}; font-weight: 800; white-space: nowrap; }}
+.eval b {{ font-size: 21px; color: {GYM}; font-weight: 800; white-space: nowrap; }}
 </style></head><body>
 
 <div class="row">
@@ -245,8 +245,8 @@ body {{ font-family: Nunito, sans-serif; color: #1a2233; background: #fff; displ
         <span class="k">Documents:</span>{prompt_docs}
         <span class="k">Write</span> ONE query the task describes, not a restatement of any shown document.</div>
       <div class="qout">{query["text"]}</div>
-      <div class="checks"><span>{icon("check", 15, BLUE, 2.6)}3–4,000 characters</span>
-        <span>{icon("check", 15, BLUE, 2.6)}contains words</span><span class="chip">× 100 queries</span></div>
+      <div class="checks"><span>{icon("check", 15, GYM, 2.6)}3–4,000 characters</span>
+        <span>{icon("check", 15, GYM, 2.6)}contains words</span><span class="chip">× 100 queries</span></div>
     </div>
   </div>
   {ARROW}

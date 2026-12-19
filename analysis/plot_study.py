@@ -16,7 +16,7 @@ import sys
 
 import matplotlib.pyplot as plt
 
-from plots import BLUE, GRAY, INK, paper_style, save
+from plots import GYM, GRAY, INK, paper_style, save
 
 paper_style()
 tex = open(sys.argv[1]).read()
@@ -27,12 +27,12 @@ def number(name):
     return float(re.sub(r"[^0-9.]", "", raw[name].replace(",", "")))
 
 
-ROWS = [("head", "On the tasks' original queries"),
-        ("Labels", number("studyLabelsOrig"), GRAY), ("Gym", number("studyGymOrig"), BLUE),
+ROWS = [("head", "On original queries"),
+        ("Labels", number("studyLabelsOrig"), GRAY), ("Gym", number("studyGymOrig"), GYM),
         ("head", "Of these, where gym and labels disagree"),
-        ("Labels", 100 - number("studyDifferGym"), GRAY), ("Gym", number("studyDifferGym"), BLUE),
-        ("head", "On the queries the gym writes (no labels)"),
-        ("Gym", number("studyGymGen"), BLUE)]
+        ("Labels", 100 - number("studyDifferGym"), GRAY), ("Gym", number("studyDifferGym"), GYM),
+        ("head", "On synthetic queries (no labels)"),
+        ("Gym", number("studyGymGen"), GYM)]
 fig, ax = plt.subplots(figsize=(3.03, 2.35))
 fig.subplots_adjust(left=.155, right=.985, top=.915, bottom=.01)
 ax.set_xlim(0, 100); ax.set_xticks([]); ax.tick_params(axis="y", length=0)
@@ -42,7 +42,7 @@ ticks, y = [], 0.
 for row in ROWS:
     if row[0] == "head":
         y += .35 if ticks else 0  # a little air above each group after the first
-        ax.text(0, y + .1, row[1], ha="left", va="center", fontsize=8.5, style="italic", color=INK)
+        ax.text(0, y + .1, row[1], ha="left", va="center", fontsize=8.5, color=INK)
     else:
         name, value, color = row
         ax.barh(y, value, height=.72, color=color)

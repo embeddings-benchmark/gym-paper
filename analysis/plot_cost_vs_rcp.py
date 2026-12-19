@@ -15,7 +15,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from common import DATA, ROOT
-from plots import BLUE, GRAY, INK, RCP, paper_style, save
+from plots import GRAY, GRID, GYM, INK, RCP, paper_style, save
 
 paper_style()
 rcp = pd.read_csv(DATA / "rcp" / "cost.csv").set_index("task")
@@ -26,8 +26,7 @@ hours = {
     "Gym": (gym.loc[tasks, "seconds"] / 3600).to_numpy(),
 }
 humans = pd.read_csv(ROOT / "tables" / "cohere_humans.csv").set_index("Method")
-COLOR = {"Labels": GRAY, "RCP-nDCG": RCP, "Gym": BLUE}
-GRID = dict(color="#d5d8de", lw=.6, ls=(0, (4, 3)), zorder=0)
+COLOR = {"Labels": GRAY, "RCP-nDCG": RCP, "Gym": GYM}
 
 
 def duration(h):
@@ -47,7 +46,7 @@ for i, name in enumerate(("RCP-nDCG", "Gym")):
 ratio = hours["RCP-nDCG"] / hours["Gym"]
 print("ratio of medians", med["RCP-nDCG"] / med["Gym"], "median per-task ratio", np.median(ratio), "min", ratio.min(), "max", ratio.max(),
       "ratio of totals", hours["RCP-nDCG"].sum() / hours["Gym"].sum())
-a.text(1, med["RCP-nDCG"] * .5, f"{med['RCP-nDCG'] / med['Gym']:.0f}× less\nGPU time", ha="center", va="center", fontsize=8, color=INK, style="italic", bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=4)
+a.text(1, med["RCP-nDCG"] * .5, f"{med['RCP-nDCG'] / med['Gym']:.0f}× less\nGPU time", ha="center", va="center", fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", pad=1.5), zorder=4)
 a.set_xticks([0, 1]); a.set_xticklabels(["RCP-nDCG", "Gym"]); a.tick_params(axis="x", length=0)
 top = np.ceil(np.percentile(hours["RCP-nDCG"], 75)) + 1
 a.set_ylim(0, top); a.set_yticks(np.arange(0, top + .1, 2)); a.set_ylabel("GPU-hours per task")

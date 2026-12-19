@@ -12,13 +12,13 @@ from playwright.sync_api import sync_playwright
 
 from common import GENERATOR, GYM_RUNS, JUDGE, agreement, judged, ratings, records
 from mteb_gym import corpus
-from plots import BLUE, FIGURES
+from plots import GYM, FIGURES
 
 TASK, QID = "SciFact", "q50"
 QUERY_CARDS = ["q7", "q43", QID]
 RESULT_MODELS = ["mteb/baseline-bm25s", "Qwen/Qwen3-Embedding-8B", "sentence-transformers/all-MiniLM-L6-v2"]
 FILLER = ["16737163", "7227763", "13312471", "2374637"]
-NAVY, CREAM, INK = "#123a7a", "#fbf7ef", "#14213d"
+GYM_DARK, CREAM, INK = "#123a7a", "#fbf7ef", "#14213d"
 
 R = records()
 rec = R[(JUDGE, "pointwise", GENERATOR)][TASK]
@@ -104,8 +104,8 @@ for r in sorted({1, 2, 3, place[RESULT_MODELS[2]], place[RESULT_MODELS[1]], plac
 
 
 def dashed(path, head):
-    return (f'<path d="{path}" stroke="{NAVY}" stroke-width="2.6" stroke-dasharray="7 7" fill="none" '
-            f'stroke-linecap="round"/><path d="{head}" stroke="{NAVY}" stroke-width="2.6" fill="none" '
+    return (f'<path d="{path}" stroke="{GYM_DARK}" stroke-width="2.6" stroke-dasharray="7 7" fill="none" '
+            f'stroke-linecap="round"/><path d="{head}" stroke="{GYM_DARK}" stroke-width="2.6" fill="none" '
             f'stroke-linecap="round" stroke-linejoin="round"/>')
 
 
@@ -113,7 +113,7 @@ FAN = ('<svg width="92" height="330" viewBox="0 0 92 330">'
        + dashed("M4 60 C 40 60, 46 110, 84 120", "M74 112 L85 120 L73 127")
        + dashed("M4 165 C 34 165, 50 165, 84 165", "M74 158 L85 165 L74 172")
        + dashed("M4 270 C 40 270, 46 220, 84 210", "M73 203 L85 210 L74 218") + "</svg>")
-ARROW = (f'<svg width="56" height="30" viewBox="0 0 56 30"><path d="M4 15h42M36 5l11 10-11 10" stroke="{NAVY}" '
+ARROW = (f'<svg width="56" height="30" viewBox="0 0 56 30"><path d="M4 15h42M36 5l11 10-11 10" stroke="{GYM_DARK}" '
          f'stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 HTML = f"""<!doctype html><html><head><meta charset="utf-8">
@@ -123,9 +123,9 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8">
 body {{ font-family: Nunito, sans-serif; color: {INK}; background: {CREAM}; display: inline-block; padding: 26px 26px 18px; }}
 .fig {{ display: flex; align-items: flex-start; }}
 .col {{ display: flex; flex-direction: column; align-items: center; gap: 18px; }}
-.cap {{ font-size: 22px; font-weight: 800; color: {NAVY}; text-align: center; }}
+.cap {{ font-size: 22px; font-weight: 800; color: {GYM_DARK}; text-align: center; }}
 .mid {{ height: 330px; display: flex; align-items: center; justify-content: center; }}
-.navy {{ width: 330px; height: 330px; border-radius: 18px; background: {NAVY}; background-image: {GRAIN};
+.navy {{ width: 330px; height: 330px; border-radius: 18px; background: {GYM_DARK}; background-image: {GRAIN};
          color: #fff; padding: 20px 20px; box-shadow: 0 10px 24px rgba(18,58,122,.22); }}
 .navy h3 {{ display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 800; padding-bottom: 12px;
             border-bottom: 1.5px solid rgba(255,255,255,.22); margin-bottom: 10px; }}
@@ -133,16 +133,16 @@ body {{ font-family: Nunito, sans-serif; color: {INK}; background: {CREAM}; disp
 .doc {{ display: flex; align-items: center; gap: 11px; font-size: 16.5px; font-weight: 700; color: #b8c8ea;
         padding: 4px 8px; border-radius: 9px; white-space: nowrap; }}
 .doc.on {{ background: rgba(255,255,255,.14); color: #fff; }}
-.hub {{ width: 108px; height: 108px; border-radius: 50%; background: #fff; border: 3px solid {NAVY};
+.hub {{ width: 108px; height: 108px; border-radius: 50%; background: #fff; border: 3px solid {GYM_DARK};
         display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(18,58,122,.18); }}
 .hubwrap {{ display: flex; flex-direction: column; align-items: center; gap: 8px; }}
-.hubname {{ font-size: 14.5px; font-weight: 800; color: {NAVY}; text-align: center; line-height: 1.2; }}
+.hubname {{ font-size: 14.5px; font-weight: 800; color: {GYM_DARK}; text-align: center; line-height: 1.2; }}
 .hubname span {{ display: block; font-weight: 700; color: #5d6f93; font-size: 13px; }}
 .soft {{ position: relative; width: 410px; height: 330px; border-radius: 22px; background: #e7eef9;
          background-image: {GRAIN}; }}
 .qc {{ position: absolute; width: 250px; background: #fff; border-radius: 12px; border: 1.5px solid #d7dfee;
        box-shadow: 0 6px 16px rgba(20,33,61,.10); }}
-.qc.front {{ border: 2px solid {NAVY}; box-shadow: 0 12px 24px rgba(20,33,61,.18); z-index: 3; }}
+.qc.front {{ border: 2px solid {GYM_DARK}; box-shadow: 0 12px 24px rgba(20,33,61,.18); z-index: 3; }}
 .qh {{ display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 800; color: #5d6f93;
        padding: 7px 12px; border-bottom: 1.5px solid #edf1f7; }}
 .qt {{ font-size: 16px; font-weight: 800; line-height: 1.32; padding: 9px 13px 12px; height: 96px; overflow: hidden; }}
@@ -151,7 +151,7 @@ body {{ font-family: Nunito, sans-serif; color: {INK}; background: {CREAM}; disp
 .qc:not(.front) .qt {{ color: #9aa6bf; }}
 .rc {{ position: absolute; width: 230px; background: #fff; border-radius: 12px; border: 1.5px solid #d7dfee;
        box-shadow: 0 6px 16px rgba(20,33,61,.10); padding-bottom: 8px; }}
-.rc.front {{ border: 2px solid {NAVY}; box-shadow: 0 12px 24px rgba(20,33,61,.18); z-index: 3; }}
+.rc.front {{ border: 2px solid {GYM_DARK}; box-shadow: 0 12px 24px rgba(20,33,61,.18); z-index: 3; }}
 .rh {{ display: flex; align-items: center; gap: 8px; font-size: 15px; white-space: nowrap; font-weight: 800; padding: 8px 12px;
        border-bottom: 1.5px solid #edf1f7; margin-bottom: 4px; }}
 .rl {{ display: flex; align-items: center; gap: 12px; padding: 5px 14px; }}
@@ -170,7 +170,7 @@ body {{ font-family: Nunito, sans-serif; color: {INK}; background: {CREAM}; disp
 .lr.dots {{ padding: 0 0 0 28px; color: #9aa6bf; line-height: .9; }}
 .lr .k {{ width: 22px; text-align: right; color: #9aa6bf; font-weight: 800; }}
 .lr .n {{ flex: 1; white-space: nowrap; }}
-.lr .s {{ font-weight: 900; color: {BLUE}; }}
+.lr .s {{ font-weight: 900; color: {GYM}; }}
 .foot {{ margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 11px 20px; background: #f3f6fb;
          border-top: 1.5px solid #edf1f7; font-size: 14.5px; font-weight: 700; color: #3c4a66; }}
 .foot b {{ font-size: 21px; color: #1d8a4e; font-weight: 900; white-space: nowrap; }}

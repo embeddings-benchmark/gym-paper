@@ -22,7 +22,7 @@ from huggingface_hub import hf_hub_download
 
 from cohere_humans import REPO, REVISION
 from common import DATA, interval, save_csv
-from plots import BLUE, GRAY, INK, RCP, paper_style, save
+from plots import GYM, GRAY, INK, RCP, paper_style, save
 
 
 def load(name):
@@ -62,7 +62,7 @@ d = docs.join(human, how="inner").reset_index()
 useful = (d.human >= 2).to_numpy()
 assert len(d) == 2268, len(d)
 
-METHODS = {"Labels": ("qrel", GRAY), "MTEB Gym": ("gym", BLUE), "RCP-nDCG": ("rcp", RCP)}
+METHODS = {"Labels": ("qrel", GRAY), "MTEB Gym": ("gym", GYM), "RCP-nDCG": ("rcp", RCP)}
 rng = np.random.default_rng(0)
 queries = d.q.unique()
 rows_of = {q: np.flatnonzero(d.q.to_numpy() == q) for q in queries}
@@ -86,7 +86,7 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.03, 1.85), layout="constrained", gridspec_kw=dict(width_ratios=[1.55, 1]))
+fig, (a, b) = plt.subplots(1, 2, figsize=(3.03, 1.85), layout="constrained", gridspec_kw=dict(width_ratios=[1.9, 1]))
 # (a): the share annotators rate useful, for documents grouped by the gym's grade and by the labels
 edges = [0, 1, 2, 3, 4, 5.01]
 share, n = [], []
@@ -98,13 +98,13 @@ lab = [100 * useful[d.qrel.to_numpy() <= 0].mean(), 100 * useful[d.qrel.to_numpy
 print("useful among unlabelled / labelled:", [round(v, 1) for v in lab], "qrel values:", sorted(set(d.qrel)))
 xs = list(range(5)) + [5.9, 6.9]
 vals = share + lab
-cols = [BLUE] * 5 + [GRAY] * 2
+cols = [GYM] * 5 + [GRAY] * 2
 a.bar(xs, vals, width=.72, color=cols)
 for x, v in zip(xs, vals):
     a.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=8, color=INK)
-a.set_xticks(xs, ["0–1", "1–2", "2–3", "3–4", "4–5", "no", "yes"], fontsize=7.5)
-a.text(2, -15, "Gym's grade", ha="center", va="top", fontsize=8.5, color=BLUE, transform=a.transData, clip_on=False)
-a.text(6.4, -15, "Labelled", ha="center", va="top", fontsize=8.5, color=GRAY, transform=a.transData, clip_on=False)
+a.set_xticks(xs, ["0–1", "1–2", "2–3", "3–4", "4–5", "no", "yes"], fontsize=6.8)
+a.text(2, -15, "Gym's grade", ha="center", va="top", fontsize=8, color=GYM, transform=a.transData, clip_on=False)
+a.text(6.4, -15, "Labelled", ha="center", va="top", fontsize=8, color=GRAY, transform=a.transData, clip_on=False)
 a.set_xlim(-.6, 7.5), a.set_ylim(0, 105)
 a.set_yticks([0, 50, 100])
 a.set_ylabel("Rated useful (%)")
@@ -116,8 +116,8 @@ vals = [r["AUC"] for r in rows]
 for i, (name, v) in enumerate(zip(names, vals)):
     y = -1.15 * i
     b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.55)
-    b.text(.505, y + .33, name.replace("MTEB Gym", "Gym"), fontsize=8.5, color=INK, va="bottom")
-    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=8.5, color=INK)
+    b.text(.505, y + .33, name.replace("MTEB Gym", "Gym"), fontsize=8, color=INK, va="bottom")
+    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=8, color=INK)
 b.set_xlim(.5, 1.08), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
 b.set_ylim(-2.65, .95), b.set_yticks([])
 b.spines["left"].set_visible(False)

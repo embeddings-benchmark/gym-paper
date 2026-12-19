@@ -13,7 +13,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 from common import GENERATOR, JUDGE, TASKS, ratings, records, runs_folder
-from plots import BLUE, GRAY, INK, paper_style, save
+from plots import GYM, GRAY, INK, paper_style, save
 
 R = records()
 recs = R[(JUDGE, "pairwise", GENERATOR)]
@@ -39,7 +39,7 @@ win = np.where(count > 0, total / np.maximum(count, 1), np.nan)
 np.fill_diagonal(win, np.nan)
 print("verdicts used:", int(count.sum() / 2))
 
-cmap = LinearSegmentedColormap.from_list("gb", [GRAY, "#ffffff", BLUE])
+cmap = LinearSegmentedColormap.from_list("gb", [GRAY, "#ffffff", GYM])
 names = [m.split("/")[-1].replace("baseline-bm25s", "BM25") for m in models]
 paper_style()
 fig, ax = plt.subplots(figsize=(6.3, 5.7), layout="constrained")

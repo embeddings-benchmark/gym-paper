@@ -13,7 +13,7 @@ from common import DATA, GENERATOR, TABLES, JUDGE, TASKS, agreement, interval, m
 
 R = records()
 SETTINGS = [(judging, queries) for judging in ("pointwise", "pairwise") for queries in ("original", GENERATOR)]
-NAMES = {"original": "original", GENERATOR: "generated"}
+NAMES = {"original": "original", GENERATOR: "synthetic"}
 
 per_task = {s: {t: agreement(ratings(R[(JUDGE, *s)][t]), t) for t in TASKS} for s in SETTINGS}
 
@@ -30,7 +30,7 @@ rows.append({"Judging": "RCP-nDCG", "Queries": "original", "Overall": overall_ag
              "Per task": mean, "95% CI": interval(low, high)})
 write("main_table", rows, bold={1}, rules={2, 4}, caption="Agreement with the labels' ranking: of the overall ranking over 28 tasks, and on each task averaged over "
       "the 28 (with a 95\\% bootstrap interval over tasks). Gym judges with JEV-27B; RCP-nDCG "
-      "\\citep{schmidt2026rcp} with its own recipe (gpt-oss-120b) on the tasks' own queries.")
+      "\\citep{schmidt2026rcp} with its own recipe (gpt-oss-120b) on the original queries.")
 
 tex = TABLES / "main_table.tex"  # five columns and a long method name: tighter spacing to fit a column
 tex.write_text(tex.read_text().replace(r"\setlength{\tabcolsep}{5pt}", r"\setlength{\tabcolsep}{3.5pt}"))

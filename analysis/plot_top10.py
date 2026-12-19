@@ -8,7 +8,7 @@ import numpy as np
 from scipy.stats import rankdata
 
 from common import GENERATOR, JUDGE, TASKS, labels, ratings, records
-from plots import ORANGE, GRAY, INK, BLUE, paper_style, save
+from plots import ORANGE, GRAY, INK, GYM, paper_style, save
 
 R = records()
 per_task = {t: ratings(R[(JUDGE, "pointwise", GENERATOR)][t]) for t in TASKS}
@@ -26,7 +26,7 @@ for m in models:
     if a > TOP and b > TOP:
         continue
     same = abs(a - b) <= 1
-    color = BLUE if same else GRAY
+    color = GYM if same else GRAY
     ya, yb = min(a, TOP + 3), min(b, TOP + 3)
     ax.plot([0, 1], [ya, yb], color=color, lw=1.2 if same else 1, alpha=0.9, solid_capstyle="round")
     if a <= TOP:
@@ -38,7 +38,7 @@ for m in models:
             ax.text(x + (-0.04 if x == 0 else 0.04), y, f"{int(r)}", ha="right" if x == 0 else "left", va="center",
                     fontsize=7.5, color=GRAY)
 ax.text(.03, -0.3, "MTEB's labels", ha="right", fontsize=8.5, fontweight="bold", color=INK)
-ax.text(.97, -0.3, "MTEB Gym", ha="left", fontsize=8.5, fontweight="bold", color=BLUE)
+ax.text(.97, -0.3, "MTEB Gym", ha="left", fontsize=8.5, fontweight="bold", color=GYM)
 ax.set_xlim(-1.05, 2.05)
 ax.set_ylim(TOP + 2.5, -1.0)
 ax.axis("off")

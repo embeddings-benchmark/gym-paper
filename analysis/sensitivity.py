@@ -14,7 +14,7 @@ import numpy as np
 from scipy.stats import ttest_rel
 
 from common import JUDGE, TABLES, TASKS, judged, ndcg, records, save_csv
-from plots import BLUE, GRAY, INK, paper_style, save
+from plots import GYM, GRAY, INK, paper_style, save
 
 SUITES = {"MTEB": ["ArguAna", "ClimateFEVERHardNegatives", "CQADupstackGamingRetrieval", "CQADupstackUnixRetrieval",
                    "FEVERHardNegatives", "FiQA2018", "HotpotQAHardNegatives", "SCIDOCS", "TRECCOVID",
@@ -68,7 +68,7 @@ by = {r["task"]: r for r in rows}
 fig, ax = plt.subplots(figsize=(3.05, 1.55))
 x = np.arange(len(SUITES) + 1)
 groups = list(SUITES.items()) + [("All", TASKS)]
-for k, (name, color) in enumerate((("labels", GRAY), ("gym", BLUE))):
+for k, (name, color) in enumerate((("labels", GRAY), ("gym", GYM))):
     vals = [np.mean([by[t][name] for t in tasks]) for _, tasks in groups]
     ax.bar(x + (k - .5) * .38, vals, width=.38, color=color, label="Labels" if name == "labels" else "MTEB Gym")
     for xi, v in zip(x, vals):

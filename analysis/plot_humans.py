@@ -9,7 +9,7 @@ import numpy as np
 from scipy.stats import rankdata, spearmanr
 
 from common import GENERATOR, JUDGE, TASKS, arena_battles, labels, ratings, records
-from plots import paper_style, BLUE, GRAY, INK, save
+from plots import paper_style, GYM, GRAY, INK, save
 
 IN_BOTH = {"intfloat/e5-mistral-7b-instruct": "e5-mistral-7b", "Alibaba-NLP/gte-Qwen2-7B-instruct": "gte-Qwen2-7B",
            "intfloat/multilingual-e5-large-instruct": "mE5-large",
@@ -55,12 +55,12 @@ fig, ax = plt.subplots(figsize=(3.03, 2.25), layout="constrained")
 gym_rank = rankdata([-s for s in gym])
 lab_rank = rankdata([-s for s in lab])
 for m, h, g, l in zip(arena_models, by_human, gym_rank, lab_rank):
-    ax.plot([0, 1], [g, h], color=BLUE, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
+    ax.plot([0, 1], [g, h], color=GYM, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
     ax.plot([1, 2], [h, l], color=GRAY, lw=1.4, marker="o", ms=3.2, solid_capstyle="round")
     ax.plot([1], [h], "o", color=INK, ms=3.4, zorder=3)
     ax.text(-.09, g, f"{IN_BOTH[m]}  {int(g)}", ha="right", va="center", fontsize=8, color=INK)
     ax.text(2.09, l, f"{int(l)}  {IN_BOTH[m]}", ha="left", va="center", fontsize=8, color=INK)
-for x, name, scores, color in ((0, "Gym", gym, BLUE), (1, "Arena", None, INK), (2, "Labels", lab, GRAY)):
+for x, name, scores, color in ((0, "Gym", gym, GYM), (1, "Arena", None, INK), (2, "Labels", lab, GRAY)):
     ax.text(x, -.05, name, ha="center", va="bottom", fontsize=9, fontweight="bold", color=color)
     if scores is not None:  # each ranking's agreement with the people, written under the gap it spans
         rho = spearmanr(scores, [human[m] for m in arena_models])[0]

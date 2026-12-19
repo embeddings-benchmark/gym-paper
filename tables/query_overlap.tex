@@ -5,7 +5,7 @@
 \toprule
 & \multicolumn{2}{c}{\textbf{Length}} & \multicolumn{2}{c}{\textbf{Words}} & \multicolumn{2}{c}{\textbf{Phrases}} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-\textbf{Task} & Real & Gen. & Real & Gen. & Real & Gen. \\
+\textbf{Task} & Orig. & Syn. & Orig. & Syn. & Orig. & Syn. \\
 \midrule
 ArguAna & 198 & 20 & .44 & .48 & .08 & .10 \\
 Climate-FEVER & 21 & 16 & .53 & .44 & .14 & .12 \\
@@ -39,6 +39,6 @@ SciFact & 13 & 17 & .60 & .65 & .21 & .22 \\
 Mean & 98 & 19 & .56 & .47 & .19 & .14 \\
 \bottomrule
 \end{tabular}
-\caption{Length of the queries and how much of each is copied from its documents, for the tasks' own (Real) and the generated (Gen.) queries. Length: mean number of words per query. Words and phrases: mean share of a query's words, or of its two-word phrases, that occur in one of its documents, taking the highest share over its documents. Real queries are compared with their relevant documents (up to 300 queries per task), and generated queries with the documents the query writer read.}
+\caption{Length of the queries and how much of each is copied from its documents, for the original (Orig.) and the synthetic (Syn.) queries. Length: mean number of words per query. Words and phrases: mean share of a query's words, or of its two-word phrases, that occur in one of its documents, taking the highest share over its documents. Original queries are compared with their relevant documents (up to 300 queries per task), and synthetic queries with the documents the query writer read.}
 \label{tab:query_overlap}
 \end{table}

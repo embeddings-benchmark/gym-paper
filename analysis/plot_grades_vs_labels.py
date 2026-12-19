@@ -9,7 +9,7 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 
 from common import JUDGE, TASKS, judged, records
-from plots import BLUE, INK, paper_style, save
+from plots import GYM, INK, paper_style, save
 
 R = records()
 LEVELS = ["Not relevant", "Relevant", "Highly rel."]
@@ -22,7 +22,7 @@ for t in TASKS:
 share = 100 * counts / counts.sum(1, keepdims=True)
 print(counts.sum(1))
 
-cmap = LinearSegmentedColormap.from_list("blue", ["#ffffff", BLUE])
+cmap = LinearSegmentedColormap.from_list("blue", ["#ffffff", GYM])
 paper_style()
 fig, ax = plt.subplots(figsize=(3.03, 1.95), layout="constrained")
 ax.imshow(share, cmap=cmap, vmin=0, vmax=60, aspect="auto")

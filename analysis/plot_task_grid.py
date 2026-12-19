@@ -5,7 +5,7 @@ pointwise, generated queries) and MTEB's ranking on the task's labels. Tasks bel
 failure analysis (sections/failure_analysis.tex)."""
 
 from common import GENERATOR, JUDGE, TASKS, agreement, overall_agreement, ratings, records
-from plots import CREAM, GRAIN, NAMES, NAVY, ORANGE, line_icon, render
+from plots import CREAM, GRAIN, NAMES, GYM_DARK, ORANGE, line_icon, render
 
 R = records()
 per_task = {t: ratings(R[(JUDGE, "pointwise", GENERATOR)][t]) for t in TASKS}
@@ -27,12 +27,12 @@ cause = {t: icon for icon, _, ts in CAUSES.values() for t in ts}
 
 def fill(r):
     if r >= .8:
-        return NAVY, "#fff"
+        return GYM_DARK, "#fff"
     if r >= .6:
         return "#2f63c4", "#fff"
     if r >= .4:
-        return "#a9c0ea", NAVY
-    return "#dde3ec", NAVY
+        return "#a9c0ea", GYM_DARK
+    return "#dde3ec", GYM_DARK
 
 
 def tile(t):
@@ -54,7 +54,7 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 * {{ box-sizing: border-box; margin: 0; }}
-body {{ font-family: Nunito, sans-serif; color: {NAVY}; background: {CREAM}; width: {W}px; height: {H}px; padding: 26px 30px; }}
+body {{ font-family: Nunito, sans-serif; color: {GYM_DARK}; background: {CREAM}; width: {W}px; height: {H}px; padding: 26px 30px; }}
 .row {{ display: flex; gap: 10px; margin-bottom: 12px; align-items: stretch; }}
 .lbl {{ width: 200px; white-space: nowrap; flex: none; display: flex; flex-direction: column; justify-content: center; font-size: 25px; font-weight: 900;
         line-height: 1.1; }}

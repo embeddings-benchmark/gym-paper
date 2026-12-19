@@ -114,7 +114,7 @@ def tasks_table():
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\caption{The 28 tasks. \textbf{Documents}: the corpus; \textbf{Queries}: the task's own labeled queries; "
               r"\textbf{Used}: how many of them the gym judged when run on original queries (100, or all if fewer); "
-              r"\textbf{Pool}: the mean number of documents judged per generated query, the union of the 28 models' "
+              r"\textbf{Pool}: the mean number of documents judged per synthetic query, the union of the 28 models' "
               r"top 10.}",
               r"\label{tab:tasks}", r"\end{table*}"]
     instructions += [r"\bottomrule", r"\end{tabular}",

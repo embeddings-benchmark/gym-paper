@@ -11,7 +11,7 @@ import json
 import matplotlib.pyplot as plt
 
 from common import DATA
-from plots import BLUE, INK, LIGHT, ORANGE_PALE, save
+from plots import GYM, INK, LIGHT, ORANGE_PALE, save
 
 pairs = json.loads((DATA / "trec_dl" / "pair_gaps.json").read_text())
 PANELS = (("gym_real_pointwise", "TREC's queries"), ("gym_generated_pointwise", "Generated queries"))
@@ -24,12 +24,12 @@ for ax, (key, title) in zip(axes, PANELS):
     for sig in (False, True):
         pts = [p for p in pairs if p["holm"] == sig]
         ax.scatter([100 * p["nist_gap"] for p in pts], [100 * p[key] for p in pts], s=24 if sig else 14,
-                   color=BLUE if sig else LIGHT, edgecolor="white" if sig else "none", lw=.6, zorder=3 if sig else 2)
+                   color=GYM if sig else LIGHT, edgecolor="white" if sig else "none", lw=.6, zorder=3 if sig else 2)
     sig = [p for p in pairs if p["holm"]]
     right = sum(p[key] > 0 for p in sig)
     ax.set_title(title, loc="left", fontweight="bold")
     ax.text(.97, .05, f"{right} of {len(sig)}\nsignificant pairs\nright",
-            transform=ax.transAxes, ha="right", va="bottom", color=BLUE, fontsize=13, fontweight="bold")
+            transform=ax.transAxes, ha="right", va="bottom", color=GYM, fontsize=13, fontweight="bold")
     ax.set_xlabel("NIST's gap")
     ax.set_xlim(0, None), ax.set_ylim(-.55 * top, top)
 axes[0].set_ylabel("Gym's gap")

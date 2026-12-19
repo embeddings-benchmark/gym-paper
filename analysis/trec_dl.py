@@ -16,8 +16,8 @@ from common import DATA, write
 r = json.loads((DATA / "trec_dl" / "agreement.json").read_text())
 sig = json.loads((DATA / "trec_dl" / "significant_pairs.json").read_text())  # from rcp-baseline/trecdl/significant_pairs.py
 assert r["n_models"] == len(json.loads((DATA / "trec_dl" / "models.json").read_text()))
-ROWS = (("real", "pointwise", "real pointwise"), ("real", "pairwise", "real pairwise"),
-        ("generated", "pointwise", "generated pointwise"), ("generated", "pairwise", "generated pairwise"))
+ROWS = (("original", "pointwise", "real pointwise"), ("original", "pairwise", "real pairwise"),
+        ("synthetic", "pointwise", "generated pointwise"), ("synthetic", "pairwise", "generated pairwise"))
 rows = [{"Gym": f"{q}, {j}", "Same order": r[k]["pairs_in_same_order"], "$\\tau$": r[k]["kendall"],
          "Significant": f"{sig[k + ' Holm']['same_order']}/{sig[k + ' Holm']['pairs']}"} for q, j, k in ROWS]
 ref = r["NIST DL19 vs NIST DL20"]

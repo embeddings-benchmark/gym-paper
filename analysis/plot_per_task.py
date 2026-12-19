@@ -13,7 +13,7 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 from common import TABLES, TASKS
-from plots import BLUE, GRAY, NAMES, ORIG, ORIG_FILL, ORIG_TEXT, paper_style, save
+from plots import GYM, GRAY, NAMES, ORIG, ORIG_FILL, ORIG_TEXT, paper_style, save
 
 paper_style()
 by = {r["task"]: {k: float(v) for k, v in r.items() if k != "task"} for r in csv.DictReader(open(TABLES / "per_task.csv"))}
@@ -31,22 +31,22 @@ for ax, (group, ts) in zip(axes, GROUPS):
         # original queries: a wide pale bar behind; generated queries: a narrower blue bar in front, so the two
         # never cross each other's edges; both values in two small columns on the right, as in a table
         ax.barh(i, max(r["original"], 0), height=.8, facecolor=ORIG_FILL, edgecolor=ORIG, lw=.6, zorder=1)
-        ax.barh(i, r["generated"], height=.48, color=BLUE, zorder=2)
-        for x, key, color in ((1.29, "generated", BLUE), (1.58, "original", ORIG_TEXT)):
-            ax.text(x, i, f"{r[key]:.2f}".lstrip("0"), va="center", ha="right", fontsize=8.5, color=color)
+        ax.barh(i, r["generated"], height=.48, color=GYM, zorder=2)
+        for x, key, color in ((1.29, "generated", GYM), (1.58, "original", ORIG_TEXT)):
+            ax.text(x, i, f"{r[key]:.2f}".lstrip("0"), va="center", ha="right", fontsize=7.5, color=color)
         ax.scatter(r["unlabelled_flat"], i, marker="D", s=10, color=GRAY, zorder=4, lw=0)
-    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=8.5)
+    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=7.5)
     ax.set_ylim(len(ts) - .4, -.6)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.spines["bottom"].set_bounds(0, 1)
-    ax.set_title(group, loc="left", fontsize=9.5, pad=2)
+    ax.set_title(group, loc="left", fontsize=8.5, pad=2)
 axes[-1].set_xlim(0, 1.59)
-for x, head, color in ((1.29, "Gen.", BLUE), (1.58, "Orig.", ORIG_TEXT)):  # column heads, centred over the values
-    axes[0].text(x - .08, -1.25, head, ha="center", va="bottom", fontsize=8, color=color)
+for x, head, color in ((1.29, "Syn.", GYM), (1.58, "Orig.", ORIG_TEXT)):  # column heads, centred over the values
+    axes[0].text(x - .08, -1.25, head, ha="center", va="bottom", fontsize=7.5, color=color)
 axes[-1].set_xticks([0, .25, .5, .75, 1], ["0", ".25", ".5", ".75", "1"])
 axes[-1].set_xlabel("Agreement with the labels (Spearman)", x=.36)
-handles = [Patch(color=BLUE, label="Generated"),
+handles = [Patch(color=GYM, label="Synthetic"),
            Patch(facecolor=ORIG_FILL, edgecolor=ORIG, lw=.6, label="Original"),
            Line2D([], [], marker="D", ms=3.5, color=GRAY, ls="none", label="Labelled docs only")]
 fig.subplots_adjust(top=.915)

@@ -117,13 +117,13 @@ def cells(r):
 tex = [r"\begin{table}[!tb]", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3pt}", r"\begin{tabular}{lrrrrrr}", r"\toprule",
        r"& \multicolumn{2}{c}{\textbf{Length}} & \multicolumn{2}{c}{\textbf{Words}} & \multicolumn{2}{c}{\textbf{Phrases}} \\",
        r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
-       r"\textbf{Task} & Real & Gen. & Real & Gen. & Real & Gen. \\", r"\midrule",
+       r"\textbf{Task} & Orig. & Syn. & Orig. & Syn. & Orig. & Syn. \\", r"\midrule",
        *[cells(r) for r in table[:-1]], r"\midrule", cells(table[-1]), r"\bottomrule", r"\end{tabular}",
-       r"\caption{Length of the queries and how much of each is copied from its documents, for the tasks' own (Real) and "
-       r"the generated (Gen.) queries. Length: mean number of words per query. Words and phrases: mean "
+       r"\caption{Length of the queries and how much of each is copied from its documents, for the original (Orig.) and "
+       r"the synthetic (Syn.) queries. Length: mean number of words per query. Words and phrases: mean "
        r"share of a query's words, or of its two-word phrases, that occur in one of its documents, taking the highest "
-       r"share over its documents. Real queries are compared with their relevant documents (up to 300 queries per "
-       r"task), and generated queries with the documents the query writer read.}",
+       r"share over its documents. Original queries are compared with their relevant documents (up to 300 queries per "
+       r"task), and synthetic queries with the documents the query writer read.}",
        r"\label{tab:query_overlap}", r"\end{table}"]
 (ROOT / "tables" / "query_overlap.tex").write_text("\n".join(tex) + "\n")
 print("\n".join(tex))

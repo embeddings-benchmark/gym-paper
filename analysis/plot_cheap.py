@@ -9,7 +9,7 @@ import numpy as np
 from scipy.stats import spearmanr
 
 from common import GENERATOR, JUDGE, TASKS, judged, ndcg, records
-from plots import BLUE, GRAY, INK, LIGHT, ORANGE, paper_style, save
+from plots import GYM, GRAY, INK, LIGHT, ORANGE, paper_style, save
 
 R = records()
 full, cheap, calls_full, calls_cheap = {}, {}, 0, 0
@@ -32,7 +32,7 @@ fig, ax = plt.subplots(figsize=(3.03, 2.45), layout="constrained")
 lim = (x.min() - 3, x.max() + 3)
 ax.plot(lim, lim, color=GRAY, lw=.8, ls=(0, (3, 2)), zorder=1)
 ax.set_xlim(lim), ax.set_ylim(lim)
-ax.scatter(x, y, s=26, color=BLUE, edgecolor="white", lw=.4, zorder=3)
+ax.scatter(x, y, s=26, color=GYM, edgecolor="white", lw=.4, zorder=3)
 for m in ("sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s",
           "minishlab/potion-retrieval-32M"):
     i = models.index(m)
@@ -40,7 +40,7 @@ for m in ("sentence-transformers/all-MiniLM-L6-v2", "mteb/baseline-bm25s",
     ax.annotate(m.split("/")[-1].replace("baseline-bm25s", "BM25"), (x[i], y[i]), xytext=(-5, 4) if left else (5, -7),
                 textcoords="offset points", fontsize=8, color=INK, ha="right" if left else "left")
 ax.text(0.04, 0.96, f"Same ranking: $\\rho$ = {rho:.3f}".replace("0.", "."), transform=ax.transAxes, va="top",
-        fontsize=9.5, fontweight="bold", color=BLUE)
+        fontsize=9.5, fontweight="bold", color=GYM)
 ax.text(0.04, 0.85, f"with {calls_full / calls_cheap:.0f}× fewer judge calls\n({calls_full / 1e3:.0f}k → {calls_cheap / 1e3:.0f}k)",
         transform=ax.transAxes, va="top", fontsize=8.5, color=INK, linespacing=1.3)
 ax.text(.97, .05, "dashed: equal score", transform=ax.transAxes, ha="right", va="bottom", fontsize=8, color=GRAY)

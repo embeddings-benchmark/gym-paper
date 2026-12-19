@@ -20,7 +20,7 @@ from huggingface_hub import hf_hub_download
 
 from cohere_humans import REPO, REVISION, clustered_rate
 from common import DATA
-from plots import BLUE, GRAY, INK, LIGHT, RCP, paper_style, save
+from plots import GYM, GRAY, INK, LIGHT, RCP, paper_style, save
 
 paper_style()
 contests = pd.read_parquet(hf_hub_download(REPO, "human_study/contests.parquet", repo_type="dataset", revision=REVISION))
@@ -31,7 +31,7 @@ d = d[d.human_verdict.isin(["A", "B"])]
 cluster = (d.suite + "|" + d.dataset + "|" + d.query_id.astype(str)).to_numpy()
 verdict = d.human_verdict.to_numpy()
 METHODS = {  # name: (signed margin, A minus B), color
-    "Gym": ((d.pointwise_a - d.pointwise_b).to_numpy(), BLUE),
+    "Gym": ((d.pointwise_a - d.pointwise_b).to_numpy(), GYM),
     "RCP-nDCG": (d.d_rcp_shown.to_numpy(), RCP),
     "Labels": (d.d_ndcg_shown.to_numpy(), GRAY),
 }
@@ -73,14 +73,14 @@ pairs = json.loads((DATA / "trec_dl" / "pair_gaps.json").read_text())
 for sig in (False, True):
     pts = [p for p in pairs if p["holm"] == sig]
     b.scatter([100 * p["nist_gap"] for p in pts], [100 * p["gym_real_pointwise"] for p in pts],
-              s=9 if sig else 6, color=BLUE if sig else LIGHT, edgecolor="white" if sig else "none", lw=.3,
+              s=9 if sig else 6, color=GYM if sig else LIGHT, edgecolor="white" if sig else "none", lw=.3,
               zorder=3 if sig else 2, label="NIST-significant" if sig else "not significant")
 b.axhline(0, color=INK, lw=.6)
-b.axhspan(-10, 0, color="#eef0f3", lw=0, zorder=0)  # where the gym would pick the other model
+b.axhspan(-10, 0, color="#f0eeef", lw=0, zorder=0)  # where the gym would pick the other model
 right = sum(p["gym_real_pointwise"] > 0 for p in pairs if p["holm"])
 total = sum(p["holm"] for p in pairs)
 b.text(29.5, 6, f"Gym agrees on\n{'all ' if right == total else ''}{right} of {total}\nsignificant pairs", ha="right",
-       va="center", fontsize=9, color=BLUE, linespacing=1.15)
+       va="center", fontsize=9, color=GYM, linespacing=1.15)
 b.legend(loc="upper left", fontsize=8.5, handletextpad=.1, borderaxespad=.2, markerscale=1.3)
 b.set_xlabel("NIST's gap (nDCG@10 × 100)")
 b.set_ylabel("Gym's gap (× 100)")

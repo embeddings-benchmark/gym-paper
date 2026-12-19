@@ -17,7 +17,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 from common import DATA, TABLES
-from plots import BLUE, BLUE_PALE, GRAY, INK, LIGHT, NAVY, save
+from plots import GYM, GYM_PALE, GRAY, INK, LIGHT, GYM_DARK, save
 
 SOURCE = "\u201cYou can create\na form that asks\npeople to put\ndown their\nfinancial info\u2026\u201d"
 QUERY = "How can a\nlandlord tell\nif they're\ncharging too\nlittle for rent?"
@@ -62,8 +62,8 @@ def put(name, dx, y, text, **kw):
 def header(name, n, text):
     x, _ = CARDS[name]
     L.text(x + 1.4, TOP + 3.8, f"{n}", fontsize=SMALL, fontweight="bold", color="white", ha="center", va="center",
-           bbox=dict(boxstyle="circle,pad=.28", fc=NAVY, ec="none"))
-    L.text(x + 4.1, TOP + 3.8, text, fontsize=HEAD, fontweight="bold", va="center", color=NAVY)
+           bbox=dict(boxstyle="circle,pad=.28", fc=GYM_DARK, ec="none"))
+    L.text(x + 4.1, TOP + 3.8, text, fontsize=HEAD, fontweight="bold", va="center", color=GYM_DARK)
 
 
 def arrow(a, b):
@@ -74,7 +74,7 @@ def arrow(a, b):
 
 
 card("query", 0, 23.5, "white", ec=LIGHT)
-card("results", 26.7, 34, BLUE_PALE)
+card("results", 26.7, 34, GYM_PALE)
 card("ranking", 63.6, 26.6, "white", ec=LIGHT)
 header("query", 1, "Write a query")
 header("results", 2, "Retrieve and grade")
@@ -85,15 +85,15 @@ arrow("query", "results"), arrow("results", "ranking")
 DOC_TOP, DOC_BOTTOM, Q_TOP = TOP - 1.3, TOP - 18.6, TOP - 23.4
 CARDS["doc"] = (1.2, 21.1)
 L.add_patch(FancyBboxPatch((1.2, DOC_BOTTOM), 21.1, DOC_TOP - DOC_BOTTOM, boxstyle="round,pad=0,rounding_size=1",
-                           fc="#eceff5", ec="none"))
+                           fc="#efedee", ec="none"))
 put("doc", 1.2, DOC_TOP - 2.3, "A post in FiQA", fontsize=SMALL - .5, color=GRAY, fontweight="bold")
 put("doc", 1.2, (DOC_TOP - 4.2 + DOC_BOTTOM) / 2, SOURCE, fontsize=SMALL, linespacing=1.12)
 L.add_patch(FancyArrowPatch((6, DOC_BOTTOM - .3), (6, Q_TOP + .3), arrowstyle="-|>", mutation_scale=12, lw=1.5,
-                            color=BLUE))
-put("query", 7.4, (DOC_BOTTOM + Q_TOP) / 2, "LLM", fontsize=SMALL, color=BLUE, fontweight="bold")
+                            color=GYM))
+put("query", 7.4, (DOC_BOTTOM + Q_TOP) / 2, "LLM", fontsize=SMALL, color=GYM, fontweight="bold")
 L.add_patch(FancyBboxPatch((1.2, BOTTOM + 1.2), 21.1, Q_TOP - BOTTOM - 1.2, boxstyle="round,pad=0,rounding_size=1",
-                           fc="white", ec=BLUE, lw=1.4))
-put("doc", 1.2, (Q_TOP + BOTTOM + 1.2) / 2, f"\u201c{QUERY}\u201d", fontsize=BODY, style="italic", linespacing=1.15)
+                           fc="white", ec=GYM, lw=1.4))
+put("doc", 1.2, (Q_TOP + BOTTOM + 1.2) / 2, f"\u201c{QUERY}\u201d", fontsize=BODY, linespacing=1.15)
 
 # 2. each model's first two results, with the judge's grades
 snippets, chips = [], []
@@ -104,23 +104,23 @@ for c, (model, rows) in enumerate(RESULTS.items()):
         y = top - 5.6 - k * 7.8
         snippets.append(put("results", PAD, y, doc, fontsize=SMALL, linespacing=1.1))
         chips.append(put("results", 34 - PAD, y, f"{g:.1f}", fontsize=SMALL + .5, fontweight="bold", ha="right",
-                         color=BLUE if g >= 2 else GRAY,
+                         color=GYM if g >= 2 else GRAY,
                          bbox=dict(boxstyle="round,pad=.3", fc="white" if g >= 2 else LIGHT, ec="none")))
 
-# 3. the models ranked by their gym score (mean nDCG@10 over the grades); the two models of card 2 in blue
+# 3. the models ranked by their gym score (mean nDCG@10 over the grades); the two models of card 2 in the gym's colour
 put("ranking", PAD, TOP - 3.6, "Gym score, 28 tasks", fontsize=SMALL, color=GRAY)
 BAR0, BARW = PAD + 2.5, 16  # where names and score bars start, and the width of the top score's bar
 y = TOP - 8.4
 for n, model, score in RANKING:
     if n > RANKING[0][0] + 3:  # a gap before the far-down row
-        put("ranking", BAR0 + 6, y + 1.6, "\u22ee", fontsize=SMALL + 1, color=GRAY, ha="center")
+        L.scatter([CARDS["ranking"][0] + BAR0 + 6] * 3, [y + 1.6 + d for d in (-.9, 0, .9)], s=3, color=GRAY, lw=0)
         y -= 3.4
     shown = model in RESULTS
-    put("ranking", BAR0 - .6, y, f"{n}", fontsize=SMALL - 1, fontweight="bold", color=BLUE if shown else GRAY, ha="right")
-    put("ranking", BAR0, y, model, fontsize=SMALL, color=BLUE if shown else INK)
+    put("ranking", BAR0 - .6, y, f"{n}", fontsize=SMALL - 1, fontweight="bold", color=GYM if shown else GRAY, ha="right")
+    put("ranking", BAR0, y, model, fontsize=SMALL, color=GYM if shown else INK)
     w = BARW * (score - 50) / (RANKING[0][2] - 50)
     L.add_patch(FancyBboxPatch((CARDS["ranking"][0] + BAR0, y - 3.5), w, 1.4, boxstyle="square,pad=0",
-                               fc=BLUE if shown else LIGHT, ec="none"))
+                               fc=GYM if shown else LIGHT, ec="none"))
     put("ranking", BAR0 + w + .8, y - 2.8, f"{score:.1f}", fontsize=SMALL - 1, color=GRAY)
     y -= 6.3
 
@@ -130,11 +130,11 @@ groups = [("Closer to annotators", WINS, 1 - WINS, "{:.0%}"),
           ("Correlation with Arena votes", ARENA["gym"], ARENA["labels"], "{:.2f}")]
 for gi, (title, gym, lab, fmt) in enumerate(groups):
     base = (len(groups) - 1 - gi) * 2.9
-    for k, (name, v, color) in enumerate((("MTEB Gym", gym, BLUE), ("Labels", lab, LIGHT))):
+    for k, (name, v, color) in enumerate((("MTEB Gym", gym, GYM), ("Labels", lab, LIGHT))):
         y = base + (1 - k) * .85
         R.barh(y, v, color=color, height=.68)
         R.text(v + .02, y, fmt.format(v), va="center", fontsize=13, fontweight="bold",
-               color=BLUE if k == 0 else GRAY)
+               color=GYM if k == 0 else GRAY)
         R.text(-.03, y, name, va="center", ha="right", fontsize=12)
     R.text(-.6, base + 1.5, title, fontsize=12, fontweight="bold", va="bottom")
     if gi == 0:  # the gym's share by chance
@@ -175,6 +175,6 @@ PX, PY = .1 / W, .1 / H  # padding in figure fractions
 for x0, _, x1, _ in (left, right):
     fig.patches.append(FancyBboxPatch((x0 - PX, y0 - PY), x1 - x0 + 2 * PX, y1 - y0 + 2 * PY,
                                       boxstyle="round,pad=0,rounding_size=.02", transform=fig.transFigure,
-                                      fc="#f4f6fb", ec="none", zorder=-10, mutation_aspect=W / H))
+                                      fc="#f7f5f6", ec="none", zorder=-10, mutation_aspect=W / H))
 assert left[2] + PX < right[0] - PX, "the two panels overlap"
 save(fig, "figure1")
