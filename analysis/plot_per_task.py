@@ -22,7 +22,7 @@ GROUPS = [("MTEB(eng, v2)", [t for t in TASKS if not t.startswith("Bright") and 
           ("BRIGHT", [t for t in TASKS if t.startswith("Bright") and t != "BrightPonyRetrieval"]),
           ("Other domains", OTHER)]
 
-fig, axes = plt.subplots(3, 1, figsize=(1.93, 4.6), sharex=True,
+fig, axes = plt.subplots(3, 1, figsize=(1.93, 4.4), sharex=True,
                          gridspec_kw={"height_ratios": [len(ts) for _, ts in GROUPS], "hspace": .3})
 for ax, (group, ts) in zip(axes, GROUPS):
     ts = sorted(ts, key=lambda t: -by[t]["generated"])
