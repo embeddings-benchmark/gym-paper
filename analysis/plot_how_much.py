@@ -9,7 +9,7 @@ import csv
 import matplotlib.pyplot as plt
 
 from common import GENERATOR, TABLES
-from plots import ORANGE, GEN, GRAY, INK, BLUE, OWN, save
+from plots import ORANGE, GEN, GRAY, INK, GYM, OWN, save
 
 
 def read(name):
@@ -39,7 +39,7 @@ for ax, name, xlabel in ((axes[0], "num_queries", "Queries per task"),
 axes[0].set_ylim(0.85, 1.0)
 axes[0].set_yticks([0.85, 0.9, 0.95, 1.0], [".85", ".90", ".95", "1"])
 axes[0].set_ylabel("Agreement, overall ranking")
-axes[0].text(100, 0.875, "Generated queries", color=BLUE, fontsize=16, fontweight="bold")
+axes[0].text(100, 0.875, "Generated queries", color=GYM, fontsize=16, fontweight="bold")
 axes[0].text(100, 0.86, "Original queries", color=ORANGE, fontsize=16, fontweight="bold")
 for ax, x, y, xt in ((axes[0], 10, 0.947, 17), (axes[1], 1, 0.955, 1.9)):
     ax.annotate("10× fewer,\nsame agreement", xy=(x, y - 0.004), xytext=(xt, 0.905), fontsize=15, color=INK, ha="center",

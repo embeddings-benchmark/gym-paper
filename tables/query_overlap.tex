@@ -1,0 +1,44 @@
+\begin{table}[!tb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{\textbf{Length}} & \multicolumn{2}{c}{\textbf{Words}} & \multicolumn{2}{c}{\textbf{Phrases}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+\textbf{Task} & Orig. & Syn. & Orig. & Syn. & Orig. & Syn. \\
+\midrule
+ArguAna & 198 & 20 & .44 & .48 & .08 & .10 \\
+Climate-FEVER & 21 & 16 & .53 & .44 & .14 & .12 \\
+CQADupStack Gaming & 9 & 20 & .65 & .57 & .37 & .18 \\
+CQADupStack Unix & 9 & 20 & .60 & .55 & .27 & .13 \\
+FEVER & 9 & 14 & .81 & .69 & .48 & .30 \\
+FiQA-2018 & 11 & 18 & .62 & .49 & .17 & .09 \\
+HotpotQA & 16 & 24 & .61 & .54 & .30 & .22 \\
+SCIDOCS & 10 & 11 & .53 & .58 & .15 & .14 \\
+Touché-2020 & 7 & 13 & .96 & .59 & .59 & .13 \\
+TREC-COVID & 12 & 16 & .87 & .52 & .47 & .19 \\
+AoPS & 61 & 29 & .57 & .55 & .17 & .20 \\
+Biology & 95 & 13 & .52 & .37 & .08 & .08 \\
+Earth Science & 84 & 12 & .60 & .22 & .14 & .05 \\
+Economics & 130 & 15 & .42 & .33 & .06 & .09 \\
+LeetCode & 253 & 30 & .60 & .33 & .19 & .04 \\
+Pony & 67 & 19 & .48 & .24 & .07 & .04 \\
+Psychology & 119 & 14 & .44 & .30 & .06 & .05 \\
+Robotics & 265 & 16 & .32 & .20 & .05 & .04 \\
+Stack Overflow & 185 & 16 & .42 & .40 & .06 & .09 \\
+Sustainable Living & 119 & 14 & .38 & .23 & .05 & .04 \\
+TheoremQA Questions & 78 & 24 & .38 & .52 & .07 & .18 \\
+TheoremQA Theorems & 77 & 23 & .32 & .60 & .03 & .23 \\
+AILA Casedocs & 536 & 44 & .77 & .88 & .32 & .45 \\
+APPS & 321 & 32 & .17 & .17 & .01 & .01 \\
+CURE & 12 & 16 & .68 & .51 & .29 & .14 \\
+FinQA & 17 & 22 & .78 & .72 & .37 & .28 \\
+NFCorpus & 3 & 14 & .64 & .50 & .21 & .13 \\
+SciFact & 13 & 17 & .60 & .65 & .21 & .22 \\
+\midrule
+Mean & 98 & 19 & .56 & .47 & .19 & .14 \\
+\bottomrule
+\end{tabular}
+\caption{Length of the queries and how much of each is copied from its documents, for the original (Orig.) and the synthetic (Syn.) queries. Length: mean number of words per query. Words and phrases: mean share of a query's words, or of its two-word phrases, that occur in one of its documents, taking the highest share over its documents. Original queries are compared with their relevant documents (up to 300 queries per task), and synthetic queries with the documents the query writer read.}
+\label{tab:query_overlap}
+\end{table}

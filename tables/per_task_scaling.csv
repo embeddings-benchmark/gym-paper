@@ -1,0 +1,14 @@
+axis,name,queries,per_task
+judge,decider-4b,original,0.7675541480960199
+judge,decider-4b,DeepSeek-V4-Flash,0.6870161857846587
+judge,JEV-9B,original,0.7087731644381892
+judge,JEV-9B,DeepSeek-V4-Flash,0.6621510673234811
+judge,JEV-27B,original,0.7421612323090157
+judge,JEV-27B,DeepSeek-V4-Flash,0.6650050824927672
+judge,JEV-35B,original,0.7532449761513801
+judge,JEV-35B,DeepSeek-V4-Flash,0.6664711861756196
+writer,DeepSeek-V4-Flash,DeepSeek-V4-Flash,0.6650050824927672
+writer,MiniMax-M2.7,MiniMax-M2.7,0.6722769567597153
+writer,Qwen3.8-27B,Qwen3.8-27B,0.6622683556181093
+writer,Qwen3.5-4B,Qwen3.5-4B,0.6531980608335288
+writer,original,original,0.7421612323090157

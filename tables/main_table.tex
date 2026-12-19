@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{5pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{llrrl}
 \toprule
 \textbf{Judging} & \textbf{Queries} & \textbf{Overall} & \textbf{Per task} & \textbf{95\% CI} \\
@@ -10,8 +10,10 @@ pointwise & original & .950 & .742 & [.638, .828] \\
 \midrule
 pairwise & original & .959 & .764 & [.665, .845] \\
 pairwise & generated & .944 & .665 & [.553, .757] \\
+\midrule
+RCP-nDCG & original & .970 & .754 & [.649, .842] \\
 \bottomrule
 \end{tabular}
-\caption{Agreement with the labels' ranking: of the overall ranking over 28 tasks, and on each task averaged over the 28 (with a 95\% bootstrap interval over tasks).}
+\caption{Agreement with the labels' ranking: of the overall ranking over 28 tasks, and on each task averaged over the 28 (with a 95\% bootstrap interval over tasks). Gym judges with JEV-27B; RCP-nDCG \citep{schmidt2026rcp} with its own recipe (gpt-oss-120b) on the tasks' own queries.}
 \label{tab:main_table}
 \end{table}
