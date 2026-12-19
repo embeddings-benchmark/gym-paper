@@ -4,14 +4,17 @@ Left, from mteb/gym-runs: FiQA2018 query q58, written by DeepSeek-V4-Flash from 
 doc 184070, is the one it is about), and an excerpt of the first result of Qwen3-Embedding-8B and of
 all-MiniLM-L6-v2 for it with JEV-27B's grades, then the gym's overall ranking over 28 tasks. Chosen as the generated
 query with the clearest gap between the two models among NFCorpus, TREC-COVID, CQADupStack Gaming, FiQA and SciFact.
-Right: the blind study of Schmidt et al. (the contests where only one of the gym and the labels matches the
-annotators, tables/cohere_head_to_head.csv, from cohere_humans.py), MTEB Arena (Spearman
-correlation with the human ranking on 8 models, from plot_humans.py) and TREC DL
-(data/trec_dl/significant_pairs.json). Sized to print at full text width with text of 8pt or more; the
+Right: the gym against the four human references of the paper. Our own study (the contests where the gym and the labels
+choose different models; the share comes from the paper's study_numbers.tex, given as the first argument), the blind
+study of Schmidt et al. (the contests where only one of the gym and the labels matches the annotators,
+tables/cohere_head_to_head.csv, from cohere_humans.py), MTEB Arena (Spearman correlation with the human ranking on 8
+models, from plot_humans.py) and TREC DL (data/trec_dl/significant_pairs.json). Sized to print at full text width with text of 8pt or more; the
 script stops if any text leaves its card or touches a grade."""
 
 import csv
 import json
+import re
+import sys
 
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
@@ -34,6 +37,11 @@ head = next(r for r in csv.DictReader(open(TABLES / "cohere_head_to_head.csv"))
             if (r["A"], r["B"]) == ("Gym pointwise", "Labels"))
 WINS, CHANCE = float(head["A wins"]), .55  # chance: the labels tie more often than the gym, so it is not .5
 trec = json.loads((DATA / "trec_dl" / "significant_pairs.json").read_text())["real pointwise Holm"]
+# our own study: the share of contests in which annotators choose the gym's model, where it and the labels choose
+# different models. Read from the paper's study_numbers.tex when its path is given; without it the group is left out.
+STUDY = None
+if len(sys.argv) > 1:
+    STUDY = float(re.search(r"\\studyDifferGym\}\{\\interim\{(\d+)", open(sys.argv[1]).read()).group(1)) / 100
 assert trec["same_order"] == trec["pairs"], "the figure claims all pairs"
 
 W, H = 9.2, 3.8  # inches; printed at text width (6.3in), so 11.7pt here is 8pt on the page
@@ -124,25 +132,45 @@ for n, model, score in RANKING:
     put("ranking", BAR0 + w + .8, y - 3.2, f"{score:.1f}", fontsize=SMALL, color=GRAY)
     y -= 7.0
 
-# people: the gym against the labels
-R = fig.add_axes([(SPLIT + 1.15) / W, .38, (W - SPLIT - 1.5) / W, .53])
-groups = [("Closer to annotators", WINS, 1 - WINS, "{:.0%}"),
-          ("Correlation with Arena votes", ARENA["gym"], ARENA["labels"], "{:.2f}")]
-for gi, (title, gym, lab, fmt) in enumerate(groups):
-    base = (len(groups) - 1 - gi) * 2.9
-    for k, (name, v, color) in enumerate((("MTEB Gym", gym, GYM), ("Labels", lab, LIGHT))):
-        y = base + (1 - k) * .85
-        R.barh(y, v, color=color, height=.68)
-        R.text(v + .02, y, fmt.format(v), va="center", fontsize=14, fontweight="bold",
-               color=GYM if k == 0 else GRAY)
-        R.text(-.03, y, name, va="center", ha="right", fontsize=13)
-    R.text(-.6, base + 1.5, title, fontsize=13, fontweight="bold", va="bottom")
-    if gi == 0:  # the gym's share by chance
-        R.plot([CHANCE, CHANCE], [base + .85 - .43, base + .85 + .43], color="white", ls=(0, (2, 2)), lw=1.4)
-R.set_xlim(0, 1.15), R.set_ylim(-.5, 4.6), R.axis("off")
-fig.text((SPLIT + .3) / W, .27, "On TREC DL, MTEB Gym picks\nthe same winner as NIST's\n"
-         f"experts on all {trec['pairs']} model pairs\nwhere their labels differ\nsignificantly.", fontsize=12, va="top",
-         linespacing=1.2)
+# right: the gym against each of the four human references, one group of bars per reference
+RW, RH = W - SPLIT - .45, .93 * H  # the right panel in inches
+R = fig.add_axes([(SPLIT + .3) / W, .03, RW / W, .93])
+R.set_xlim(0, RW), R.set_ylim(0, RH), R.axis("off")
+NAME, BAR0R, BARW_R, BARH = .58, .66, 1.3, .18  # right edge of the names, start, full width and height of the bars
+GROUPS = []
+if STUDY is not None:  # chance: annotators who chose between the two models at random
+    GROUPS.append(("Our study", "annotators side with", [("Gym", STUDY, f"{STUDY:.0%}"),
+                                                         ("Labels", 1 - STUDY, f"{1 - STUDY:.0%}")], .5))
+GROUPS += [("Blind study", "annotators side with", [("Gym", WINS, f"{WINS:.0%}"),
+                                                    ("Labels", 1 - WINS, f"{1 - WINS:.0%}")], CHANCE),
+           ("MTEB Arena", "correlation with votes", [("Gym", ARENA["gym"], f"{ARENA['gym']:.2f}".lstrip("0")),
+                                                     ("Labels", ARENA["labels"], f"{ARENA['labels']:.2f}".lstrip("0"))],
+            None),
+           ("TREC DL", "same order as NIST",
+            [("Gym", trec["same_order"] / trec["pairs"], f"all {trec['pairs']} pairs")], None)]
+HEAD_Y = R.transData.inverted().transform(L.transData.transform((0, TOP + 3.8)))[1]  # level with the step headers
+R.text(0, HEAD_Y, "Human judgments", fontsize=HEAD, fontweight="bold", va="center", color=GYM_DARK)
+y = HEAD_Y - .42
+for study, what, bars, chance in GROUPS:
+    t = R.text(0, y, study, fontsize=SMALL, fontweight="bold", va="center")
+    fig.canvas.draw()
+    x1 = t.get_window_extent().transformed(R.transData.inverted()).x1
+    R.text(x1 + .07, y, what, fontsize=SMALL, va="center", color=GRAY)
+    y -= .25
+    for k, (name, v, label) in enumerate(bars):
+        color = GYM if name == "Gym" else LIGHT
+        R.add_patch(FancyBboxPatch((BAR0R, y - BARH / 2), BARW_R * v, BARH, boxstyle="square,pad=0", fc=color,
+                                   ec="none"))
+        R.text(NAME, y, name, fontsize=SMALL, va="center", ha="right")
+        in_bar = label.endswith("pairs")  # the one long label sits in its bar
+        R.text(BAR0R + (.08 if in_bar else BARW_R * v + .06), y, label, fontsize=SMALL, fontweight="bold",
+               va="center", color="white" if in_bar else GYM if name == "Gym" else GRAY)
+        if chance is not None and name == "Gym":  # the gym's share by chance
+            R.plot([BAR0R + BARW_R * chance] * 2, [y - BARH / 2, y + BARH / 2], color="white", ls=(0, (2, 2)), lw=1.4)
+        y -= BARH + .04
+    y -= .14
+
+assert y + .14 + BARH + .04 - BARH / 2 > 0, "the right panel is too tall"
 
 # nothing may leave its card or touch a grade
 fig.canvas.draw()
@@ -169,7 +197,7 @@ def extent(artists):
 
 
 left = extent(L.patches + L.texts)
-right = extent(R.texts + R.patches + R.lines + fig.texts)
+right = extent(R.texts + R.patches + R.lines)
 y0, y1 = min(left[1], right[1]), max(left[3], right[3])
 PX, PY = .1 / W, .1 / H  # padding in figure fractions
 for x0, _, x1, _ in (left, right):
