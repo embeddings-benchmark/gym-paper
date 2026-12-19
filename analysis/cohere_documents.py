@@ -22,7 +22,7 @@ from huggingface_hub import hf_hub_download
 
 from cohere_humans import REPO, REVISION
 from common import DATA, interval, save_csv
-from plots import BLUE, GRAY, INK, ORANGE, paper_style, save
+from plots import BLUE, GRAY, INK, RCP, paper_style, save
 
 
 def load(name):
@@ -62,7 +62,7 @@ d = docs.join(human, how="inner").reset_index()
 useful = (d.human >= 2).to_numpy()
 assert len(d) == 2268, len(d)
 
-METHODS = {"Labels": ("qrel", GRAY), "MTEB Gym": ("gym", BLUE), "RCP-nDCG": ("rcp", ORANGE)}
+METHODS = {"Labels": ("qrel", GRAY), "MTEB Gym": ("gym", BLUE), "RCP-nDCG": ("rcp", RCP)}
 rng = np.random.default_rng(0)
 queries = d.q.unique()
 rows_of = {q: np.flatnonzero(d.q.to_numpy() == q) for q in queries}

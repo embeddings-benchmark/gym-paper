@@ -1,10 +1,10 @@
-"""Figure: our own study in two panels, in the style of the other bar figures (bold panel titles, light dashed grid,
-values on the bars; blue is the gym, gray the labels).
+"""Figure: our own study in two panels of horizontal bars, with every bar named in words (blue is the gym, gray the
+labels).
 
 (a) Share of the contests in which a method agrees with the annotators: the labels and the gym on the tasks' own
 queries, and the gym on the queries it writes itself (these have no labels).
-(b) The contests on the tasks' own queries in which the gym and the labels choose different models: whose model the
-annotators choose, with the 95% interval clustered by query.
+(b) The contests on the tasks' own queries in which the gym and the labels choose different models, as one bar split
+by whose model the annotators choose.
 
 The numbers are read from the paper's study_numbers.tex, so the figure and the text cannot differ:
     python plot_study.py /path/to/study_numbers.tex
@@ -27,50 +27,35 @@ def number(name):
     return float(re.sub(r"[^0-9.]", "", raw[name].replace(",", "")))
 
 
-GRID = dict(color="#d5d8de", lw=.6, ls=(0, (4, 3)), zorder=0)
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.03, 1.6), layout="constrained", gridspec_kw=dict(width_ratios=[1.45, 1]))
+fig, (a, b) = plt.subplots(2, 1, figsize=(3.03, 2.25), gridspec_kw=dict(height_ratios=[5, 1.1], hspace=.85))
+fig.subplots_adjust(left=.155, right=.985, top=.925, bottom=.09)
+for ax in (a, b):
+    ax.set_xlim(0, 100); ax.set_xticks([]); ax.tick_params(axis="y", length=0)
+    for side in ("bottom", "left"):
+        ax.spines[side].set_visible(False)
 
+# (a) agreement with the annotators: a heading in words over each group of bars
+ROWS = [("head", "On the tasks' original queries"), ("Labels", "studyLabelsOrig", GRAY), ("Gym", "studyGymOrig", BLUE),
+        ("head", "On the queries the gym writes"), ("Gym", "studyGymGen", BLUE)]
+ticks = []
+for y, row in enumerate(ROWS):
+    if row[0] == "head":
+        a.text(0, y + .12, row[1], ha="left", va="center", fontsize=8.5, style="italic", color=INK)
+        continue
+    name, key, color = row
+    a.barh(y, number(key), height=.7, color=color)
+    a.text(number(key) - 2, y, f"{number(key):.0f}%", ha="right", va="center", fontsize=9, fontweight="bold", color="white")
+    ticks.append((y, name))
+a.set_yticks([y for y, _ in ticks], [n for _, n in ticks]); a.set_ylim(len(ROWS) - .45, -.5)
+a.set_title("(a) How often each agrees with the annotators", loc="left", x=-.17)
 
-def bar(ax, x, value, color, interval=None):
-    ax.bar(x, value, width=.66, color=color, zorder=2)
-    top = value
-    if interval:
-        ax.plot([x, x], interval, color=INK, lw=.8, zorder=3)
-        top = interval[1]
-    ax.text(x, top + 1.5, f"{value:.0f}", ha="center", va="bottom", fontsize=9, fontweight="bold",
-            color=BLUE if color == BLUE else INK)
-
-
-def finish(ax, title, ylabel=None):
-    ax.set_ylim(0, 108); ax.set_yticks([0, 25, 50, 75, 100]); ax.tick_params(axis="x", length=0)
-    ax.yaxis.grid(True, **GRID); ax.set_axisbelow(True)
-    ax.set_title(title, loc="left")
-    if ylabel:
-        ax.set_ylabel(ylabel)
-
-
-# (a) agreement with the annotators
-X = (0, 1, 2.35)
-bar(a, X[0], number("studyLabelsOrig"), GRAY)
-bar(a, X[1], number("studyGymOrig"), BLUE)
-bar(a, X[2], number("studyGymGen"), BLUE)
-a.set_xticks(X); a.set_xticklabels(["Labels", "Gym", "Gym"])
-for x, text in ((.5, "original queries"), (X[2], "generated")):
-    a.annotate(text, (x, 0), xytext=(0, -19), textcoords="offset points", xycoords=("data", "axes fraction"),
-               ha="center", va="top", fontsize=8, color=INK, style="italic", annotation_clip=False)
-a.set_xlim(-.6, X[2] + .6)
-finish(a, "(a) Agree with annotators", "Contests (%)")
-
-# (b) where the gym and the labels choose different models
-low, high = (float(v) for v in re.findall(r"\d+", raw["studyDifferCI"]))
+# (b) the contests where the gym and the labels choose different models, split by whose model the annotators choose
 gym = number("studyDifferGym")
-bar(b, 0, 100 - gym, GRAY, (100 - high, 100 - low))
-bar(b, 1, gym, BLUE, (low, high))
-b.axhline(50, color=INK, lw=.8, ls=(0, (1, 2)), zorder=3)
-b.set_xticks([0, 1]); b.set_xticklabels(["Labels", "Gym"]); b.set_xlim(-.6, 1.6)
-b.annotate(f"{raw['studyDiffer']} contests", (.5, 0), xytext=(0, -19), textcoords="offset points",
-           xycoords=("data", "axes fraction"), ha="center", va="top", fontsize=8, color=INK, style="italic",
-           annotation_clip=False)
-finish(b, "(b) Where they differ")
-b.set_yticklabels([])
+b.barh(0, gym, height=.7, color=BLUE)
+b.barh(0, 100 - gym, left=gym, height=.7, color=GRAY)
+b.text(gym / 2, 0, f"the gym's model  {gym:.0f}%", ha="center", va="center", fontsize=9, fontweight="bold", color="white")
+b.text(gym + (100 - gym) / 2, 0, f"{100 - gym:.0f}%", ha="center", va="center", fontsize=9, fontweight="bold", color="white")
+b.text(100, .62, "the labels' model", ha="right", va="top", fontsize=8.5, color=INK)
+b.set_yticks([]); b.set_ylim(.5, -.5)
+b.set_title("(b) Where the two pick different models,\nannotators choose", loc="left", x=-.17)
 save(fig, "study")

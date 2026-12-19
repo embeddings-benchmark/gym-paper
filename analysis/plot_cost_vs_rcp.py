@@ -15,7 +15,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from common import DATA, ROOT
-from plots import BLUE, GRAY, INK, ORANGE, paper_style, save
+from plots import BLUE, GRAY, INK, RCP, paper_style, save
 
 paper_style()
 rcp = pd.read_csv(DATA / "rcp" / "cost.csv").set_index("task")
@@ -26,7 +26,7 @@ hours = {
     "Gym": (gym.loc[tasks, "seconds"] / 3600).to_numpy(),
 }
 humans = pd.read_csv(ROOT / "tables" / "cohere_humans.csv").set_index("Method")
-COLOR = {"Labels": GRAY, "RCP-nDCG": ORANGE, "Gym": BLUE}
+COLOR = {"Labels": GRAY, "RCP-nDCG": RCP, "Gym": BLUE}
 GRID = dict(color="#d5d8de", lw=.6, ls=(0, (4, 3)), zorder=0)
 
 

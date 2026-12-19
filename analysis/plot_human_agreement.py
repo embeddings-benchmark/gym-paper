@@ -20,7 +20,7 @@ from huggingface_hub import hf_hub_download
 
 from cohere_humans import REPO, REVISION, clustered_rate
 from common import DATA
-from plots import BLUE, GRAY, INK, LIGHT, ORANGE, paper_style, save
+from plots import BLUE, GRAY, INK, LIGHT, RCP, paper_style, save
 
 paper_style()
 contests = pd.read_parquet(hf_hub_download(REPO, "human_study/contests.parquet", repo_type="dataset", revision=REVISION))
@@ -32,7 +32,7 @@ cluster = (d.suite + "|" + d.dataset + "|" + d.query_id.astype(str)).to_numpy()
 verdict = d.human_verdict.to_numpy()
 METHODS = {  # name: (signed margin, A minus B), color
     "Gym": ((d.pointwise_a - d.pointwise_b).to_numpy(), BLUE),
-    "RCP-nDCG": (d.d_rcp_shown.to_numpy(), ORANGE),
+    "RCP-nDCG": (d.d_rcp_shown.to_numpy(), RCP),
     "Labels": (d.d_ndcg_shown.to_numpy(), GRAY),
 }
 BANDS = [0, .02, .05, .10, .20, np.inf]
