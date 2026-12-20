@@ -34,4 +34,4 @@ for ax, (key, title) in zip(axes, PANELS):
     ax.set_xlim(0, None), ax.set_ylim(-.55 * top, top)
 axes[0].set_ylabel("Gym's gap")
 fig.tight_layout(w_pad=1.5)
-save(fig, "trec_pairs")
+save(fig, "trec_pairs_both_queries")  # figures/trec_pairs is the paper's figure, from plot_human_agreement.py
