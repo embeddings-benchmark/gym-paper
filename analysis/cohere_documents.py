@@ -118,7 +118,7 @@ for i, (name, v) in enumerate(zip(names, vals)):
     y = -1.15 * i
     b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.55)
     b.text(.505, y + .33, name.replace("MTEB Gym", "Gym"), fontsize=9, color=INK, va="bottom")
-    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=9, color=INK)
+    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=10, fontweight="bold", color=INK)
 b.set_xlim(.5, 1.08), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
 b.set_ylim(-2.65, .95), b.set_yticks([])
 b.spines["left"].set_visible(False)

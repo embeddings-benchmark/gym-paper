@@ -33,8 +33,8 @@ def draw(ax, color):
                       for i, m in enumerate(top))
     ax.text(.99, .03, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=8.5,
             color=INK, linespacing=1.3)
-    ax.text(.04, .96, f"Spearman ρ = {rho:.2f}".replace("0.", "."), transform=ax.transAxes, fontsize=9, color=color,
-            va="top")
+    ax.text(.04, .96, f"Spearman ρ = {rho:.2f}".replace("0.", "."), transform=ax.transAxes, fontsize=11, fontweight="bold",
+            color=color, va="top")
     for axis in (ax.xaxis, ax.yaxis):
         axis.set_ticks([1, 7, 14, 21, 28])
     ax.set_xlim(29.2, -0.2)

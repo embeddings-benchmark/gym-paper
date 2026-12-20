@@ -64,7 +64,7 @@ for x, name, scores, color in ((0, "Gym", gym, GYM), (1, "Arena", None, INK), (2
     ax.text(x, -.05, name, ha="center", va="bottom", fontsize=9.5, fontweight="bold", color=color)
     if scores is not None:  # each ranking's agreement with the people, written under the gap it spans
         rho = spearmanr(scores, [human[m] for m in arena_models])[0]
-        ax.text((x + 1) / 2, 9.0, f"ρ = {rho:.2f}".replace("0.", "."), ha="center", va="top", fontsize=10,
+        ax.text(.22 if x == 0 else 1.78, 9.0, f"ρ = {rho:.2f}".replace("0.", "."), ha="center", va="top", fontsize=12,
                 fontweight="bold", color=color)
 ax.set_ylim(9.9, -.5), ax.set_xlim(-1.3, 3.3)
 ax.axis("off")

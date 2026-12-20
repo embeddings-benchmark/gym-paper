@@ -51,6 +51,7 @@ UNITS = 15.5  # left-panel data units per inch
 L = fig.add_axes([.1 / W, .02, (SPLIT - .2) / W, .94])
 L.set_xlim(0, (SPLIT - .2) * UNITS), L.set_ylim(0, .94 * H * UNITS), L.axis("off")
 SMALL, BODY, HEAD = 11.7, 12, 13.5
+NUM = 14.5  # the numbers of the right panel, 10pt on the page
 TOP, BOTTOM, PAD = .94 * H * UNITS - 7.5, 1, 1.8  # every card spans the same height
 CARDS, inside = {}, []
 
@@ -165,7 +166,7 @@ for study, what, bars, chance in GROUPS:
                                    ec="none"))
         R.text(NAME, y, name, fontsize=SMALL, va="center", ha="right")
         in_bar = label.endswith("pairs")  # the one long label sits in its bar
-        R.text(BAR0R + (.08 if in_bar else BARW_R * v + .06), y, label, fontsize=SMALL, fontweight="bold",
+        R.text(BAR0R + (.08 if in_bar else BARW_R * v + .06), y, label, fontsize=SMALL + .8 if in_bar else NUM, fontweight="bold",
                va="center", color="white" if in_bar else GYM if name == "Gym" else GRAY)
         if chance is not None and name == "Gym":  # the gym's share by chance
             R.plot([BAR0R + BARW_R * chance] * 2, [y - BARH / 2, y + BARH / 2], color="white", ls=(0, (2, 2)), lw=1.4)
