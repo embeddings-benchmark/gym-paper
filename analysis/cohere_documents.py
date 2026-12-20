@@ -86,7 +86,7 @@ for r in rows:  # Schmidt et al.'s Figure 4a: a query's mean score against its a
 save_csv("cohere_documents", rows)
 
 paper_style()
-fig, (a, b) = plt.subplots(1, 2, figsize=(3.03, 1.85), layout="constrained", gridspec_kw=dict(width_ratios=[1.75, 1]))
+fig, a = plt.subplots(figsize=(3.03, 1.9), layout="constrained")  # the AUCs of the table are given in the text
 # (a): the share annotators rate useful, for documents grouped by the gym's grade and by the labels
 edges = [0, 1, 2, 3, 4, 5.01]
 share, n = [], []
@@ -109,19 +109,5 @@ a.text(6.85, -21, "Labelled", ha="center", va="top", fontsize=9, color=GRAY, tra
 a.set_xlim(-.7, 8.1), a.set_ylim(0, 105)
 a.set_yticks([0, 50, 100])
 a.set_ylabel("Rated useful (%)")
-a.set_title("(a) Useful documents", loc="left")
 
-# (b): each method named above its bar, so the panel needs no tick labels on the left
-names = list(METHODS)
-vals = [r["AUC"] for r in rows]
-for i, (name, v) in enumerate(zip(names, vals)):
-    y = -1.15 * i
-    b.barh(y, v - .5, left=.5, color=METHODS[name][1], height=.55)
-    b.text(.505, y + .33, name.replace("MTEB Gym", "Gym"), fontsize=9, color=INK, va="bottom")
-    b.text(v + .012, y, f"{v:.2f}".lstrip("0"), va="center", fontsize=10, fontweight="bold", color=INK)
-b.set_xlim(.5, 1.08), b.set_xticks([.5, .75, 1], [".5", ".75", "1"])
-b.set_ylim(-2.65, .95), b.set_yticks([])
-b.spines["left"].set_visible(False)
-b.set_xlabel("(.5 is chance)")
-b.set_title("(b) AUC", loc="left")
 save(fig, "document_grades")

@@ -38,8 +38,7 @@ METHODS = {  # name: (signed margin, A minus B), color
 BANDS = [0, .02, .05, .10, .20, np.inf]
 LABELS = ["<.02", ".02–.05", ".05–.1", ".1–.2", "≥.2"]
 
-fig, (a, b) = plt.subplots(1, 2, figsize=(6.3, 2.1), layout="constrained",
-                             gridspec_kw=dict(width_ratios=[1.35, 1]))
+fig, a = plt.subplots(figsize=(3.03, 2.05), layout="constrained")
 x = np.arange(len(LABELS))
 ends = []  # (last rate, name, color), labelled after all lines are drawn
 for k, (name, (margin, color)) in enumerate(METHODS.items()):
@@ -50,7 +49,7 @@ for k, (name, (margin, color)) in enumerate(METHODS.items()):
         p, low, high = clustered_rate(pick[m] == verdict[m], cluster[m]) if m.sum() > 1 else (np.nan,) * 3
         rates.append(100 * p), lows.append(100 * low), highs.append(100 * high), ns.append(int(m.sum()))
     a.fill_between(x, lows, highs, color=color, alpha=.12, lw=0)
-    a.plot(x, rates, color=color, marker="o", ms=3.5, lw=1.3)
+    a.plot(x, rates, color=color, marker="o", ms=3.5, lw=1.3, label=name)
     ends.append((rates[-1], name, color))
     for i, n in enumerate(ns):
         a.text(i, 23 - 8.5 * k, f"{n}", ha="center", va="center", fontsize=9, color=color)
@@ -60,15 +59,18 @@ placed = []  # end labels, pushed apart so they never overlap
 for rate, name, color in sorted(ends, reverse=True):
     y = min([rate] + [p - 10 for p in placed])
     placed.append(y)
-    a.text(x[-1] + .14, y, f"{name} {rate:.0f}%", color=color, va="center", fontsize=9.5, zorder=5,
+    a.text(x[-1] + .16, y, f"{rate:.0f}%", color=color, va="center", fontsize=10, fontweight="bold", zorder=5,
            bbox=dict(fc="white", ec="none", pad=.8) if abs(y - 50) < 6 else None)
 a.axhline(50, color=INK, lw=.6, ls=(0, (2, 2)))
 a.set_xticks(x, LABELS, fontsize=9)
-a.set_xlim(-.65, len(LABELS) + .75), a.set_ylim(0, 102)
+a.set_xlim(-.65, len(LABELS) - .2), a.set_ylim(0, 102)
 a.set_yticks([50, 75, 100])
 a.set_xlabel("Margin between the two lists (nDCG@5)")
 a.set_ylabel("Annotators agree (%)")
-a.set_title("(a) Blind study of result lists", loc="left")
+fig.legend(loc="outside upper center", ncol=3, handlelength=1.3, columnspacing=1.2, handletextpad=.4, fontsize=9)
+save(fig, "blind_margin")
+
+fig, b = plt.subplots(figsize=(3.03, 2.05), layout="constrained")
 
 pairs = json.loads((DATA / "trec_dl" / "pair_gaps.json").read_text())
 for sig in (False, True):
@@ -85,6 +87,5 @@ b.text(29.5, 6, f"Gym agrees on\n{'all ' if right == total else ''}{right} of {t
 b.legend(loc="upper left", fontsize=9, handletextpad=.1, borderaxespad=.2, markerscale=1.3)
 b.set_xlabel("NIST's gap (nDCG@10 × 100)")
 b.set_ylabel("Gym's gap (× 100)")
-b.set_title("(b) TREC DL, pairs of 28 models", loc="left")
 b.set_xlim(0, None), b.set_ylim(-6, None)
-save(fig, "human_agreement")
+save(fig, "trec_pairs")
