@@ -119,3 +119,10 @@ the first rating". No other file changed.
 ```
 3782c3956c4275dd45f35bba0f2536789ab6005afaf8c4e93db51f84a58b144f  PREREGISTRATION.md
 ```
+
+2026-12-22 (UTC). `PREREGISTRATION.md` gained two more dated entries under "Changes after the first rating",
+written before the final analysis. No other file changed.
+
+```
+118f81b16400b71ee8f39ff2a67b9ce767f2ed5b753d871f4fad0627d4c34b02  PREREGISTRATION.md
+```
