@@ -41,7 +41,7 @@ trec = json.loads((DATA / "trec_dl" / "significant_pairs.json").read_text())["re
 # different models. Read from the paper's study_numbers.tex when its path is given; without it the group is left out.
 STUDY = None
 if len(sys.argv) > 1:
-    STUDY = float(re.search(r"\\studyDifferGym\}\{\\interim\{(\d+)", open(sys.argv[1]).read()).group(1)) / 100
+    STUDY = float(re.search(r"\\studyDifferGym\}\{(?:\\interim\{)?(\d+)", open(sys.argv[1]).read()).group(1)) / 100
 assert trec["same_order"] == trec["pairs"], "the figure claims all pairs"
 
 W, H = 9.2, 3.8  # inches; printed at text width (6.3in), so 11.7pt here is 8pt on the page
