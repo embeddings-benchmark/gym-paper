@@ -40,7 +40,7 @@ for i, name in enumerate(("RCP-nDCG", "Gym")):
     q1, q3 = np.percentile(hours[name], [25, 75])
     a.bar(i, med[name], width=.62, color=COLOR[name], zorder=2)
     a.plot([i, i], [q1, q3], color=INK, lw=.8, zorder=3)
-    a.text(i, max(med[name], q3) + .12, duration(med[name]), ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+    a.text(i, max(med[name], q3) + .12, duration(med[name]), ha="center", va="bottom", fontsize=10, fontweight="bold")
     print(name, "median", duration(med[name]), "quartiles", duration(q1), duration(q3), "min", duration(hours[name].min()), "max",
           duration(hours[name].max()), "total GPU-hours", round(hours[name].sum(), 1), "tasks", len(hours[name]))
 ratio = hours["RCP-nDCG"] / hours["Gym"]
@@ -57,9 +57,9 @@ for i, (name, key) in enumerate((("RCP-nDCG", "RCP-nDCG"), ("Gym", "Gym pointwis
     r = humans.loc[key]; rate = 100 * float(r.Agreement); lo, hi = (100 * float(v) for v in r["95% CI"].strip("[]").split(","))
     b.bar(i, rate, width=.62, color=COLOR[name], zorder=2)
     b.plot([i, i], [lo, hi], color=INK, lw=.8, zorder=3)
-    b.text(i, hi + 1.5, f"{rate:.0f}%", ha="center", va="bottom", fontsize=9.5, fontweight="bold")
+    b.text(i, hi + 1.5, f"{rate:.0f}%", ha="center", va="bottom", fontsize=10, fontweight="bold")
 b.axhline(50, color=INK, lw=.8, ls=(0, (1, 2)), zorder=3)
-b.text(.5, 52, "chance", ha="center", va="bottom", fontsize=8.5, color=INK, bbox=dict(facecolor="white", edgecolor="none", pad=1), zorder=4)
+b.text(.5, 52, "chance", ha="center", va="bottom", fontsize=9, color=INK, bbox=dict(facecolor="white", edgecolor="none", pad=1), zorder=4)
 b.set_xticks([0, 1]); b.set_xticklabels(["RCP-nDCG", "Gym"]); b.tick_params(axis="x", length=0)
 b.set_ylim(0, 100); b.set_yticks([0, 25, 50, 75, 100]); b.set_ylabel("Contests (%)")
 b.yaxis.grid(True, **GRID); b.set_axisbelow(True)

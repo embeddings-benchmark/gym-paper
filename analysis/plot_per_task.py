@@ -33,9 +33,9 @@ for ax, (group, ts) in zip(axes, GROUPS):
         ax.barh(i, max(r["original"], 0), height=.8, facecolor=ORIG_FILL, edgecolor=ORIG, lw=.6, zorder=1)
         ax.barh(i, r["generated"], height=.48, color=GYM, zorder=2)
         for x, key, color in ((1.29, "generated", GYM), (1.58, "original", ORIG_TEXT)):
-            ax.text(x, i, f"{r[key]:.2f}".lstrip("0"), va="center", ha="right", fontsize=8, color=color)
+            ax.text(x, i, f"{r[key]:.2f}".lstrip("0"), va="center", ha="right", fontsize=8.5, fontweight="bold", color=color)
         ax.scatter(r["unlabelled_flat"], i, marker="D", s=10, color=GRAY, zorder=4, lw=0)
-    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=8)
+    ax.set_yticks(range(len(ts)), [NAMES[t] for t in ts], fontsize=8.5)
     ax.set_ylim(len(ts) - .4, -.6)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)

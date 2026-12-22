@@ -101,11 +101,11 @@ vals = share + lab
 cols = [GYM] * 5 + [GRAY] * 2
 a.bar(xs, vals, width=.84, color=cols)
 for x, v in zip(xs, vals):
-    a.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=9, color=INK)
+    a.text(x, v + 2, f"{v:.0f}", ha="center", va="bottom", fontsize=10, fontweight="bold", color=GYM if x < 5 else INK)
 # the grade bars are bins, so their ticks sit on the bin edges
 a.set_xticks([-.5, .5, 1.5, 2.5, 3.5, 4.5, 6.2, 7.5], ["0", "1", "2", "3", "4", "5", "no", "yes"])
-a.text(2, -21, "Gym's grade", ha="center", va="top", fontsize=9, color=GYM, transform=a.transData, clip_on=False)
-a.text(6.85, -21, "Labelled", ha="center", va="top", fontsize=9, color=GRAY, transform=a.transData, clip_on=False)
+a.text(2, -21, "Gym's grade", ha="center", va="top", fontsize=9.5, color=GYM, transform=a.transData, clip_on=False)
+a.text(6.85, -21, "Labelled", ha="center", va="top", fontsize=9.5, color=GRAY, transform=a.transData, clip_on=False)
 a.set_xlim(-.7, 8.1), a.set_ylim(0, 105)
 a.set_yticks([0, 50, 100])
 a.set_ylabel("Rated useful (%)")

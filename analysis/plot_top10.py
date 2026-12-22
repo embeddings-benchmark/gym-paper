@@ -31,15 +31,15 @@ for m in models:
     ya, yb = min(a, TOP + 3), min(b, TOP + 3)
     ax.plot([0, 1], [ya, yb], color=color, lw=1.2 if same else 1, alpha=0.9, solid_capstyle="round")
     if a <= TOP:
-        ax.text(-0.04, a, f"{name(m)}  {int(a)}", ha="right", va="center", fontsize=8.5, color=INK)
+        ax.text(-0.04, a, f"{name(m)}  {int(a)}", ha="right", va="center", fontsize=9, color=INK)
     if b <= TOP:
-        ax.text(1.04, b, f"{int(b)}  {name(m)}", ha="left", va="center", fontsize=8.5, color=INK)
+        ax.text(1.04, b, f"{int(b)}  {name(m)}", ha="left", va="center", fontsize=9, color=INK)
     for x, r, y in ((0, a, ya), (1, b, yb)):
         if r > TOP:
             ax.text(x + (-0.04 if x == 0 else 0.04), y, f"{int(r)}", ha="right" if x == 0 else "left", va="center",
-                    fontsize=8.5, color=GRAY)
-ax.text(.03, -0.3, "MTEB's labels", ha="right", fontsize=9, fontweight="bold", color=INK)
-ax.text(.97, -0.3, "MTEB Gym", ha="left", fontsize=9, fontweight="bold", color=GYM)
+                    fontsize=9, color=GRAY)
+ax.text(.03, -0.3, "MTEB's labels", ha="right", fontsize=9.5, fontweight="bold", color=INK)
+ax.text(.97, -0.3, "MTEB Gym", ha="left", fontsize=9.5, fontweight="bold", color=GYM)
 ax.set_xlim(-1.05, 2.05)
 ax.set_ylim(TOP + 2.5, -1.0)
 ax.axis("off")

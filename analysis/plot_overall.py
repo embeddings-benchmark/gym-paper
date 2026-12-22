@@ -31,7 +31,7 @@ def draw(ax, color):
                     color=INK, ha="right", va="bottom")
     names = "\n".join(f"{i + 1}  {m.split('/')[-1].replace('-Embedding', '').replace('-Embed', '')}"  # short, as in Fig. 1
                       for i, m in enumerate(top))
-    ax.text(.99, .03, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=8.5,
+    ax.text(.99, .03, "Top 3 by both\n" + names, transform=ax.transAxes, ha="right", va="bottom", fontsize=9,
             color=INK, linespacing=1.3)
     ax.text(.04, .96, f"Spearman ρ = {rho:.2f}".replace("0.", "."), transform=ax.transAxes, fontsize=11, fontweight="bold",
             color=color, va="top")
