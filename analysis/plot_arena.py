@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from common import DATA
-from plots import BLUE, GRAY, INK, LIGHT, ORANGE, save
+from plots import GYM, GRAY, INK, LIGHT, ORANGE, save
 
 battles = list({b["id"]: b for b in map(json.loads, open(DATA / "arena" / "JEV-27B.jsonl"))}.values())
 decided = [b for b in battles if b["vote"] in ("A", "B") and not b["same"] and b["ga"] != b["gb"]]
@@ -23,9 +23,9 @@ bins = np.clip(np.digitize(gap, edges[1:-1]), 0, 4)
 fig, ax = plt.subplots(figsize=(8.5, 4.6))
 x = np.arange(5)
 agree = [100 * hit[bins == i].mean() for i in x]
-ax.plot(x, agree, color=BLUE, marker="o", ms=14, mec="white", mew=1.5, lw=4)
+ax.plot(x, agree, color=GYM, marker="o", ms=14, mec="white", mew=1.5, lw=4)
 for i, v in zip(x, agree):
-    ax.text(i, v + 3.5, f"{v:.0f}%", ha="center", fontsize=15, fontweight="bold", color=BLUE)
+    ax.text(i, v + 3.5, f"{v:.0f}%", ha="center", fontsize=15, fontweight="bold", color=GYM)
 ax.axhline(50, color=GRAY, lw=1.5, ls=(0, (4, 3)))
 ax.text(4.35, 51.5, "chance", color=GRAY, fontsize=14, ha="right")
 ax.annotate("close calls", xy=(0.08, 52), xytext=(0.7, 63), fontsize=15, color=INK, ha="left",
@@ -47,7 +47,7 @@ for i, (name, bs) in enumerate(votes):
     hi = np.mean([max(b["ga"], b["gb"]) for b in bs])
     lo = np.mean([min(b["ga"], b["gb"]) for b in bs])
     ax.plot([i, i], [lo, hi], color=LIGHT, lw=12, solid_capstyle="round", zorder=1)
-    ax.scatter([i], [hi], s=260, color=BLUE, edgecolor="white", lw=1.5, zorder=3)
+    ax.scatter([i], [hi], s=260, color=GYM, edgecolor="white", lw=1.5, zorder=3)
     ax.scatter([i], [lo], s=260, marker="s", color=ORANGE, edgecolor="white", lw=1.5, zorder=3)
     ax.text(i + 0.13, (hi + lo) / 2, f"gap {hi - lo:.1f}", fontsize=14, color=INK, va="center")
 ax.set_xticks(range(3), [n for n, _ in votes], fontsize=15)
@@ -55,7 +55,7 @@ ax.set_xlim(-0.5, 2.8)
 ax.set_ylim(0, 5)
 ax.set_xlabel("The human voted")
 ax.set_ylabel("Judge's grade (0–5)")
-ax.text(0.02, 0.97, "higher-graded side", transform=ax.transAxes, color=BLUE, fontsize=15, fontweight="bold", va="top")
+ax.text(0.02, 0.97, "higher-graded side", transform=ax.transAxes, color=GYM, fontsize=15, fontweight="bold", va="top")
 ax.text(0.02, 0.87, "lower-graded side", transform=ax.transAxes, color=ORANGE, fontsize=15, fontweight="bold",
         va="top")
 save(fig, "arena_votes")

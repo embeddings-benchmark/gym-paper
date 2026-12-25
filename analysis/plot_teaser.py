@@ -14,7 +14,7 @@ from plots import FIGURES
 R = records()
 RHO = overall_agreement({t: ratings(R[(JUDGE, "pointwise", GENERATOR)][t]) for t in TASKS})
 HUMAN_GYM, HUMAN_MTEB = 0.857, 0.762  # plot_humans.py: Spearman with the MTEB Arena ranking, 8 models
-NAVY, CREAM, INK = "#123a7a", "#fbf7ef", "#14213d"
+GYM_DARK, CREAM, INK = "#123a7a", "#fbf7ef", "#14213d"
 
 
 def icon(name, size, style=""):
@@ -36,15 +36,15 @@ body {{ font-family: Nunito, sans-serif; color: {INK}; background: {CREAM}; disp
 .tb {{ display: flex; flex-direction: column; align-items: center; gap: 6px; background: #fff; border: 2px solid {INK};
        border-radius: 14px; padding: 12px 20px; width: 300px; font-size: 17px; font-weight: 800; text-align: center;
        box-shadow: 0 6px 14px rgba(20,33,61,.08); }}
-.tb.gym {{ border-style: dashed; border-color: {NAVY}; background: #eef3fb; }}
+.tb.gym {{ border-style: dashed; border-color: {GYM_DARK}; background: #eef3fb; }}
 .tb span {{ font-size: 14px; font-weight: 700; color: #5d6f93; }}
 .funnel {{ display: flex; justify-content: center; margin: 0; height: 30px; }}
 .main {{ display: flex; gap: 22px; align-items: stretch; }}
 .legend {{ display: flex; flex-direction: column; justify-content: center; gap: 20px; width: 170px; }}
 .actor {{ display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; line-height: 1.15; }}
 .actor span {{ display: block; font-size: 13px; font-weight: 700; color: #5d6f93; }}
-.box {{ flex: 1; border: 2.5px dashed {NAVY}; border-radius: 18px; padding: 16px 20px 18px; background: #eef3fb; }}
-.box h2 {{ text-align: center; font-size: 24px; font-weight: 900; color: {NAVY}; margin-bottom: 12px;
+.box {{ flex: 1; border: 2.5px dashed {GYM_DARK}; border-radius: 18px; padding: 16px 20px 18px; background: #eef3fb; }}
+.box h2 {{ text-align: center; font-size: 24px; font-weight: 900; color: {GYM_DARK}; margin-bottom: 12px;
            display: flex; align-items: center; justify-content: center; gap: 10px; }}
 .steps {{ display: flex; align-items: center; gap: 12px; }}
 .step {{ flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }}
@@ -61,7 +61,7 @@ th {{ font-weight: 800; background: #f3f6fb; }}
 td {{ font-weight: 700; }}
 td.name {{ font-weight: 900; text-align: left; white-space: nowrap; }}
 td.name div {{ display: flex; align-items: center; gap: 10px; }}
-td .big {{ font-size: 20px; font-weight: 900; color: {NAVY}; }}
+td .big {{ font-size: 20px; font-weight: 900; color: {GYM_DARK}; }}
 tr.gym td {{ background: #eef3fb; }}
 </style></head><body>
 
@@ -72,7 +72,7 @@ tr.gym td {{ background: #eef3fb; }}
 </div>
 
 <div class="funnel"><svg width="1000" height="30" viewBox="0 0 1000 30"><path d="M370 0 L120 28 M630 0 L880 28"
-  stroke="{NAVY}" stroke-width="2" stroke-dasharray="6 6" fill="none"/></svg></div>
+  stroke="{GYM_DARK}" stroke-width="2" stroke-dasharray="6 6" fill="none"/></svg></div>
 
 <div class="main">
   <div class="legend">

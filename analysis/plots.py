@@ -1,20 +1,29 @@
-"""Shared look for the paper's figures: large sans-serif text, thick marks, two colors, labels in the plot.
+"""Shared look for the paper's figures: sans-serif text, one strong colour, labels in the plot.
 
-Blue is the gym with generated queries (what it uses); orange is the second series, such as the original queries."""
+One colour per method in every figure: burgundy is the gym and the only strong colour, gray the labels, a dark
+neutral RCP-nDCG. Where a figure shows the gym on both kinds of queries, synthetic queries (what it uses) are burgundy
+and the original queries a lighter tint of it."""
 
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 from common import ROOT
 
+for _font in sorted((ROOT / "analysis" / "fonts").glob("*.ttf")):
+    font_manager.fontManager.addfont(str(_font))
+
 FIGURES = ROOT / "figures"
-BLUE, ORANGE, INK, GRAY, LIGHT = "#154aa8", "#ff5a0a", "#1a2233", "#8492a6", "#dfe2e8"  # SWE-Sweep
-BLUE_TINT, BLUE_PALE, ORANGE_PALE = "#9fb4df", "#eef2fa", "#ffe6d6"
-MAIN = BLUE  # the gym with generated queries
+GYM, ORANGE, INK, GRAY, LIGHT = "#7a1f3d", "#ff5a0a", "#231f20", "#8f8a8c", "#e3e0e1"
+GYM_TINT, GYM_PALE, ORANGE_PALE = "#cf9aab", "#f6ecef", "#ffe6d6"
+RCP = "#3f3a3c"  # RCP-nDCG: a dark neutral, so that the gym stays the one coloured series
+ORIG, ORIG_FILL, ORIG_TEXT = "#cf9aab", "#f1dde3", "#a6647a"  # the gym on original queries: line or edge, fill, text
+GRID = dict(color="#dcd9da", lw=.6, ls=(0, (4, 3)), zorder=0)  # light dashed grid lines behind bars
+MAIN = GYM  # the gym with generated queries
 OWN = dict(color=ORANGE, marker="s", label="Original queries")
-GEN = dict(color=BLUE, marker="o", label="Generated queries")
+GEN = dict(color=GYM, marker="o", label="Generated queries")
 FONTSIZE = 18
 
 plt.rcParams.update({
@@ -42,6 +51,35 @@ plt.rcParams.update({
     "savefig.pad_inches": 0.05,
     "pdf.fonttype": 42,
 })
+
+
+def paper_style():
+    """Figures drawn at their printed size: the sans-serif of Figure 1 (Liberation Sans), 9pt labels (nothing printed
+    below 8pt), thin axes and lines, grid-free panels. Call before creating the figure; sizes are then the paper's."""
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],
+        "mathtext.fontset": "custom",
+        "mathtext.rm": "Liberation Sans",
+        "mathtext.it": "Liberation Sans:italic",
+        "mathtext.bf": "Liberation Sans:bold",
+        "mathtext.cal": "Liberation Sans",
+        "font.size": 9,
+        "axes.titlesize": 9.5,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 9,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "legend.fontsize": 9,
+        "axes.linewidth": .6,
+        "xtick.major.width": .6,
+        "ytick.major.width": .6,
+        "xtick.major.size": 2.5,
+        "ytick.major.size": 2.5,
+        "lines.linewidth": 1.5,
+        "lines.markersize": 4.5,
+        "savefig.pad_inches": .02,
+    })
 
 
 def save(fig, name):
@@ -73,7 +111,7 @@ NAMES = {
 
 
 # Illustrated figures (Figure 1 and the tile figures) are HTML printed to PDF and PNG with headless Chromium.
-NAVY, CREAM, PANEL = "#123a7a", "#fbf8f1", "#e3ebf7"
+GYM_DARK, CREAM, PANEL = "#5a162d", "#fbf8f1", "#f3e4e9"
 GRAIN = ("url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'>"
          "<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/>"
          "<feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/></filter>"

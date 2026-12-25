@@ -6,7 +6,7 @@ query writers (judges.py). All with generated queries; the gym's defaults are ou
 import csv
 
 from common import GENERATOR, JUDGE, TABLES
-from plots import CREAM, GRAIN, NAVY, ORANGE, FIGURES, render
+from plots import CREAM, GRAIN, GYM_DARK, ORANGE, FIGURES, render
 import base64
 
 
@@ -68,12 +68,12 @@ HTML = f"""<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 * {{ box-sizing: border-box; margin: 0; }}
-body {{ font-family: Nunito, sans-serif; color: {NAVY}; background: {CREAM}; width: {W}px; height: {H}px; padding: 30px 30px; }}
+body {{ font-family: Nunito, sans-serif; color: {GYM_DARK}; background: {CREAM}; width: {W}px; height: {H}px; padding: 30px 30px; }}
 .row {{ display: flex; gap: 12px; margin-bottom: 16px; align-items: stretch; }}
 .lbl {{ width: 200px; flex: none; display: flex; flex-direction: column; justify-content: center; font-size: 27px;
         font-weight: 900; line-height: 1.1; white-space: nowrap; }}
 .lbl small {{ font-size: 17px; font-weight: 800; color: #4b6390; margin-top: 3px; }}
-.tile {{ position: relative; width: 150px; height: 112px; border-radius: 10px; background: {NAVY}; background-image: {GRAIN};
+.tile {{ position: relative; width: 150px; height: 112px; border-radius: 10px; background: {GYM_DARK}; background-image: {GRAIN};
          color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
          box-shadow: 0 3px 8px rgba(18,58,122,.12); }}
 .tile.model {{ width: 206px; }}
@@ -81,7 +81,7 @@ body {{ font-family: Nunito, sans-serif; color: {NAVY}; background: {CREAM}; wid
 .big {{ font-size: 21px; font-weight: 800; opacity: .85; }}
 .tile b {{ font-size: 36px; font-weight: 900; line-height: 1; }}
 .mh {{ display: flex; align-items: center; gap: 8px; font-size: 16.5px; font-weight: 900; max-width: 186px; }}
-.initial {{ width: 30px; height: 30px; border-radius: 7px; background: #fff; color: {NAVY}; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; flex: none; }}
+.initial {{ width: 30px; height: 30px; border-radius: 7px; background: #fff; color: {GYM_DARK}; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 900; flex: none; }}
 .mh img {{ border-radius: 7px; background: #fff; flex: none; }}
 .mh span {{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }}
 .tile em {{ position: absolute; top: 7px; right: 9px; font-style: normal; font-size: 13px; font-weight: 900;
@@ -96,7 +96,7 @@ body {{ font-family: Nunito, sans-serif; color: {NAVY}; background: {CREAM}; wid
 .legend {{ background: #fff; border-radius: 16px; border: 1.5px solid #e6e1d6; padding: 14px 26px; display: flex; gap: 34px;
            align-items: center; font-size: 18px; font-weight: 800; line-height: 1.2; }}
 .legend div {{ display: flex; align-items: center; gap: 12px; }}
-.legend i {{ width: 44px; height: 32px; border-radius: 7px; background: {NAVY}; }}
+.legend i {{ width: 44px; height: 32px; border-radius: 7px; background: {GYM_DARK}; }}
 .legend i.d {{ box-shadow: 0 0 0 3px #fff, 0 0 0 6px {ORANGE}; }}
 </style></head><body>
 {BODY}

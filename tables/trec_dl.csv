@@ -1,0 +1,6 @@
+Gym,Same order,$\tau$,Significant
+"real, pointwise",0.873,0.746,134/134
+"real, pairwise",0.812,0.624,133/134
+"generated, pointwise",0.746,0.492,118/134
+"generated, pairwise",0.77,0.54,122/134
+NIST 2019 vs 2020,0.852,0.704,

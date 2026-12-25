@@ -7,7 +7,7 @@ queries. Right, the four query writers with JEV-27B judging, against the origina
 import matplotlib.pyplot as plt
 
 from common import GENERATOR, JUDGE, TASKS, overall_agreement, ratings, records
-from plots import BLUE, GEN, GRAY, INK, ORANGE, OWN, save
+from plots import GYM, GEN, GRAY, INK, ORANGE, OWN, save
 
 R = records()
 
@@ -31,7 +31,7 @@ ax.set_xlim(-0.4, len(JUDGES) - 0.6)
 own = overall((JUDGE, "pointwise", "original"))
 bx.axhline(own, color=ORANGE, lw=2.5, ls=(0, (5, 3)), zorder=1)
 bx.text(3.45, own + 0.004, "original queries", color=ORANGE, fontsize=14, fontweight="bold", ha="right")
-bx.scatter(range(len(WRITERS)), [overall((JUDGE, "pointwise", w)) for w in WRITERS], s=200, color=BLUE,
+bx.scatter(range(len(WRITERS)), [overall((JUDGE, "pointwise", w)) for w in WRITERS], s=200, color=GYM,
            edgecolor="white", lw=1.5, zorder=3)
 bx.set_xticks(range(len(WRITERS)), ["DeepSeek\nV4-Flash", "MiniMax\nM2.7", "Qwen3.8\n27B", "Qwen3.5\n4B"], fontsize=14)
 bx.set_xlabel("Query writer")
@@ -41,7 +41,7 @@ bx.text(1.5, 0.905, "Every query writer is within .02\nof the original queries",
 ax.set_ylim(0.85, 1.0)
 ax.set_yticks([0.85, 0.9, 0.95, 1.0], [".85", ".90", ".95", "1"])
 ax.set_ylabel("Agreement, overall ranking")
-ax.text(0.03, 0.17, "Generated queries", transform=ax.transAxes, color=BLUE, fontsize=16, fontweight="bold")
+ax.text(0.03, 0.17, "Generated queries", transform=ax.transAxes, color=GYM, fontsize=16, fontweight="bold")
 ax.text(0.03, 0.06, "Original queries", transform=ax.transAxes, color=ORANGE, fontsize=16, fontweight="bold")
 for a, y in ((ax, overall(("decider-4b", "pointwise", GENERATOR))),):
     a.annotate("4B is enough", xy=(0.05, y - 0.005), xytext=(0.9, 0.905), fontsize=15, color=INK, ha="center",

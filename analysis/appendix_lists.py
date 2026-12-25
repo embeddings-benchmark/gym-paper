@@ -8,7 +8,7 @@
 Corpus and query counts are in data/task_sizes.json, counted with mteb_gym.corpus.load on the corpus each record names
 (`python appendix_lists.py --count` recounts them). Citations were checked against each paper's own record (ACL
 Anthology, DBLP, arXiv, the publisher); the sources are listed in data/citations.md.
-BEIR, which most of the MTEB(eng, v2) tasks come through, is cited in the text."""
+BEIR, which all ten MTEB(eng, v2) tasks and NFCorpus and SciFact come from, is cited in the text."""
 
 import json
 import sys
@@ -114,7 +114,7 @@ def tasks_table():
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\caption{The 28 tasks. \textbf{Documents}: the corpus; \textbf{Queries}: the task's own labeled queries; "
               r"\textbf{Used}: how many of them the gym judged when run on original queries (100, or all if fewer); "
-              r"\textbf{Pool}: the mean number of documents judged per generated query, the union of the 28 models' "
+              r"\textbf{Pool}: the mean number of documents judged per synthetic query, the union of the 28 models' "
               r"top 10.}",
               r"\label{tab:tasks}", r"\end{table*}"]
     instructions += [r"\bottomrule", r"\end{tabular}",

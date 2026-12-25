@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from common import DATA
-from plots import BLUE, GRAY, LIGHT, ORANGE, save
+from plots import GYM, GRAY, LIGHT, ORANGE, save
 
 base = {r["id"]: r for r in map(json.loads, open(DATA / "arena" / "baselines.jsonl"))}
 decided = [i for i, r in base.items() if r["vote"] in ("A", "B") and not r["same"]]
@@ -37,7 +37,7 @@ COLUMNS = [("Random", "Simple", lambda i: (0, 0)),
             lambda i: (judges["AutoTrust-JEV-27B-v1.1"][i]["ga"], judges["AutoTrust-JEV-27B-v1.1"][i]["gb"]))]
 values = [agreement(fn) for _, _, fn in COLUMNS]
 STYLE = {"Simple": dict(color=GRAY, marker="o"), "Embedding model\nas judge": dict(color=ORANGE, marker="s"),
-         "LLM judge": dict(color=BLUE, marker="o")}
+         "LLM judge": dict(color=GYM, marker="o")}
 
 fig, ax = plt.subplots(figsize=(12, 4.8))
 for k, ((name, group, _), v) in enumerate(zip(COLUMNS, values)):
@@ -53,6 +53,6 @@ ax.set_yticks([50, 60, 70, 80, 90], ["50", "60", "70", "80", "90%"])
 ax.set_ylabel("Agrees with the human vote")
 ax.set_xlim(-0.5, len(COLUMNS) - 0.5)
 for (start, end), group, color in (((0, 2), "Simple", GRAY), ((3, 4), "Embedding model as judge", ORANGE),
-                                   ((5, 7), "LLM judge", BLUE)):
+                                   ((5, 7), "LLM judge", GYM)):
     ax.text((start + end) / 2, 41.5, group, ha="center", fontsize=14, color=color, fontweight="bold")
 save(fig, "arena_methods")

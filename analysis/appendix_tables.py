@@ -61,7 +61,7 @@ table("all_main",
       [("Generated", (JUDGE, "pointwise", GENERATOR)), ("Original", (JUDGE, "pointwise", "original")),
        ("Generated", (JUDGE, "pairwise", GENERATOR)), ("Original", (JUDGE, "pairwise", "original"))],
       "Spearman correlation with MTEB's ranking on every task, with JEV-27B judging pointwise (grading each document "
-      "0--5) and pairwise (comparing two models' top 10), on generated and on original queries. Best per row in bold.",
+      "0--5) and pairwise (comparing two models' top 10), on synthetic (Syn.) and on original (Orig.) queries. Best per row in bold.",
       header_groups=[("Pointwise", 2), ("Pairwise", 2)])
 
 DECISION = [("JEV-27B", r"JEV-27B"), ("AutoTrust-JEV-27B-v1.1", r"\shortstack{AutoTrust-\\JEV-27B-v1.1}"),
@@ -69,7 +69,7 @@ DECISION = [("JEV-27B", r"JEV-27B"), ("AutoTrust-JEV-27B-v1.1", r"\shortstack{Au
             ("decider-4b", "decider-4b")]
 GENERAL = [("Qwen3.8-27B", "Qwen3.8-27B"), ("DeepSeek-V4-Flash", r"\shortstack{DeepSeek-\\V4-Flash}")]
 table("all_judges", [(head, (j, "pointwise", GENERATOR)) for j, head in DECISION + GENERAL],
-      "Spearman correlation with MTEB's ranking on every task for each judge, pointwise, on generated queries "
+      "Spearman correlation with MTEB's ranking on every task for each judge, pointwise, on synthetic queries "
       "(DeepSeek-V4-Flash). Decision models are trained to judge and output a grade directly; general LLMs reason in "
       "text before grading. JEV-27B is the default. Best per row in bold.",
       header_groups=[("Decision models", len(DECISION)), ("General LLMs", len(GENERAL))])
